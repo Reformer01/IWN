@@ -1062,3 +1062,9 @@ main .iwn-hero-light .eyebrow{
   display:inline-flex !important;align-items:center !important;justify-content:center !important;
   margin:0 auto 8px !important;text-align:center !important;
 }
+/* align the EdgeWireless intro with its toggle panel column */
+#edgewireless-portal > .wrapper:first-child{
+  max-width:1100px !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
