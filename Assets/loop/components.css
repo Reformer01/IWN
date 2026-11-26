@@ -1005,3 +1005,19 @@ body main .mobile-button .iwn-ico,
 body main .mobile-button svg{color:#F58C29 !important;stroke:#F58C29 !important}
 html body .header-wrapper .mobile-button svg.iwn-ico,
 html body .header-wrapper .mobile-button .iwn-ico{color:#F58C29 !important;stroke:#F58C29 !important}
+
+/* ===== final styling repairs: section surfaces and link defaults ===== */
+main a:not(.loop-button){color:#0F172A !important;text-decoration:none !important}
+main a:not(.loop-button):hover{color:#F58C29 !important;text-decoration:underline !important}
+.iwn-sector-strip a{color:#0F172A !important;background:#fff !important;border:1px solid #E2E8F0 !important;border-radius:.65rem !important;padding:.55rem .9rem !important;display:inline-flex !important;align-items:center !important;font-size:.8rem !important;font-weight:800 !important}
+#trust-pillar,
+.iw-offer-section{background:#0F172A !important}
+#trust-pillar h2,#trust-pillar p,#trust-pillar .mini-title,
+.iw-offer-section h2,.iw-offer-section h3,.iw-offer-section p{color:#FFFFFF !important}
+#trust-pillar .iwn-block,
+#trust-pillar .box,
+.iw-offer-section .iw-offer-card{background:#F58C29 !important;color:#0F172A !important;border:1px solid #F58C29 !important;border-radius:1rem !important}
+#trust-pillar .iwn-block h3,
+#trust-pillar .iwn-block p,
+.iw-offer-section .iw-offer-card h3,
+.iw-offer-section .iw-offer-card p{color:#0F172A !important}
