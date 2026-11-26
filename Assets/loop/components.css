@@ -1021,3 +1021,25 @@ main a:not(.loop-button):hover{color:#F58C29 !important;text-decoration:underlin
 #trust-pillar .iwn-block p,
 .iw-offer-section .iw-offer-card h3,
 .iw-offer-section .iw-offer-card p{color:#0F172A !important}
+
+/* white copy on the dark image cards and the tower analogy */
+loop-card .content h2,
+loop-card .content p,
+loop-card .content .arrow,
+loop-card .content .arrow span{color:#FFFFFF !important}
+.iwn-tower h3,
+.iwn-tower p,
+.iwn-tower a,
+.iwn-tower strong{color:#FFFFFF !important}
+/* override the earlier dark-on-orange card text rule: all dark-band card copy white */
+main section.iwn-dark-band .iwn-block h3,
+main section.iwn-dark-band .iwn-block p,
+main section.iwn-dark-band .iwn-block li,
+main section.iwn-dark-band .iwn-pillars .iwn-block h3,
+main section.iwn-dark-band .iwn-pillars .iwn-block p,
+main section.iwn-dark-band .iwn-tower h3,
+main section.iwn-dark-band .iwn-tower p,
+main section.iwn-dark-band .iwn-tower a,
+main .iwn-tower .iwn-block h3,
+main .iwn-tower .iwn-block p,
+main .iwn-tower .iwn-block a{color:#FFFFFF !important}
