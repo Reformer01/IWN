@@ -1043,3 +1043,13 @@ main section.iwn-dark-band .iwn-tower a,
 main .iwn-tower .iwn-block h3,
 main .iwn-tower .iwn-block p,
 main .iwn-tower .iwn-block a{color:#FFFFFF !important}
+/* readable hero pills: padding and spacing */
+main .iwn-hero-badges{display:flex !important;flex-wrap:wrap !important;gap:12px !important;margin:28px 0 0 !important}
+main .iwn-hero-badges span{
+  display:inline-flex !important;align-items:center !important;
+  padding:.45rem .85rem !important;margin:0 !important;
+  border:1px solid #5CC640 !important;border-radius:100px !important;
+  background:rgba(92,198,64,.08) !important;color:#5CC640 !important;
+  font-size:.72rem !important;font-weight:800 !important;line-height:1.2 !important;
+}
+main .iwn-video-embed{margin-top:40px !important}
