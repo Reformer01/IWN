@@ -1053,3 +1053,5 @@ main .iwn-hero-badges span{
   font-size:.72rem !important;font-weight:800 !important;line-height:1.2 !important;
 }
 main .iwn-video-embed{margin-top:40px !important}
+/* centre the hero proof row with the rest of the hero */
+main .iwn-hero-badges{justify-content:center !important;width:100% !important;max-width:100% !important;margin-left:auto !important;margin-right:auto !important}
