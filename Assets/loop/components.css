@@ -856,10 +856,17 @@ footer *{
 }
 footer loop-card,
 footer .footer-big-block.twist-block{
-  background:#F8FAFC !important;
-  background-image:none !important;
+  background-color:#0F172A !important;
+  background-image:linear-gradient(rgba(15,23,42,.65),rgba(15,23,42,.65)),url('/Assets/img/aerial-view-city.jpg') !important;
+  background-size:cover !important;
+  background-position:center !important;
   border:1px solid #E2E8F0 !important;
 }
+body footer loop-card a,
+body footer loop-card p,
+body footer loop-card div,
+body footer loop-card span,
+body footer loop-card h1,body footer loop-card h2,body footer loop-card h3{color:#FFFFFF !important}
 footer .iwn-footer-logo img{display:block;height:34px;width:auto}
 
 /* out-specify the earlier footer rules: every footer word is black */
@@ -1067,4 +1074,10 @@ main .iwn-hero-light .eyebrow{
   max-width:1100px !important;
   margin-left:auto !important;
   margin-right:auto !important;
+}
+/* Zero Upfront CAPEX hero proof pill uses brand orange */
+main .iwn-hero-badges .iwn-badge-orange{
+  color:#F58C29 !important;
+  border-color:#F58C29 !important;
+  background:rgba(245,140,41,.08) !important;
 }
