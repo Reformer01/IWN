@@ -1055,3 +1055,10 @@ main .iwn-hero-badges span{
 main .iwn-video-embed{margin-top:40px !important}
 /* centre the hero proof row with the rest of the hero */
 main .iwn-hero-badges{justify-content:center !important;width:100% !important;max-width:100% !important;margin-left:auto !important;margin-right:auto !important}
+/* centre the homepage hero eyebrow and its copy block */
+main .iwn-hero-light,
+main .iwn-hero-light .iwn-copy{text-align:center !important}
+main .iwn-hero-light .eyebrow{
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  margin:0 auto 8px !important;text-align:center !important;
+}
