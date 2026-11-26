@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i-World Networks | Nigeria's Most Trusted Digital Infrastructure Asset Management Partner</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        iworld: {
+                            orange: '#E86C1F',
+                            orangeDark: '#C85610',
+                            orangeLight: '#FFF4EC',
+                            green: '#84B826',
+                            greenDark: '#6A961B',
+                            greenLight: '#F3F9E8',
+                            charcoal: '#2B2B2B',
+                            dark: '#191919',
+                            deeper: '#111111'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #2B2B2B;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Executive Charcoal & Brand Orange/Green Ambient Hero */
+        .hero-brand-bg {
+            background-color: #161616;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(232, 108, 31, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 88% 78%, rgba(132, 184, 38, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 50% 100%, rgba(232, 108, 31, 0.12) 0%, transparent 40%);
+        }
+        .door-card {
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .door-card:hover {
+            transform: translateY(-4px);
+        }
+        .door-active {
+            border-color: #84B826 !important;
+            background: linear-gradient(180deg, rgba(132, 184, 38, 0.16) 0%, rgba(28, 28, 28, 0.98) 100%) !important;
+            box-shadow: 0 20px 35px -10px rgba(132, 184, 38, 0.3);
+        }
+        .pill-active {
+            background-color: #FFFFFF !important;
+            border-color: #E86C1F !important;
+            box-shadow: 0 10px 25px -5px rgba(232, 108, 31, 0.25);
+            transform: translateY(-2px);
+        }
+        .wireless-tab-active {
+            background-color: #191919 !important;
+            color: #FFFFFF !important;
+            border-color: #84B826 !important;
+            box-shadow: 0 12px 24px -6px rgba(132, 184, 38, 0.28);
+        }
+        .diag-option-selected {
+            border-color: #E86C1F !important;
+            background-color: #FFF4EC !important;
+            color: #191919 !important;
+        }
+        .brand-card-hover {
+            transition: all 0.2s ease;
+        }
+        .brand-card-hover:hover {
+            border-color: #E86C1F;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(232, 108, 31, 0.18);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-iworld-orange selection:text-white">
+
+    <!-- ==========================================
+         1. STICKY EXECUTIVE TOP BAR & MASTER BRAND HEADER
+            (Guaranteed High-Contrast Top-Left i-World Networks Master Logo)
+         ========================================== -->
+    <div class="bg-iworld-deeper text-white text-xs py-2.5 px-4 border-b border-neutral-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-iworld-orange/20 text-orange-300 font-bold border border-iworld-orange/40">
+                    <i class="fa-solid fa-trophy mr-1.5 text-iworld-orange"></i> 5-Time ISP of the Year
+                </span>
+                <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-iworld-green/20 text-lime-300 font-semibold border border-iworld-green/40">
+                    <i class="fa-solid fa-handshake-simple mr-1.5 text-iworld-green"></i> Trusted Since 2019 • Zero-CAPEX Asset Manager
+                </span>
+                <span class="hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/10 text-neutral-200 font-semibold border border-white/15">
+                    <i class="fa-brands fa-google mr-1.5 text-iworld-orange"></i> Official Google for Education Partner
+                </span>
+            </div>
+            <div class="flex items-center space-x-3 ml-auto sm:ml-0">
+                <span class="hidden xl:inline text-neutral-300">24/7 Zero-Cost Customer Care (Free on MTN, Airtel, Glo &amp; 9mobile):</span>
+                <a href="tel:08000033000" class="inline-flex items-center bg-iworld-green hover:bg-iworld-greenDark text-neutral-950 px-3.5 py-1 rounded-full font-extrabold transition shadow-sm">
+                    <i class="fa-solid fa-phone-volume mr-1.5 animate-pulse"></i>
+                    <span>0800 003 3000</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-white border-b border-neutral-200 sticky top-[37px] sm:top-[41px] z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            
+            <!-- FAR TOP-LEFT MASTER LOGO: Rock-Solid Hybrid SVG + Typography Lockup (Never Clips or Fails) -->
+            <a href="#" class="flex items-center shrink-0 py-1.5 px-2.5 rounded-2xl bg-white border border-neutral-200/80 shadow-sm hover:border-iworld-orange transition group" aria-label="i-World Networks Home">
+                <div class="flex items-center select-none">
+                    <!-- Custom Vector Graphic for lowercase 'i' (with glossy green dot), hyphen '-', and two-tone 'W' checkmark swoosh -->
+                    <svg class="h-9 sm:h-11 w-[74px] sm:w-[88px] shrink-0 overflow-visible" viewBox="0 0 112 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="topLimeSphere" cx="35%" cy="30%" r="65%">
+                                <stop offset="0%" stop-color="#D4FF70" />
+                                <stop offset="45%" stop-color="#84B826" />
+                                <stop offset="100%" stop-color="#4E730E" />
+                            </radialGradient>
+                            <linearGradient id="topOrangeStem" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FF8B3D" />
+                                <stop offset="55%" stop-color="#E86C1F" />
+                                <stop offset="100%" stop-color="#B54806" />
+                            </linearGradient>
+                            <linearGradient id="topGreenSwoosh" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#608A14" />
+                                <stop offset="50%" stop-color="#84B826" />
+                                <stop offset="100%" stop-color="#A8DE3B" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Glossy Lime Green Sphere Dot above 'i' -->
+                        <circle cx="15" cy="13" r="8" fill="url(#topLimeSphere)" />
+                        <ellipse cx="12.5" cy="10.2" rx="3" ry="1.8" fill="#FFFFFF" fill-opacity="0.65" />
+                        <!-- 3D Orange 'i' Stem -->
+                        <path d="M8.5 25 C8.5 22, 21.5 22, 21.5 25 L21.5 51 C21.5 54.5, 8.5 54.5, 8.5 51 Z" fill="url(#topOrangeStem)" />
+                        <!-- Dark Charcoal Tilted Hyphen '-' -->
+                        <path d="M26 36.5 L38 33.5 C40 33, 40.8 38, 38.8 38.5 L26.8 41.5 C24.8 42, 24 37, 26 36.5 Z" fill="#2B2B2B" />
+                        <!-- Left & Center Orange Valley of 'W' -->
+                        <path d="M44 31 C46 26, 52 26, 53.5 31 L58.5 46 L70 22 C73 17, 79 17, 82 23 L87.5 37.5 L78.5 42.5 L73.5 31 L61 53 C58 57.5, 51 56.5, 49 50.5 Z" fill="url(#topOrangeStem)" />
+                        <!-- Right Lime Green Upward Checkmark Swoosh of 'W' -->
+                        <path d="M77 41.5 C79 38.5, 84 38.5, 86 42.5 L90 48.5 L104 7 C106.5 2, 113.5 4, 111 10 L94 56 C91 61, 83.5 60, 79.5 53.5 L76 46 C75 44, 76 42.5, 77 41.5 Z" fill="url(#topGreenSwoosh)" />
+                    </svg>
+                    <!-- Crisp HTML Typography Lockup for 'orld' & 'Networks' so fonts never fail or clip -->
+                    <div class="flex flex-col justify-center -ml-1 leading-none">
+                        <span class="font-display font-black text-[26px] sm:text-[32px] tracking-tight text-[#2B2B2B] leading-[0.88]">orld</span>
+                        <span class="font-sans font-semibold text-[10px] sm:text-[11.5px] tracking-[0.06em] text-[#2B2B2B] self-end mt-0.5">Networks</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Executive Navigation -->
+            <nav class="hidden xl:flex items-center space-x-1 text-xs font-bold text-iworld-charcoal">
+                <a href="#four-doors" class="px-2.5 py-2 rounded-lg hover:text-iworld-orange hover:bg-iworld-orangeLight transition">4 Doors Selector</a>
+                <a href="#trust-pillar" class="px-2.5 py-2 rounded-lg hover:text-iworld-orange hover:bg-iworld-orangeLight transition flex items-center">
+                    <i class="fa-solid fa-shield-heart text-iworld-green mr-1"></i> Why Trust Us
+                </a>
+                <a href="#industry-ecosystems" class="px-2.5 py-2 rounded-lg hover:text-iworld-orange hover:bg-iworld-orangeLight transition">i-World ONE™</a>
+                <a href="#edgefiber-portal" class="px-2.5 py-2 rounded-lg hover:text-iworld-orange hover:bg-iworld-orangeLight transition">EdgeFiber™</a>
+                <a href="#edgewireless-portal" class="px-2.5 py-2 rounded-lg hover:text-iworld-orange hover:bg-iworld-orangeLight transition">EdgeWireless™</a>
+                <a href="#smart-schools" class="px-2.5 py-2 rounded-lg hover:text-iworld-orange hover:bg-iworld-orangeLight transition">NGFEP K-12™</a>
+                <a href="#risk-diagnostic" class="px-2.5 py-2 rounded-lg hover:text-iworld-orange hover:bg-iworld-orangeLight transition">Diagnostic</a>
+            </nav>
+
+            <!-- Primary CTA -->
+            <div class="hidden sm:flex items-center space-x-2 shrink-0">
+                <button onclick="openAssessmentModal('Book Free Infrastructure & Continuity Audit', 'Top Navigation CTA')" class="bg-iworld-orange hover:bg-iworld-orangeDark text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-md transition flex items-center space-x-2">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Book Free Audit</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileNav()" class="xl:hidden p-2 rounded-lg text-iworld-charcoal hover:bg-neutral-100" aria-label="Menu">
+                <i id="mobMenuIcon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobMenu" class="hidden xl:hidden bg-white border-t border-neutral-200 px-4 py-4 space-y-2 shadow-lg">
+            <a href="#four-doors" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg font-semibold text-sm text-iworld-charcoal hover:bg-iworld-orangeLight">Who Are You? (The 4 Doors)</a>
+            <a href="#trust-pillar" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg font-semibold text-sm text-iworld-charcoal hover:bg-iworld-orangeLight">Why Decision-Makers Trust i-World</a>
+            <a href="#industry-ecosystems" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg font-semibold text-sm text-iworld-charcoal hover:bg-iworld-orangeLight">i-World ONE™ (7 Corporate Sectors)</a>
+            <a href="#edgefiber-portal" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg font-semibold text-sm text-iworld-charcoal hover:bg-iworld-orangeLight">EdgeFiber™ (Pre-Lit Plazas &amp; Estates)</a>
+            <a href="#edgewireless-portal" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg font-semibold text-sm text-iworld-charcoal hover:bg-iworld-orangeLight">EdgeWireless™ (Home, SME &amp; Enterprise)</a>
+            <a href="#smart-schools" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg font-semibold text-sm text-iworld-charcoal hover:bg-iworld-orangeLight">NGFEP Smart K-12™ (Kindergarten–12th Grade)</a>
+            <a href="#risk-diagnostic" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg font-semibold text-sm text-iworld-charcoal hover:bg-iworld-orangeLight">4-Click Trust &amp; Continuity Diagnostic</a>
+            <button onclick="toggleMobileNav(); openAssessmentModal('Book Free Infrastructure & Continuity Audit', 'Mobile Navigation')" class="w-full bg-iworld-orange text-white font-bold py-3 rounded-xl text-sm mt-2">
+                Book Free Infrastructure Audit
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO SECTION + "THE 4 DOORS" ROLE SELF-SELECTOR
+            (Centered on TRUST, ZERO-CAPEX, & 24/7 SECONDARY IT POWER BACKUP)
+         ========================================== -->
+    <section class="hero-brand-bg text-white pt-10 pb-16 sm:py-18 border-b border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Top Executive Hook -->
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-lime-300 mb-6">
+                    <span class="w-2.5 h-2.5 rounded-full bg-iworld-green animate-ping"></span>
+                    <span>Nigeria's Most Trusted Digital Infrastructure Asset Management Partner • 5-Time ISP of the Year</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.12] mb-6">
+                    Managed IT Infrastructure Built on <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8B42] via-[#E86C1F] to-[#98D432]">Total Trust, Zero Upfront CAPEX &amp; 24/7 Business Continuity.</span>
+                </h1>
+
+                <p class="text-neutral-300 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-8">
+                    In Managed IT Services, <strong class="text-white">trust is everything</strong>. Decision-makers across Nigeria trust <strong class="text-white">i-World Networks</strong> to finance, deploy, own, and manage their complete digital backbone—<strong class="text-white">Dedicated Fiber &amp; Wireless Connectivity, Enterprise Wi-Fi/LAN, Cybersecurity, AI Surveillance, Unified Intercoms, and a Dedicated Secondary Power Backup System exclusively for IT Infrastructure</strong>—under one accountable SLA.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
+                    <button onclick="openAssessmentModal('Book Free On-Site Infrastructure & Continuity Audit', 'Hero Primary CTA')" class="w-full sm:w-auto bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold text-sm sm:text-base px-7 py-4 rounded-xl shadow-lg transition flex items-center justify-center space-x-2.5">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Book Free Infrastructure &amp; Continuity Audit</span>
+                    </button>
+                    <a href="tel:08000033000" class="w-full sm:w-auto bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base px-6 py-4 rounded-xl transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-phone-volume text-iworld-green"></i>
+                        <span>Call Toll-Free: 0800 003 3000</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- "THE 4 DOORS" ROLE & PRODUCT BRAND SELF-SELECTOR -->
+            <div id="four-doors" class="pt-2">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-orange-300 block">
+                        <i class="fa-solid fa-door-open mr-1.5 text-iworld-orange"></i> Select Your Need Below to Jump Directly to Your Trusted i-World Blueprint
+                    </span>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    
+                    <!-- DOOR 1: Business or Institution (i-World ONE™) -->
+                    <div id="doorCard-1" onclick="jumpToDoor(1)" class="door-card door-active cursor-pointer rounded-2xl p-5 bg-neutral-900/95 border-2 border-neutral-700 text-left flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3.5">
+                                <!-- i-World ONE™ Crisp White Brand Pill -->
+                                <div class="bg-white px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center">
+                                    <span class="font-display font-black text-base tracking-tight leading-none">
+                                        <span class="text-iworld-orange">i-w</span><span class="text-iworld-green">V</span><span class="text-iworld-charcoal">orld</span><span class="text-iworld-green ml-0.5">ONE</span><sup class="text-[8px] text-iworld-charcoal font-extrabold">TM</sup>
+                                    </span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-iworld-orange/20 text-orange-300 border border-iworld-orange/40">
+                                    Door 1
+                                </span>
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-base sm:text-lg text-white flex items-center justify-between">
+                                <span>Corporate &amp; Sector Managed IT</span>
+                                <i class="fa-solid fa-arrow-right text-iworld-green text-sm"></i>
+                            </h3>
+                            <p class="text-xs text-neutral-300 mt-1.5 leading-relaxed">
+                                For Banks, Hospitals, Hotels, Retail Chains, Factories, MDAs &amp; Major Events.
+                            </p>
+                            <ul class="mt-3.5 pt-3.5 border-t border-neutral-800 space-y-1.5 text-[11px] text-neutral-200">
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-coins text-iworld-orange mt-0.5"></i>
+                                    <span><strong>Zero Upfront CAPEX:</strong> We finance &amp; own your complete IT stack</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-plug-circle-bolt text-iworld-green mt-0.5"></i>
+                                    <span><strong>24/7 Secondary IT Power Backup:</strong> Keeps IT &amp; security alive non-stop</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-handshake-simple text-orange-300 mt-0.5"></i>
+                                    <span><strong>One Trusted Partner:</strong> End the multi-vendor blame game</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-neutral-800 flex items-center justify-between text-[11px] font-bold text-lime-300">
+                            <span>7 Sector Ecosystems</span>
+                            <span>Explore →</span>
+                        </div>
+                    </div>
+
+                    <!-- DOOR 2: Commercial Plaza or Gated Estate (EdgeFiber™) -->
+                    <div id="doorCard-2" onclick="jumpToDoor(2)" class="door-card cursor-pointer rounded-2xl p-5 bg-neutral-900/95 border-2 border-neutral-800 hover:border-neutral-600 text-left flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3.5">
+                                <!-- Official EdgeFiber™ Crisp White Brand Pill -->
+                                <div class="bg-white px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center">
+                                    <span class="font-display font-black text-base tracking-tight leading-none">
+                                        <span class="text-iworld-orange">Edge</span><span class="text-iworld-green">Fiber</span><sup class="text-[8px] text-iworld-charcoal font-extrabold">TM</sup>
+                                    </span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-iworld-green/20 text-lime-300 border border-iworld-green/40">
+                                    Door 2
+                                </span>
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-base sm:text-lg text-white flex items-center justify-between">
+                                <span>Pre-Lit Plazas &amp; Gated Estates</span>
+                                <i class="fa-solid fa-arrow-right text-iworld-orange text-sm"></i>
+                            </h3>
+                            <p class="text-xs text-neutral-300 mt-1.5 leading-relaxed">
+                                Embedded optical fiber for Commercial Buildings, Gated Communities &amp; HQs.
+                            </p>
+                            <ul class="mt-3.5 pt-3.5 border-t border-neutral-800 space-y-1.5 text-[11px] text-neutral-200">
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-bolt text-iworld-green mt-0.5"></i>
+                                    <span><strong>Tenants &amp; Residents:</strong> Zero Setup Fee + <strong>60 Days Free</strong> + 2-Hr Activation</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-key text-iworld-orange mt-0.5"></i>
+                                    <span><strong>Gatekeepers:</strong> Free Permanent Admin Office or Gatehouse Link</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-building-shield text-lime-300 mt-0.5"></i>
+                                    <span><strong>3 Tiers:</strong> Building, Estate &amp; Enterprise</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-neutral-800 flex items-center justify-between text-[11px] font-bold text-orange-300">
+                            <span>Pre-Lit Fiber Portal</span>
+                            <span>Explore →</span>
+                        </div>
+                    </div>
+
+                    <!-- DOOR 3: Fixed Wireless Broadband (EdgeWireless™) -->
+                    <div id="doorCard-3" onclick="jumpToDoor(3)" class="door-card cursor-pointer rounded-2xl p-5 bg-neutral-900/95 border-2 border-neutral-800 hover:border-neutral-600 text-left flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3.5">
+                                <!-- Official EdgeWireless™ Crisp White Brand Pill -->
+                                <div class="bg-white px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center">
+                                    <span class="font-display font-black text-base tracking-tight leading-none">
+                                        <span class="text-iworld-orange">Edge</span><span class="text-iworld-green">Wireless</span><sup class="text-[8px] text-iworld-charcoal font-extrabold">TM</sup>
+                                    </span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-iworld-orange/20 text-orange-300 border border-iworld-orange/40">
+                                    Door 3
+                                </span>
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-base sm:text-lg text-white flex items-center justify-between">
+                                <span>Fixed Wireless Internet Suite</span>
+                                <i class="fa-solid fa-arrow-right text-iworld-green text-sm"></i>
+                            </h3>
+                            <p class="text-xs text-neutral-300 mt-1.5 leading-relaxed">
+                                High-speed wireless broadband for Homes, SMEs &amp; Enterprises nationwide.
+                            </p>
+                            <ul class="mt-3.5 pt-3.5 border-t border-neutral-800 space-y-1.5 text-[11px] text-neutral-200">
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-house-signal text-iworld-orange mt-0.5"></i>
+                                    <span><strong>EdgeWireless™ Home:</strong> Unlimited 4K streaming, remote work &amp; smart life</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-store text-iworld-green mt-0.5"></i>
+                                    <span><strong>EdgeWireless™ SME:</strong> Fast wireless internet for growing businesses</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-tower-broadcast text-orange-300 mt-0.5"></i>
+                                    <span><strong>EdgeWireless™ Enterprise:</strong> Dedicated 1:1 microwave &amp; 99.9% SLA</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-neutral-800 flex items-center justify-between text-[11px] font-bold text-lime-300">
+                            <span>Home, SME &amp; Enterprise</span>
+                            <span>Explore →</span>
+                        </div>
+                    </div>
+
+                    <!-- DOOR 4: Private K-12 Schools (NGFEP Smart K-12™) -->
+                    <div id="doorCard-4" onclick="jumpToDoor(4)" class="door-card cursor-pointer rounded-2xl p-5 bg-neutral-900/95 border-2 border-neutral-800 hover:border-neutral-600 text-left flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3.5">
+                                <!-- Official NGFEP K-12™ Crisp White Brand Pill -->
+                                <div class="bg-white px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center">
+                                    <span class="font-display font-black text-base tracking-tight leading-none">
+                                        <span class="text-iworld-orange">NGFEP</span><span class="text-iworld-green ml-0.5">K-12</span><sup class="text-[8px] text-iworld-charcoal font-extrabold">TM</sup>
+                                    </span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/15 text-white border border-white/20">
+                                    Door 4
+                                </span>
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-base sm:text-lg text-white flex items-center justify-between">
+                                <span>Smart K-12 Schools (KG–12th)</span>
+                                <i class="fa-solid fa-arrow-right text-iworld-orange text-sm"></i>
+                            </h3>
+                            <p class="text-xs text-neutral-300 mt-1.5 leading-relaxed">
+                                Kindergarten to 12th Grade digital campus, Chromebook Hub &amp; Safe Schools security.
+                            </p>
+                            <ul class="mt-3.5 pt-3.5 border-t border-neutral-800 space-y-1.5 text-[11px] text-neutral-200">
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-graduation-cap text-iworld-orange mt-0.5"></i>
+                                    <span><strong>1-Term Free PoC Pilot:</strong> Zero upfront CAPEX for private schools</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-laptop text-iworld-green mt-0.5"></i>
+                                    <span><strong>Chromebook Lab &amp; Google:</strong> Plus roving onsite EdTech facilitator</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <i class="fa-solid fa-plug-circle-check text-orange-300 mt-0.5"></i>
+                                    <span><strong>24/7 Campus IT Power Backup:</strong> Keeps Wi-Fi &amp; security cameras online</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-neutral-800 flex items-center justify-between text-[11px] font-bold text-orange-300">
+                            <span>1-Term Free School Pilot</span>
+                            <span>Explore →</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2B. UNIFIED TRADEMARK BRAND BAR (ALL 5 CORE BRAND MARKS)
+         ========================================== -->
+    <section id="brand-suite" class="py-7 bg-white border-b border-neutral-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-3 mb-4">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-iworld-orange block">Official i-World Networks Trademark Portfolio</span>
+                    <h2 class="font-display font-extrabold text-base sm:text-lg text-iworld-charcoal">
+                        One Trusted Institutional Asset Manager. Five Specialized Product Brands.
+                    </h2>
+                </div>
+                <span class="text-xs font-semibold text-neutral-500">Click any trademarked product brand below to jump to its solution:</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                <!-- 1. i-World ONE™ -->
+                <a href="#industry-ecosystems" class="brand-card-hover p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between">
+                    <div class="font-display font-black text-xl tracking-tight mb-1">
+                        <span class="text-iworld-orange">i-World</span> <span class="text-iworld-green">ONE</span><sup class="text-[9px] text-iworld-charcoal font-extrabold">TM</sup>
+                    </div>
+                    <p class="text-[11px] font-medium text-neutral-600">Zero-CAPEX Managed IT &amp; 24/7 Secondary IT Power across 7 sectors.</p>
+                </a>
+
+                <!-- 2. EdgeFiber™ -->
+                <a href="#edgefiber-portal" class="brand-card-hover p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between">
+                    <div class="font-display font-black text-xl tracking-tight mb-1">
+                        <span class="text-iworld-orange">Edge</span><span class="text-iworld-green">Fiber</span><sup class="text-[9px] text-iworld-charcoal font-extrabold">TM</sup>
+                    </div>
+                    <p class="text-[11px] font-medium text-neutral-600">Pre-lit optical fiber for Plazas (Building), Estates &amp; Enterprise HQs.</p>
+                </a>
+
+                <!-- 3. EdgeWireless™ -->
+                <a href="#edgewireless-portal" class="brand-card-hover p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between">
+                    <div class="font-display font-black text-xl tracking-tight mb-1">
+                        <span class="text-iworld-orange">Edge</span><span class="text-iworld-green">Wireless</span><sup class="text-[9px] text-iworld-charcoal font-extrabold">TM</sup>
+                    </div>
+                    <p class="text-[11px] font-medium text-neutral-600">High-speed fixed wireless broadband for Home, SME &amp; Enterprise.</p>
+                </a>
+
+                <!-- 4. NGFEP K-12™ -->
+                <a href="#smart-schools" class="brand-card-hover p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between">
+                    <div class="font-display font-black text-xl tracking-tight mb-1">
+                        <span class="text-iworld-orange">NGFEP</span> <span class="text-iworld-green">K-12</span><sup class="text-[9px] text-iworld-charcoal font-extrabold">TM</sup>
+                    </div>
+                    <p class="text-[11px] font-medium text-neutral-600">Kindergarten–12th Grade Smart Campus, Chromebook Hub &amp; Safety.</p>
+                </a>
+
+                <!-- 5. Adopt & Upgrade™ -->
+                <a href="#capex-vs-utility" class="brand-card-hover p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between col-span-2 sm:col-span-1">
+                    <div class="font-display font-black text-xl tracking-tight mb-1">
+                        <span class="text-iworld-orange">Adopt</span><span class="text-iworld-charcoal">&amp;</span><span class="text-iworld-green">Upgrade</span><sup class="text-[9px] text-iworld-charcoal font-extrabold">TM</sup>
+                    </div>
+                    <p class="text-[11px] font-medium text-neutral-600">Onboard existing working IT gear at lower fees + free swap on failure.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. NEW EXECUTIVE TRUST PILLAR: "WHY DECISION-MAKERS TRUST i-WORLD NETWORKS"
+            + DEDICATED SECONDARY IT POWER BACKUP ARCHITECTURE
+         ========================================== -->
+    <section id="trust-pillar" class="py-16 sm:py-20 bg-white border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-iworld-greenLight text-iworld-greenDark border border-iworld-green/30">
+                    <i class="fa-solid fa-handshake-simple mr-1"></i> The Cornerstone of Managed IT Services is Trust
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-iworld-charcoal mt-3">
+                    Why Nigerian Business Owners &amp; Institutional Leaders Trust i-World With Their Entire Digital Backbone
+                </h2>
+                <p class="text-neutral-600 text-sm sm:text-base mt-2">
+                    Handing over your organization's connectivity, local network, cybersecurity, surveillance, and continuity requires a <strong class="text-iworld-charcoal">proven, institutional partner you can trust implicitly</strong>—not an untested contractor.
+                </p>
+            </div>
+
+            <!-- 4 Institutional Trust Credentials Bar -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <div class="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-start space-x-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-iworld-orangeLight text-iworld-orange flex items-center justify-center font-bold text-lg shrink-0">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-base text-iworld-charcoal">5-Time ISP of the Year</div>
+                        <p class="text-xs text-neutral-600 mt-1">Recognized since 2019 for enterprise-grade network stability, IP-MPLS resilience, and service excellence across Nigeria.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-start space-x-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-iworld-greenLight text-iworld-greenDark flex items-center justify-center font-bold text-lg shrink-0">
+                        <i class="fa-solid fa-file-shield"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-base text-iworld-charcoal">We Put Our Balance Sheet First</div>
+                        <p class="text-xs text-neutral-600 mt-1">Because we finance and own the hardware at <strong>Zero Upfront CAPEX</strong> to you, our incentives are 100% aligned with your uptime.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-start space-x-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-iworld-orangeLight text-iworld-orange flex items-center justify-center font-bold text-lg shrink-0">
+                        <i class="fa-solid fa-plug-circle-bolt"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-base text-iworld-charcoal">24/7 Secondary IT Power Backup</div>
+                        <p class="text-xs text-neutral-600 mt-1">Every managed stack includes a dedicated secondary power backup system exclusively for your IT infrastructure so it never drops.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-start space-x-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-iworld-greenLight text-iworld-greenDark flex items-center justify-center font-bold text-lg shrink-0">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-base text-iworld-charcoal">24/7 NOC &amp; Free 0800 Support</div>
+                        <p class="text-xs text-neutral-600 mt-1">Proactive remote telemetry plus instant zero-cost access to our engineers via <strong>0800 003 3000</strong> on any Nigerian network.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEDICATED CALLOUT: HOW OUR 24/7 SECONDARY POWER BACKUP FOR IT INFRASTRUCTURE GUARANTEES CONTINUITY -->
+            <div class="bg-iworld-dark text-white rounded-3xl p-6 sm:p-10 border border-neutral-800 shadow-xl">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-iworld-orange/20 text-orange-300 border border-iworld-orange/40">
+                            <i class="fa-solid fa-bolt mr-1 text-iworld-green"></i> Built-In Infrastructure Resilience Layer
+                        </span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-3xl mt-3 leading-tight">
+                            Guaranteed 24/7 Business Continuity Through Our Dedicated Secondary Power Backup System for IT Infrastructure
+                        </h3>
+                        <p class="text-neutral-300 text-xs sm:text-sm mt-3 leading-relaxed">
+                            Even the fastest internet link fails if a power changeover or utility outage reboots your core switches, freezes your POS/EMR terminals, or blinds your security cameras. While power generation is not our standalone business, <strong class="text-white">every i-World managed infrastructure deployment includes a dedicated secondary power backup system engineered exclusively for your IT infrastructure</strong>.
+                        </p>
+                        <div class="grid sm:grid-cols-3 gap-3.5 mt-5 text-xs">
+                            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                                <strong class="text-lime-300 block mb-1"><i class="fa-solid fa-server mr-1 text-iworld-orange"></i> Exclusively for IT Load</strong>
+                                <span class="text-neutral-300">Isolated strictly to power your routers, core switches, Wi-Fi access points, firewalls, intercoms, and security cameras 24/7.</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                                <strong class="text-lime-300 block mb-1"><i class="fa-solid fa-shield-halved mr-1 text-iworld-green"></i> Zero Switchover Drops</strong>
+                                <span class="text-neutral-300">Eliminates network reboots, frozen checkout/teller queues, and PLC resets during facility power transitions.</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                                <strong class="text-lime-300 block mb-1"><i class="fa-solid fa-rotate mr-1 text-iworld-orange"></i> 100% Managed &amp; Swapped</strong>
+                                <span class="text-neutral-300">Monitored remotely 24/7 by our NOC and covered under our Zero-Cost Immediate Replacement Guarantee.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Cols: The Trusted Partner Pledge -->
+                    <div class="lg:col-span-5 bg-white text-iworld-charcoal rounded-2xl p-6 sm:p-7 shadow-lg border border-neutral-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-iworld-orange">The i-World Trust Pledge</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-iworld-greenLight text-iworld-greenDark">Single SLA Accountability</span>
+                        </div>
+                        <h4 class="font-display font-extrabold text-lg sm:text-xl text-iworld-charcoal">
+                            "One Trusted Partner. One Monthly Subscription. Zero Finger-Pointing."
+                        </h4>
+                        <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                            When you partner with i-World Networks, you never again have to referee disputes between an ISP, a networking technician, a CCTV installer, and a backup power contractor.
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-neutral-700 mb-5">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-iworld-green"></i>
+                                <span><strong>Zero Upfront CAPEX:</strong> Keep your capital in your core business.</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-iworld-green"></i>
+                                <span><strong>Adopt &amp; Upgrade™:</strong> We integrate your existing working gear fairly.</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-check text-iworld-green"></i>
+                                <span><strong>Free Hardware Replacement:</strong> Faulty managed gear is swapped free.</span>
+                            </li>
+                        </ul>
+                        <button onclick="openAssessmentModal('Book Free On-Site Infrastructure & Continuity Audit', 'Trust & Continuity Pledge Card')" class="w-full bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold py-3.5 px-4 rounded-xl text-xs sm:text-sm shadow transition">
+                            Book Free On-Site Infrastructure Audit →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. INTERACTIVE MODULE 1: "THE OLD WAY (HEAVY CAPEX & VENDOR CHAOS) VS. THE TRUSTED i-WORLD UTILITY WAY"
+         ========================================== -->
+    <section id="capex-vs-utility" class="py-16 sm:py-20 bg-neutral-50 border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-iworld-orangeLight text-iworld-orange border border-iworld-orange/20">
+                    Executive Capital &amp; Continuity Comparison
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-iworld-charcoal mt-3">
+                    Why Tie Up Millions in Depreciating IT Equipment When You Can Subscribe to a Trusted 24/7 Infrastructure Utility?
+                </h2>
+            </div>
+
+            <!-- Interactive Comparison Switcher -->
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex p-1.5 rounded-2xl bg-neutral-200 border border-neutral-300">
+                    <button id="modelBtnOld" onclick="setModelView('old')" class="px-4 sm:px-6 py-3 rounded-xl font-display font-bold text-xs sm:text-sm text-neutral-700 hover:text-neutral-950 transition flex items-center space-x-2">
+                        <i class="fa-solid fa-triangle-exclamation text-red-600"></i>
+                        <span>The Old Way (Heavy CAPEX &amp; Vendor Blame Game)</span>
+                    </button>
+                    <button id="modelBtnNew" onclick="setModelView('new')" class="px-4 sm:px-6 py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-iworld-green text-neutral-950 shadow transition flex items-center space-x-2">
+                        <i class="fa-solid fa-shield-check"></i>
+                        <span>The Trusted i-World Way (Zero-CAPEX &amp; 24/7 Continuity)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Comparison Stage -->
+            <div id="modelComparisonStage" class="rounded-3xl p-6 sm:p-10 transition-all duration-300 bg-iworld-dark text-white border-2 border-iworld-green shadow-xl">
+                <!-- Populated by JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. INTERACTIVE MODULE 2: DOOR 1 — THE 7 INDUSTRY CONTINUITY ECOSYSTEMS (i-World ONE™)
+            (Includes Dedicated Secondary IT Power Backup Layer + Zero Pricing/BOQs)
+         ========================================== -->
+    <section id="industry-ecosystems" class="py-16 sm:py-20 bg-white border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center space-x-2 mb-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-iworld-orangeLight text-iworld-orange border border-iworld-orange/25">
+                            Door 1 • Enterprise &amp; Institutional Managed Infrastructure
+                        </span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-iworld-charcoal">
+                        7 Trusted Sector Ecosystems Engineered for 24/7 Business Continuity
+                    </h2>
+                    <p class="text-neutral-600 text-sm sm:text-base mt-1">
+                        Select your industry below to see how <strong class="text-iworld-charcoal">i-World ONE™</strong> unifies connectivity, networking, security, and dedicated secondary IT power backup for Zero Upfront CAPEX:
+                    </p>
+                </div>
+
+                <!-- Official i-World ONE™ Master Badge -->
+                <div class="bg-neutral-100 px-4 py-2.5 rounded-2xl border border-neutral-200 self-start md:self-auto">
+                    <span class="font-display font-black text-2xl tracking-tight leading-none">
+                        <span class="text-iworld-orange">i-World</span> <span class="text-iworld-green">ONE</span><sup class="text-[10px] text-iworld-charcoal font-extrabold">TM</sup>
+                    </span>
+                </div>
+            </div>
+
+            <!-- 7 Sector Selector Tabs -->
+            <div class="flex items-center justify-start overflow-x-auto no-scrollbar gap-2.5 pb-3">
+                <button onclick="renderSector('finance')" id="secPill-finance" class="sec-pill pill-active shrink-0 px-4 py-3 rounded-xl border-2 border-neutral-200 bg-neutral-50 font-display font-extrabold text-xs sm:text-sm flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-building-columns text-iworld-orange"></i>
+                    <span><span class="text-iworld-orange">Finance</span><span class="text-iworld-green">ONE</span><sup class="text-[9px] text-iworld-charcoal font-bold">TM</sup></span>
+                </button>
+                <button onclick="renderSector('health')" id="secPill-health" class="sec-pill shrink-0 px-4 py-3 rounded-xl border-2 border-neutral-200 bg-neutral-50 hover:bg-white font-display font-extrabold text-xs sm:text-sm flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-hospital text-iworld-orange"></i>
+                    <span><span class="text-iworld-orange">Health</span><span class="text-iworld-green">ONE</span><sup class="text-[9px] text-iworld-charcoal font-bold">TM</sup></span>
+                </button>
+                <button onclick="renderSector('hotel')" id="secPill-hotel" class="sec-pill shrink-0 px-4 py-3 rounded-xl border-2 border-neutral-200 bg-neutral-50 hover:bg-white font-display font-extrabold text-xs sm:text-sm flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-hotel text-iworld-orange"></i>
+                    <span><span class="text-iworld-orange">Hotel</span><span class="text-iworld-green">ONE</span><sup class="text-[9px] text-iworld-charcoal font-bold">TM</sup></span>
+                </button>
+                <button onclick="renderSector('retail')" id="secPill-retail" class="sec-pill shrink-0 px-4 py-3 rounded-xl border-2 border-neutral-200 bg-neutral-50 hover:bg-white font-display font-extrabold text-xs sm:text-sm flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-cart-shopping text-iworld-orange"></i>
+                    <span><span class="text-iworld-orange">Retail</span><span class="text-iworld-green">ONE</span><sup class="text-[9px] text-iworld-charcoal font-bold">TM</sup></span>
+                </button>
+                <button onclick="renderSector('industry')" id="secPill-industry" class="sec-pill shrink-0 px-4 py-3 rounded-xl border-2 border-neutral-200 bg-neutral-50 hover:bg-white font-display font-extrabold text-xs sm:text-sm flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-industry text-iworld-orange"></i>
+                    <span><span class="text-iworld-orange">Industry</span><span class="text-iworld-green">ONE</span><sup class="text-[9px] text-iworld-charcoal font-bold">TM</sup></span>
+                </button>
+                <button onclick="renderSector('gov')" id="secPill-gov" class="sec-pill shrink-0 px-4 py-3 rounded-xl border-2 border-neutral-200 bg-neutral-50 hover:bg-white font-display font-extrabold text-xs sm:text-sm flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-landmark-dome text-iworld-orange"></i>
+                    <span><span class="text-iworld-orange">Gov</span><span class="text-iworld-green">ONE</span><sup class="text-[9px] text-iworld-charcoal font-bold">TM</sup></span>
+                </button>
+                <button onclick="renderSector('event')" id="secPill-event" class="sec-pill shrink-0 px-4 py-3 rounded-xl border-2 border-neutral-200 bg-neutral-50 hover:bg-white font-display font-extrabold text-xs sm:text-sm flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-satellite-dish text-iworld-orange"></i>
+                    <span><span class="text-iworld-orange">Event</span><span class="text-iworld-green">ONE</span><sup class="text-[9px] text-iworld-charcoal font-bold">TM</sup></span>
+                </button>
+            </div>
+
+            <!-- Dynamic Sector Detail Stage -->
+            <div id="sectorDetailBox" class="mt-4 bg-neutral-50 rounded-3xl p-6 sm:p-10 border border-neutral-200 shadow-md">
+                <!-- Populated by JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. INTERACTIVE MODULE 3: DOOR 2 — EdgeFiber™ PRE-LIT PLAZAS & GATED ESTATES PORTAL
+         ========================================== -->
+    <section id="edgefiber-portal" class="py-16 sm:py-20 bg-neutral-50 border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div>
+                    <!-- Official EdgeFiber™ Logo + Sub-Brand Badges -->
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-iworld-greenLight text-iworld-greenDark border border-iworld-green/30">
+                            Door 2 • Pre-Lit Optical Fiber Infrastructure
+                        </span>
+                        <div class="bg-white px-4 py-1.5 rounded-2xl border border-neutral-200 shadow-sm inline-flex items-center">
+                            <span class="font-display font-black text-2xl tracking-tight leading-none">
+                                <span class="text-iworld-orange">Edge</span><span class="text-iworld-green">Fiber</span><sup class="text-[10px] text-iworld-charcoal font-extrabold">TM</sup>
+                            </span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-iworld-orangeLight text-iworld-orange border border-iworld-orange/25">EdgeFiber™ Building</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-iworld-greenLight text-iworld-greenDark border border-iworld-green/30">EdgeFiber™ Estate</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-neutral-200 text-iworld-charcoal">EdgeFiber™ Enterprise</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-iworld-charcoal">
+                        Pre-Lit Fiber Infrastructure for Commercial Plazas, Gated Estates &amp; Corporate HQs
+                    </h2>
+                    <p class="text-neutral-600 text-sm sm:text-base mt-1">
+                        We embed permanent optical fiber inside multi-tenancy office buildings and gated communities—delivering 2-hour instant activation, zero setup fees, and 60 days free.
+                    </p>
+                </div>
+
+                <!-- Dual-Mode Switcher -->
+                <div class="inline-flex p-1.5 rounded-2xl bg-neutral-200 border border-neutral-300 self-start">
+                    <button id="edgeModeBtn-tenant" onclick="setEdgeMode('tenant')" class="px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-iworld-orange text-white shadow transition">
+                        Mode A: Office Tenants &amp; Residents
+                    </button>
+                    <button id="edgeModeBtn-gatekeeper" onclick="setEdgeMode('gatekeeper')" class="px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-iworld-charcoal hover:text-black transition">
+                        Mode B: Property Owners, Managers &amp; Excos
+                    </button>
+                </div>
+            </div>
+
+            <!-- MODE A: FOR OFFICE TENANTS & ESTATE RESIDENTS -->
+            <div id="edgeView-tenant" class="bg-white rounded-3xl p-6 sm:p-10 border border-neutral-200 shadow-sm">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-iworld-greenLight text-iworld-greenDark border border-iworld-green/30">
+                            The Pre-Lit Launch Advantage • Total Risk Reversal
+                        </span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-iworld-charcoal mt-3 leading-tight">
+                            Why Wait 14 Days or Pay Setup Fees? Activate in 2 Hours and Enjoy 60 Days Completely Free.
+                        </h3>
+                        <p class="text-xs sm:text-sm text-neutral-600 mt-3 leading-relaxed">
+                            Because our <strong class="text-iworld-charcoal">EdgeFiber™</strong> distribution network is already pre-wired across the floors of partner commercial plazas and along the clusters of pre-lit gated estates, switching to a trusted provider is instant and risk-free:
+                        </p>
+
+                        <div class="grid sm:grid-cols-3 gap-4 mt-6">
+                            <div class="bg-neutral-50 p-4 rounded-2xl border border-neutral-200">
+                                <div class="w-9 h-9 rounded-xl bg-iworld-orangeLight text-iworld-orange flex items-center justify-center font-bold mb-2">
+                                    <i class="fa-solid fa-ban"></i>
+                                </div>
+                                <div class="font-display font-extrabold text-base text-iworld-charcoal">Zero Setup Fee</div>
+                                <p class="text-xs text-neutral-600 mt-1">All building riser and estate cabling is already completed at our cost.</p>
+                            </div>
+                            <div class="bg-neutral-50 p-4 rounded-2xl border border-neutral-200">
+                                <div class="w-9 h-9 rounded-xl bg-iworld-greenLight text-iworld-greenDark flex items-center justify-center font-bold mb-2">
+                                    <i class="fa-solid fa-gift"></i>
+                                </div>
+                                <div class="font-display font-extrabold text-base text-iworld-charcoal">60 Days Free</div>
+                                <p class="text-xs text-neutral-600 mt-1">Keep your old ISP while testing our local-node stability free for two full months.</p>
+                            </div>
+                            <div class="bg-neutral-50 p-4 rounded-2xl border border-neutral-200">
+                                <div class="w-9 h-9 rounded-xl bg-iworld-orangeLight text-iworld-orange flex items-center justify-center font-bold mb-2">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div class="font-display font-extrabold text-base text-iworld-charcoal">2-Hr Activation</div>
+                                <p class="text-xs text-neutral-600 mt-1">Plug-and-play drop activation for SMEs, homes, or dedicated enterprise links.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Corridor & Pre-Lit Property Checker -->
+                    <div class="lg:col-span-5 bg-iworld-dark text-white rounded-3xl p-6 sm:p-8 border border-neutral-800 shadow-xl">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-lime-400 block mb-1">
+                            <i class="fa-solid fa-magnifying-glass-location mr-1 text-iworld-orange"></i> EdgeFiber™ Pre-Lit Corridor Checker
+                        </span>
+                        <h4 class="font-display font-bold text-lg sm:text-xl text-white">
+                            Verify Eligibility for 2-Hour Activation &amp; 60 Days Free
+                        </h4>
+                        <p class="text-xs text-neutral-300 mt-1 mb-4">
+                            Select your city corridor and EdgeFiber™ tier to check pre-lit status or request immediate activation:
+                        </p>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-neutral-400 mb-1">Select Active Metro Corridor</label>
+                                <select id="edgeCitySelect" onchange="updateCorridorStatus()" class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-700 text-xs sm:text-sm font-semibold text-white">
+                                    <option value="Lagos (Victoria Island, Lekki, Ikeja GRA, Allen/Opebi & Rack Centre Metro)">Lagos (VI, Lekki, Ikeja GRA, Allen/Opebi)</option>
+                                    <option value="Ibadan (Dugbe CBD, Bodija, Jericho, Ring Road & Samonda)">Ibadan (Dugbe CBD, Bodija, Jericho, Ring Road)</option>
+                                    <option value="Abeokuta & Ogun (Omida, Ibara, Shagamu & Ota Corridor)">Abeokuta &amp; Ogun (Omida, Ibara, Shagamu, Ota)</option>
+                                    <option value="Akure & Ondo (Alagbaka CBD, Oba Adesida & Industrial Belt)">Akure &amp; Ondo (Alagbaka CBD &amp; Commercial Belt)</option>
+                                    <option value="Osogbo & Osun (Station Road, Ring Road & GRA Corridor)">Osogbo &amp; Osun (Commercial &amp; Estate Corridors)</option>
+                                    <option value="Abuja FCT (Maitama, Wuse II, Central Area & Gwarinpa)">Abuja FCT (Maitama, Wuse II, Central Area, Gwarinpa)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-neutral-400 mb-1">Select EdgeFiber™ Property Tier</label>
+                                <select id="edgeTierSelect" onchange="updateCorridorStatus()" class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-700 text-xs sm:text-sm font-semibold text-white">
+                                    <option value="EdgeFiber™ Building (Commercial Plaza SME Office)">Commercial Plaza Office (EdgeFiber™ Building)</option>
+                                    <option value="EdgeFiber™ Estate (Gated Residential Community)">Gated Residential Estate (EdgeFiber™ Estate)</option>
+                                    <option value="EdgeFiber™ Enterprise (Dedicated Uncontended Corporate Link)">Corporate HQ / Dedicated Link (EdgeFiber™ Enterprise)</option>
+                                </select>
+                            </div>
+                            <div id="corridorStatusBadge" class="p-3 rounded-xl bg-iworld-green/15 border border-iworld-green/40 text-xs text-lime-200 leading-relaxed">
+                                <i class="fa-solid fa-circle-check text-iworld-green mr-1"></i> <strong>Active Metro Strike Corridor:</strong> Eligible for Zero Installation Fee, 60-Day Free Trial (on 12-Month SLA), and 2-Hour Pre-Lit Activation.
+                            </div>
+                            <button onclick="claimEdgeTrial()" class="w-full bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold py-3.5 px-5 rounded-xl shadow transition text-xs sm:text-sm">
+                                Claim 60 Days Free &amp; 2-Hour Activation →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE B: FOR PROPERTY GATEKEEPERS (PLAZA OWNERS, FACILITY MANAGERS & ESTATE EXCOS) -->
+            <div id="edgeView-gatekeeper" class="hidden bg-iworld-dark text-white rounded-3xl p-6 sm:p-10 border border-neutral-800 shadow-xl">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-iworld-orange/20 text-orange-300 border border-iworld-orange/40">
+                            The Gatekeeper Anchor Partnership • 100% Zero Cost to Landlords &amp; Excos
+                        </span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-3 leading-tight">
+                            Upgrade Your Plaza or Gated Estate into a "Pre-Lit Smart Property" at Zero Cost—And Receive a Permanent Free Admin or Gatehouse Link.
+                        </h3>
+                        <p class="text-xs sm:text-sm text-neutral-300 mt-3 leading-relaxed">
+                            Stop multiple ISPs from drilling messy holes and hanging tangled cables across your property facade. Partner with a trusted Digital Infrastructure Asset Manager to pre-wire your building risers or estate drainage ducts at <strong class="text-white">100% our capital cost</strong>:
+                        </p>
+
+                        <div class="grid sm:grid-cols-2 gap-4 mt-5 text-xs">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <strong class="text-orange-300 block text-sm mb-1"><i class="fa-solid fa-building-user mr-1.5 text-iworld-orange"></i> For Commercial Plaza Managers</strong>
+                                <p class="text-neutral-300 leading-relaxed">We provide your Facility Management Office with a <strong>complimentary, permanent high-speed administrative fiber link</strong> and zero-cost internal floor distribution that boosts occupancy appeal.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <strong class="text-lime-300 block text-sm mb-1"><i class="fa-solid fa-shield-halved mr-1.5 text-iworld-green"></i> For Gated Estate Excos</strong>
+                                <p class="text-neutral-300 leading-relaxed">We provide a <strong>complimentary permanent high-speed fiber drop to your Security Gatehouse</strong> to power estate perimeter cameras and access control gates while residents get instant plug-and-play internet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white text-iworld-charcoal rounded-2xl p-6 sm:p-7 shadow-lg">
+                        <span class="text-xs font-extrabold uppercase text-iworld-orange block">Fast-Track Property Pre-Wiring</span>
+                        <h4 class="font-display font-extrabold text-xl mt-1">Partner With Our Metro Strike Team</h4>
+                        <p class="text-xs text-neutral-600 mt-1.5 mb-5 leading-relaxed">
+                            Our engineering team conducts a clean, non-disruptive riser or drainage survey, deploys passive optical distribution at zero cost to you, and activates your complimentary management/gatehouse link immediately.
+                        </p>
+                        <button onclick="openAssessmentModal('EdgeFiber™ Gatekeeper Partnership: Free Pre-Wiring & Free Admin/Gatehouse Link', 'Plaza Facility Manager / Estate Exco')" class="w-full bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold py-3.5 px-5 rounded-xl shadow transition text-xs sm:text-sm">
+                            Request Free Property Pre-Wiring &amp; Admin Link →
+                        </button>
+                        <button onclick="setEdgeMode('tenant')" class="mt-3 w-full text-center text-xs font-bold text-neutral-500 hover:text-iworld-charcoal py-1.5">
+                            ← Switch back to Office Tenant &amp; Resident View
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. NEW INTERACTIVE MODULE 4: DOOR 3 — EdgeWireless™ PRODUCT SUITE
+            (Consolidating Existing iwn.ng Home, SME & Enterprise Fixed Wireless Broadband)
+         ========================================== -->
+    <section id="edgewireless-portal" class="py-16 sm:py-20 bg-white border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div>
+                    <!-- Official EdgeWireless™ Logo + Sub-Package Badges -->
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-iworld-orangeLight text-iworld-orange border border-iworld-orange/25">
+                            Door 3 • Nationwide Fixed Wireless Broadband Suite
+                        </span>
+                        <div class="bg-neutral-100 px-4 py-1.5 rounded-2xl border border-neutral-200 shadow-sm inline-flex items-center">
+                            <span class="font-display font-black text-2xl tracking-tight leading-none">
+                                <span class="text-iworld-orange">Edge</span><span class="text-iworld-green">Wireless</span><sup class="text-[10px] text-iworld-charcoal font-extrabold">TM</sup>
+                            </span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-iworld-orangeLight text-iworld-orange border border-iworld-orange/25">EdgeWireless™ Home</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-iworld-greenLight text-iworld-greenDark border border-iworld-green/30">EdgeWireless™ SME</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-neutral-200 text-iworld-charcoal">EdgeWireless™ Enterprise</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-iworld-charcoal">
+                        Fast, Resilient Fixed Wireless Internet Anywhere Across Our Coverage Footprint
+                    </h2>
+                    <p class="text-neutral-600 text-sm sm:text-base mt-1 max-w-3xl">
+                        Not inside a pre-lit fiber plaza or estate yet? <strong class="text-iworld-charcoal">EdgeWireless™</strong> brings i-World’s award-winning IP-MPLS and Point-to-Point/Multipoint microwave wireless infrastructure directly to your home, business, or corporate headquarters with world-class 24/7 support.
+                    </p>
+                </div>
+
+                <!-- Interactive 3-Tier EdgeWireless™ Switcher -->
+                <div class="flex flex-wrap gap-2 self-start">
+                    <button id="ewTab-home" onclick="renderEdgeWireless('home')" class="wireless-tab-active px-4 py-2.5 rounded-xl border-2 border-neutral-300 bg-neutral-100 font-display font-extrabold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-house-signal text-iworld-orange mr-1.5"></i> EdgeWireless™ Home
+                    </button>
+                    <button id="ewTab-sme" onclick="renderEdgeWireless('sme')" class="px-4 py-2.5 rounded-xl border-2 border-neutral-200 bg-neutral-100 text-iworld-charcoal hover:bg-neutral-200 font-display font-extrabold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-store text-iworld-green mr-1.5"></i> EdgeWireless™ SME
+                    </button>
+                    <button id="ewTab-enterprise" onclick="renderEdgeWireless('enterprise')" class="px-4 py-2.5 rounded-xl border-2 border-neutral-200 bg-neutral-100 text-iworld-charcoal hover:bg-neutral-200 font-display font-extrabold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-tower-broadcast text-iworld-orange mr-1.5"></i> EdgeWireless™ Enterprise
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic EdgeWireless™ Showcase Stage -->
+            <div id="edgeWirelessStage" class="bg-neutral-50 rounded-3xl p-6 sm:p-10 border border-neutral-200 shadow-md">
+                <!-- Populated by JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. INTERACTIVE MODULE 5: DOOR 4 — NGFEP SMART K-12™ SCHOOLS (KINDERGARTEN–12TH GRADE)
+         ========================================== -->
+    <section id="smart-schools" class="py-16 sm:py-20 bg-neutral-50 border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-neutral-200 shadow-md">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    
+                    <div class="lg:col-span-7">
+                        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-iworld-orangeLight text-iworld-orange border border-iworld-orange/25">
+                                Door 4 • Kindergarten to 12th Grade Smart Campus
+                            </span>
+                            <!-- Custom NGFEP K-12™ Logo Badge -->
+                            <div class="bg-neutral-100 px-4 py-1.5 rounded-2xl border border-neutral-200 shadow-sm inline-flex items-center">
+                                <span class="font-display font-black text-xl tracking-tight leading-none">
+                                    <span class="text-iworld-orange">NGFEP</span> <span class="text-iworld-green">K-12</span><sup class="text-[9px] text-iworld-charcoal font-extrabold">TM</sup>
+                                </span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-iworld-greenLight text-iworld-greenDark border border-iworld-green/30">
+                                <i class="fa-brands fa-google mr-1"></i> Official Google for Education Partner
+                            </span>
+                        </div>
+
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-iworld-charcoal leading-tight">
+                            Transform Your Kindergarten–12th Grade School Into a Global Digital Campus—With a 1-Term Free Pilot &amp; Zero Upfront CAPEX.
+                        </h2>
+                        <p class="text-xs sm:text-sm text-neutral-600 mt-3 leading-relaxed">
+                            Parents trust schools that deliver modern digital literacy and verifiable campus security. Instead of draining school capital reserves to purchase laptops, Wi-Fi gear, and cameras, <strong class="text-iworld-charcoal">i-World finances, deploys, powers, and manages your complete NGFEP K-12™ (Kindergarten to 12th Grade) Smart Campus ecosystem</strong>:
+                        </p>
+
+                        <div class="grid sm:grid-cols-2 gap-4 mt-6">
+                            <div class="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 shadow-sm">
+                                <h3 class="font-display font-bold text-sm text-iworld-charcoal flex items-center">
+                                    <i class="fa-solid fa-laptop-code text-iworld-orange mr-2"></i> Turnkey Digital Learning Hub
+                                </h3>
+                                <p class="text-xs text-neutral-600 mt-1 leading-relaxed">
+                                    Fully furnished Chromebook laboratory with secure charging carts, classroom retrofitting, and Google Workspace for Education licenses for teachers and students.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 shadow-sm">
+                                <h3 class="font-display font-bold text-sm text-iworld-charcoal flex items-center">
+                                    <i class="fa-solid fa-chalkboard-user text-iworld-greenDark mr-2"></i> Roving Onsite EdTech Facilitator
+                                </h3>
+                                <p class="text-xs text-neutral-600 mt-1 leading-relaxed">
+                                    Dedicated i-World EdTech officer assigned to train teachers continuously, guide digital classroom adoption, and handle instant hardware replacements.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 shadow-sm">
+                                <h3 class="font-display font-bold text-sm text-iworld-charcoal flex items-center">
+                                    <i class="fa-solid fa-shield-halved text-iworld-orange mr-2"></i> Federal Safe Schools AI Surveillance
+                                </h3>
+                                <p class="text-xs text-neutral-600 mt-1 leading-relaxed">
+                                    High-definition AI campus security cameras monitoring perimeters, entry gates, corridors, and administrative blocks in alignment with Federal Safe Schools policy.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 shadow-sm">
+                                <h3 class="font-display font-bold text-sm text-iworld-charcoal flex items-center">
+                                    <i class="fa-solid fa-plug-circle-bolt text-iworld-greenDark mr-2"></i> Campus Wi-Fi &amp; 24/7 IT Power Backup
+                                </h3>
+                                <p class="text-xs text-neutral-600 mt-1 leading-relaxed">
+                                    High-density campus-wide wireless network backed by our dedicated secondary power backup system exclusively for the school's IT &amp; security infrastructure.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Cols: 1-Term Free Proof of Concept Box -->
+                    <div class="lg:col-span-5 bg-iworld-dark text-white rounded-3xl p-6 sm:p-8 border border-neutral-800 shadow-xl">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-iworld-green/20 text-lime-300 border border-iworld-green/40">
+                            Trusted Institutional Onboarding
+                        </span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-3">
+                            1-Term Free Proof of Concept (PoC) Smart Campus Deployment
+                        </h3>
+                        <p class="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
+                            We earn your trust first by deploying the complete NGFEP K-12™ Smart Campus infrastructure at <strong class="text-white">Zero Initial Cost</strong> to your school for one full academic term.
+                        </p>
+                        <ul class="mt-4 pt-4 border-t border-neutral-800 space-y-2.5 text-xs text-neutral-200 mb-6">
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-circle-check text-iworld-green mt-0.5"></i>
+                                <span>Demonstrate visible digital transformation to parents, PTA, and board members before termly student sustainability billing begins.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-circle-check text-iworld-green mt-0.5"></i>
+                                <span>100% hardware maintenance, teacher training, and rapid 4-hour replacement guaranteed under our SLA.</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fa-solid fa-circle-check text-iworld-green mt-0.5"></i>
+                                <span>Active across Ibadan, Abeokuta/Ogun, Akure, Osogbo, Lagos, Ilorin &amp; Abuja corridors.</span>
+                            </li>
+                        </ul>
+                        <button onclick="openAssessmentModal('Apply for 1-Term Free NGFEP K-12™ Smart Campus Pilot', 'Private School Proprietor / Principal')" class="w-full bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold py-4 px-5 rounded-xl shadow-md transition text-xs sm:text-sm">
+                            Apply for 1-Term Free School Pilot →
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         9. INTERACTIVE MODULE 6: 4-CLICK "TRUST, CONTINUITY & CAPITAL DIAGNOSTIC"
+         ========================================== -->
+    <section id="risk-diagnostic" class="py-16 sm:py-20 bg-white border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-iworld-orangeLight text-iworld-orange border border-iworld-orange/25">
+                    30-Second Executive Self-Assessment
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-iworld-charcoal mt-2">
+                    The 4-Click Trust, Continuity &amp; Capital Diagnostic
+                </h2>
+                <p class="text-neutral-600 text-sm sm:text-base mt-2">
+                    Click the options below that match your organization's current reality to diagnose your vendor trust, power changeover, and balance-sheet exposure:
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left 7 Cols: 4 Interactive Questions -->
+                <div class="lg:col-span-7 space-y-4">
+                    
+                    <!-- Question 1: Vendor Trust & Accountability -->
+                    <div class="bg-neutral-50 p-5 rounded-2xl border border-neutral-200 shadow-sm">
+                        <div class="text-xs font-extrabold uppercase text-iworld-orange mb-1">1. Partner Trust &amp; Vendor Fragmentation</div>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-iworld-charcoal mb-3">
+                            When your internet, office Wi-Fi, cameras, or IT power backup has an issue, do you have one trusted partner or multiple contractors blaming each other?
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <button onclick="setDiagAnswer(1, 'multi', this)" class="diag-q1 diag-option-selected text-left p-3 rounded-xl border-2 border-neutral-200 bg-white text-xs sm:text-sm font-semibold transition flex items-center justify-between">
+                                <span>3 to 4+ contractors blaming each other</span>
+                                <i class="fa-solid fa-circle-check text-iworld-orange"></i>
+                            </button>
+                            <button onclick="setDiagAnswer(1, 'split', this)" class="diag-q1 text-left p-3 rounded-xl border-2 border-neutral-200 bg-white hover:bg-neutral-50 text-xs sm:text-sm font-semibold text-neutral-700 transition flex items-center justify-between">
+                                <span>2 vendors + our internal IT staff</span>
+                                <i class="fa-solid fa-circle-check text-neutral-300"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 2: Secondary IT Power Backup -->
+                    <div class="bg-neutral-50 p-5 rounded-2xl border border-neutral-200 shadow-sm">
+                        <div class="text-xs font-extrabold uppercase text-iworld-orange mb-1">2. Dedicated Secondary Power Backup for IT Infrastructure</div>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-iworld-charcoal mb-3">
+                            Does your IT rack and network have a dedicated 24/7 secondary power backup system so switches, POS/EMR, and cameras never reboot during power changeovers?
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <button onclick="setDiagAnswer(2, 'unprotected', this)" class="diag-q2 diag-option-selected text-left p-3 rounded-xl border-2 border-neutral-200 bg-white text-xs sm:text-sm font-semibold transition flex items-center justify-between">
+                                <span>No, power transitions still cause IT drops</span>
+                                <i class="fa-solid fa-circle-check text-iworld-orange"></i>
+                            </button>
+                            <button onclick="setDiagAnswer(2, 'agingups', this)" class="diag-q2 text-left p-3 rounded-xl border-2 border-neutral-200 bg-white hover:bg-neutral-50 text-xs sm:text-sm font-semibold text-neutral-700 transition flex items-center justify-between">
+                                <span>Our small office UPS units die quickly</span>
+                                <i class="fa-solid fa-circle-check text-neutral-300"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 3: Capital Preservation -->
+                    <div class="bg-neutral-50 p-5 rounded-2xl border border-neutral-200 shadow-sm">
+                        <div class="text-xs font-extrabold uppercase text-iworld-orange mb-1">3. Capital Preservation (CAPEX vs. Zero-CAPEX)</div>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-iworld-charcoal mb-3">
+                            Have you postponed upgrading your office network, Wi-Fi, or security infrastructure in the last 12 months due to high upfront hardware costs?
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <button onclick="setDiagAnswer(3, 'delayed', this)" class="diag-q3 diag-option-selected text-left p-3 rounded-xl border-2 border-neutral-200 bg-white text-xs sm:text-sm font-semibold transition flex items-center justify-between">
+                                <span>Yes, we preserve cash for core operations</span>
+                                <i class="fa-solid fa-circle-check text-iworld-orange"></i>
+                            </button>
+                            <button onclick="setDiagAnswer(3, 'capex', this)" class="diag-q3 text-left p-3 rounded-xl border-2 border-neutral-200 bg-white hover:bg-neutral-50 text-xs sm:text-sm font-semibold text-neutral-700 transition flex items-center justify-between">
+                                <span>We still buy depreciating gear upfront</span>
+                                <i class="fa-solid fa-circle-check text-neutral-300"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 4: Hardware Replacement Risk -->
+                    <div class="bg-neutral-50 p-5 rounded-2xl border border-neutral-200 shadow-sm">
+                        <div class="text-xs font-extrabold uppercase text-iworld-orange mb-1">4. Hardware Failure &amp; Replacement Liability</div>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-iworld-charcoal mb-3">
+                            If a core switch, router, access point, or camera fails tomorrow from a power surge, who pays to replace it?
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <button onclick="setDiagAnswer(4, 'client', this)" class="diag-q4 diag-option-selected text-left p-3 rounded-xl border-2 border-neutral-200 bg-white text-xs sm:text-sm font-semibold transition flex items-center justify-between">
+                                <span>Our organization pays 100% to replace it</span>
+                                <i class="fa-solid fa-circle-check text-iworld-orange"></i>
+                            </button>
+                            <button onclick="setDiagAnswer(4, 'downtime', this)" class="diag-q4 text-left p-3 rounded-xl border-2 border-neutral-200 bg-white hover:bg-neutral-50 text-xs sm:text-sm font-semibold text-neutral-700 transition flex items-center justify-between">
+                                <span>We suffer downtime waiting for approvals</span>
+                                <i class="fa-solid fa-circle-check text-neutral-300"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right 5 Cols: Dynamic Executive Diagnosis Output -->
+                <div class="lg:col-span-5 bg-iworld-dark text-white rounded-3xl p-6 sm:p-8 border border-neutral-800 shadow-xl sticky top-28">
+                    <div class="flex items-center justify-between border-b border-neutral-800 pb-4 mb-5">
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-400 block">Live Executive Diagnosis</span>
+                            <h3 class="font-display font-bold text-lg text-white">High Vendor, Continuity &amp; CAPEX Exposure</h3>
+                        </div>
+                        <div class="px-3 py-1.5 rounded-xl bg-iworld-orange/20 border border-iworld-orange/40 text-orange-300 font-display font-extrabold text-xs">
+                            Action Recommended
+                        </div>
+                    </div>
+
+                    <p id="diagSummaryText" class="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-5">
+                        Based on your selections, your organization is <strong class="text-white">refereeing multiple separate contractors</strong>, exposed to <strong class="text-white">IT reboots during power transitions</strong>, and <strong class="text-white">carrying 100% of the capital and replacement risk</strong> for depreciating IT equipment.
+                    </p>
+
+                    <div class="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-2.5 mb-6 text-xs">
+                        <div class="font-bold text-lime-300 uppercase tracking-wider">Your Trusted i-World Remedy:</div>
+                        <div class="flex items-start space-x-2 text-neutral-200">
+                            <i class="fa-solid fa-circle-check text-iworld-green mt-0.5"></i>
+                            <span><strong>One Trusted Partner &amp; SLA:</strong> We unify connectivity, Wi-Fi/LAN, cybersecurity, AI surveillance, and intercoms under one accountable team.</span>
+                        </div>
+                        <div class="flex items-start space-x-2 text-neutral-200">
+                            <i class="fa-solid fa-circle-check text-iworld-green mt-0.5"></i>
+                            <span><strong>Dedicated Secondary IT Power Backup:</strong> Included in every deployment so your IT infrastructure runs 24/7 without transition drops.</span>
+                        </div>
+                        <div class="flex items-start space-x-2 text-neutral-200">
+                            <i class="fa-solid fa-circle-check text-iworld-green mt-0.5"></i>
+                            <span><strong>Zero Upfront CAPEX + Adopt &amp; Upgrade™:</strong> Onboard existing working gear at a lower fee and let us replace faulty units free of charge.</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openAssessmentModal('Claim Free On-Site Infrastructure & Continuity Audit', '4-Click Executive Diagnostic')" class="w-full bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold py-4 px-5 rounded-xl shadow-lg transition text-xs sm:text-sm flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Book Free Infrastructure &amp; Continuity Audit</span>
+                    </button>
+                    <a href="tel:08000033000" class="mt-3 w-full inline-flex items-center justify-center text-xs font-bold text-neutral-300 hover:text-white py-2">
+                        <i class="fa-solid fa-phone-volume text-iworld-green mr-1.5"></i> Or Call Toll-Free: 0800 003 3000
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         10. VERIFIED NIGERIAN CLIENT TRUST & TRANSFORMATION WALL
+             (All 6 Verified Testimonials + Institutional Case Studies)
+         ========================================== -->
+    <section id="before-after" class="py-16 sm:py-20 bg-neutral-50 border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-iworld-greenLight text-iworld-greenDark border border-iworld-green/30">
+                    Earned Trust Across Nigeria
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-iworld-charcoal mt-2">
+                    Trusted by Leading Nigerian Banks, Industries, Enterprises &amp; Institutions
+                </h2>
+                <p class="text-neutral-600 text-sm sm:text-base mt-2">
+                    See why decision-makers across manufacturing, microfinance banking, fintech, advisory, and education trust i-World Networks for 24/7 operational uptime.
+                </p>
+            </div>
+
+            <!-- Primary 3 Before/After Transformation Cards -->
+            <div class="grid lg:grid-cols-3 gap-6 mb-8">
+                <!-- Case 1: Kolomoni Microfinance Bank -->
+                <div class="rounded-3xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between bg-white">
+                    <div>
+                        <div class="bg-iworld-dark text-white p-5 flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-orange-300">Banking &amp; FinTech • Ibadan</span>
+                                <h3 class="font-display font-bold text-lg mt-0.5">Kolomoni Micro-Finance Bank</h3>
+                            </div>
+                            <span class="bg-white px-2.5 py-1 rounded-lg font-display font-extrabold text-xs">
+                                <span class="text-iworld-orange">Finance</span><span class="text-iworld-green">ONE</span><sup class="text-[8px] text-iworld-charcoal">TM</sup>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-3.5">
+                            <div class="p-3 rounded-2xl bg-red-50 border border-red-100">
+                                <span class="text-[11px] font-extrabold uppercase text-red-700 block mb-0.5">The Sector Challenge</span>
+                                <p class="text-xs text-neutral-700">Managing separate connectivity and branch IT contractors created transaction timeout risks and power switchover vulnerabilities.</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-iworld-greenLight border border-iworld-green/30">
+                                <span class="text-[11px] font-extrabold uppercase text-iworld-greenDark block mb-0.5">The Trusted i-World Outcome</span>
+                                <p class="text-xs text-neutral-800 font-medium">High-availability branch connectivity, CBN/NDPA-compliant segmentation, dedicated secondary IT power backup, and 24/7 NOC support.</p>
+                            </div>
+                            <blockquote class="text-xs text-neutral-600 italic border-l-2 border-iworld-orange pl-3">
+                                "Working with I-World has been an absolute pleasure. We are really enjoying top notch service and support at the moment."
+                            </blockquote>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openAssessmentModal('Financial Branch Continuity Audit (FinanceONE™)', 'Case Study: Kolomoni MfB')" class="w-full py-2.5 rounded-xl bg-neutral-100 hover:bg-iworld-orangeLight text-iworld-charcoal border border-neutral-200 font-bold text-xs transition">
+                            Book FinanceONE™ Audit →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case 2: Johnvents Industries -->
+                <div class="rounded-3xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between bg-white">
+                    <div>
+                        <div class="bg-iworld-dark text-white p-5 flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-lime-300">Manufacturing • Akure, Ondo</span>
+                                <h3 class="font-display font-bold text-lg mt-0.5">Johnvents Industries Ltd.</h3>
+                            </div>
+                            <span class="bg-white px-2.5 py-1 rounded-lg font-display font-extrabold text-xs">
+                                <span class="text-iworld-orange">Industry</span><span class="text-iworld-green">ONE</span><sup class="text-[8px] text-iworld-charcoal">TM</sup>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-3.5">
+                            <div class="p-3 rounded-2xl bg-red-50 border border-red-100">
+                                <span class="text-[11px] font-extrabold uppercase text-red-700 block mb-0.5">The Sector Challenge</span>
+                                <p class="text-xs text-neutral-700">Industrial environments and micro-power interruptions threatened ERP synchronization, plant automation, and supply-chain operations.</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-iworld-greenLight border border-iworld-green/30">
+                                <span class="text-[11px] font-extrabold uppercase text-iworld-greenDark block mb-0.5">The Trusted i-World Outcome</span>
+                                <p class="text-xs text-neutral-800 font-medium">Resilient industrial connectivity, IT/OT firewall separation, dedicated secondary IT power backup, and responsive 24/7 engineering support.</p>
+                            </div>
+                            <blockquote class="text-xs text-neutral-600 italic border-l-2 border-iworld-orange pl-3">
+                                "I-World has been fantastic! We enjoy fast internet with minimal downtime and excellent 24/7 customer service. The installation was smooth, and their pricing is competitive."
+                            </blockquote>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openAssessmentModal('Industrial Campus Continuity Audit (IndustryONE™)', 'Case Study: Johnvents Industries')" class="w-full py-2.5 rounded-xl bg-neutral-100 hover:bg-iworld-orangeLight text-iworld-charcoal border border-neutral-200 font-bold text-xs transition">
+                            Book IndustryONE™ Audit →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case 3: Finnew Fin-Tech & Lifeforte Smart Campus -->
+                <div class="rounded-3xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between bg-white">
+                    <div>
+                        <div class="bg-iworld-dark text-white p-5 flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-orange-300">FinTech &amp; Education • Ibadan</span>
+                                <h3 class="font-display font-bold text-lg mt-0.5">Finnew Fin-Tech &amp; Lifeforte</h3>
+                            </div>
+                            <span class="bg-white px-2.5 py-1 rounded-lg font-display font-extrabold text-xs">
+                                <span class="text-iworld-orange">NGFEP</span> <span class="text-iworld-green">K-12</span><sup class="text-[8px] text-iworld-charcoal">TM</sup>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-3.5">
+                            <div class="p-3 rounded-2xl bg-red-50 border border-red-100">
+                                <span class="text-[11px] font-extrabold uppercase text-red-700 block mb-0.5">The Sector Challenge</span>
+                                <p class="text-xs text-neutral-700">FinTech platforms and modern K-12 campuses require multi-year uptime stability without heavy upfront hardware capital drain.</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-iworld-greenLight border border-iworld-green/30">
+                                <span class="text-[11px] font-extrabold uppercase text-iworld-greenDark block mb-0.5">The Trusted i-World Outcome</span>
+                                <p class="text-xs text-neutral-800 font-medium">Multi-year high-speed broadband reliability, smart campus Chromebook &amp; Wi-Fi infrastructure, and 24/7 secondary IT power backup.</p>
+                            </div>
+                            <blockquote class="text-xs text-neutral-600 italic border-l-2 border-iworld-orange pl-3">
+                                "We've been using I-World Networks for years. This broadband company provides excellent services with top-notch internet speed." — Finnew Fin-Tech
+                            </blockquote>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openAssessmentModal('Smart Campus / Enterprise Continuity Audit', 'Case Study: Finnew & Lifeforte')" class="w-full py-2.5 rounded-xl bg-neutral-100 hover:bg-iworld-orangeLight text-iworld-charcoal border border-neutral-200 font-bold text-xs transition">
+                            Request Free Assessment →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Verified Client Voices from iwn.ng -->
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-neutral-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <strong class="font-display text-sm text-iworld-charcoal">BST Consulting Nigeria Ltd</strong>
+                        <span class="text-[11px] font-semibold text-iworld-orange">Ibadan, Oyo State</span>
+                    </div>
+                    <p class="text-xs text-neutral-600 italic leading-relaxed">
+                        "We rarely experience any downtime, and the upload and download speeds are consistently impressive. The technical support team is highly responsive."
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-neutral-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <strong class="font-display text-sm text-iworld-charcoal">ITC Advisory Services</strong>
+                        <span class="text-[11px] font-semibold text-iworld-greenDark">Ibadan, Oyo State</span>
+                    </div>
+                    <p class="text-xs text-neutral-600 italic leading-relaxed">
+                        "I-World arrived at the perfect time when we needed to change our ISP. Their affordability and reliability have made our experience exceptional."
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-neutral-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <strong class="font-display text-sm text-iworld-charcoal">RCCG (Jesus Embassy)</strong>
+                        <span class="text-[11px] font-semibold text-iworld-orange">Ibadan, Oyo State</span>
+                    </div>
+                    <p class="text-xs text-neutral-600 italic leading-relaxed">
+                        "Our connection is very fast; we can stream our services online without any network interruptions. It is also reliable; the network is always available."
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         11. FOOTER & INSTANT TOLL-FREE CALL BANNER
+         ========================================== -->
+    <footer class="bg-iworld-deeper text-neutral-400 py-14 pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-[#E86C1F] via-[#D15B12] to-[#2B2B2B] rounded-3xl p-6 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 mb-10 shadow-xl border border-white/10">
+                <div class="max-w-2xl text-center lg:text-left">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-lime-300">Your Trusted Partner • Zero Upfront CAPEX • 60-Minute Proposal Turnaround</span>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">
+                        Ready to Hand Over Your IT Headaches to a Trusted Digital Infrastructure Partner?
+                    </h3>
+                    <p class="text-orange-100 text-xs sm:text-sm mt-2">
+                        Call our Solution Architects toll-free at <strong>0800 003 3000</strong> (100% free on MTN, Airtel, Glo &amp; 9mobile) or schedule your non-disruptive physical site audit today.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                    <a href="tel:08000033000" class="bg-iworld-green hover:bg-iworld-greenDark text-neutral-950 font-extrabold text-sm px-6 py-4 rounded-xl text-center shadow-lg transition">
+                        <i class="fa-solid fa-phone-volume mr-1.5"></i> Call 0800 003 3000
+                    </a>
+                    <button onclick="openAssessmentModal('Book Free On-Site Infrastructure & Continuity Audit', 'Footer Banner CTA')" class="bg-white hover:bg-neutral-100 text-iworld-charcoal font-extrabold text-sm px-6 py-4 rounded-xl transition shadow-lg">
+                        Book Free Audit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Brand Strip with Unmistakable Master Logo Lockup -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-neutral-800">
+                <div class="bg-white px-4 py-2 rounded-2xl inline-flex items-center shadow-sm">
+                    <svg class="h-9 w-[74px] shrink-0 overflow-visible" viewBox="0 0 112 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="15" cy="13" r="8" fill="url(#topLimeSphere)" />
+                        <ellipse cx="12.5" cy="10.2" rx="3" ry="1.8" fill="#FFFFFF" fill-opacity="0.65" />
+                        <path d="M8.5 25 C8.5 22, 21.5 22, 21.5 25 L21.5 51 C21.5 54.5, 8.5 54.5, 8.5 51 Z" fill="url(#topOrangeStem)" />
+                        <path d="M26 36.5 L38 33.5 C40 33, 40.8 38, 38.8 38.5 L26.8 41.5 C24.8 42, 24 37, 26 36.5 Z" fill="#2B2B2B" />
+                        <path d="M44 31 C46 26, 52 26, 53.5 31 L58.5 46 L70 22 C73 17, 79 17, 82 23 L87.5 37.5 L78.5 42.5 L73.5 31 L61 53 C58 57.5, 51 56.5, 49 50.5 Z" fill="url(#topOrangeStem)" />
+                        <path d="M77 41.5 C79 38.5, 84 38.5, 86 42.5 L90 48.5 L104 7 C106.5 2, 113.5 4, 111 10 L94 56 C91 61, 83.5 60, 79.5 53.5 L76 46 C75 44, 76 42.5, 77 41.5 Z" fill="url(#topGreenSwoosh)" />
+                    </svg>
+                    <div class="flex flex-col justify-center -ml-1 leading-none">
+                        <span class="font-display font-black text-[26px] tracking-tight text-[#2B2B2B] leading-[0.88]">orld</span>
+                        <span class="font-sans font-semibold text-[10px] tracking-[0.06em] text-[#2B2B2B] self-end mt-0.5">Networks</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold">
+                    <a href="#industry-ecosystems" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-iworld-orange"><span class="text-iworld-orange">i-World</span> <span class="text-iworld-green">ONE™</span></a>
+                    <a href="#edgefiber-portal" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-iworld-orange"><span class="text-iworld-orange">Edge</span><span class="text-iworld-green">Fiber™</span></a>
+                    <a href="#edgewireless-portal" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-iworld-orange"><span class="text-iworld-orange">Edge</span><span class="text-iworld-green">Wireless™</span></a>
+                    <a href="#smart-schools" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-iworld-orange"><span class="text-iworld-orange">NGFEP</span> <span class="text-iworld-green">K-12™</span></a>
+                    <a href="#capex-vs-utility" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-iworld-orange"><span class="text-iworld-orange">Adopt</span>&amp;<span class="text-iworld-green">Upgrade™</span></a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between text-xs gap-4 pt-6">
+                <p>© 2026 i-World Networks Ltd. (https://iwn.ng) • Nigeria's Most Trusted Digital Infrastructure Asset Management Company.</p>
+                <p class="text-neutral-300">Regional Engineering Hubs: <strong>Lagos • Ibadan • Abeokuta • Akure • Osogbo • Ilorin • Abuja</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Mobile/Desktop Quick-Action Call & Audit Bar -->
+    <div class="fixed bottom-4 right-4 left-4 sm:left-auto z-40 flex items-center justify-between sm:justify-end gap-2 pointer-events-none">
+        <a href="tel:08000033000" class="pointer-events-auto bg-iworld-green hover:bg-iworld-greenDark text-neutral-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl flex items-center space-x-2">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>Toll-Free: 0800 003 3000</span>
+        </a>
+        <button onclick="openAssessmentModal('Book Free On-Site Infrastructure & Continuity Audit', 'Floating Quick-Action Bar')" class="pointer-events-auto bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl flex items-center space-x-2">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Book Free Audit</span>
+        </button>
+    </div>
+
+    <!-- ==========================================
+         12. INTERACTIVE "BOOK YOUR FREE ON-SITE INFRASTRUCTURE AUDIT" MODAL
+         ========================================== -->
+    <div id="assessmentModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-neutral-200 relative my-8">
+            <button onclick="closeAssessmentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 flex items-center justify-center" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modalFormContainer">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-iworld-greenLight text-iworld-greenDark uppercase border border-iworld-green/30">
+                    <i class="fa-solid fa-bolt mr-1 text-iworld-orange"></i> Trusted Zero-CAPEX Proposal Within 60 Minutes of Audit
+                </span>
+                <h3 id="modalTitleText" class="font-display font-extrabold text-xl sm:text-2xl text-iworld-charcoal mt-2">
+                    Book Your Free On-Site Infrastructure Audit
+                </h3>
+                <p class="text-xs text-neutral-600 mt-1 mb-5">
+                    Our pre-sales engineers inspect your connectivity, wireless coverage, secondary IT power backup needs, cybersecurity segmentation, and existing hardware—and deliver a bundled proposal within 60 minutes.
+                </p>
+
+                <form onsubmit="submitAssessmentForm(event)" class="space-y-3.5">
+                    <input type="hidden" id="modalContextInput">
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-700 uppercase mb-1">Full Name &amp; Title *</label>
+                        <input type="text" id="leadName" required placeholder="e.g., Tunde Bakare (MD / CFO / COO / Proprietor)" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-iworld-orange">
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-700 uppercase mb-1">Organization / Property *</label>
+                            <input type="text" id="leadOrg" required placeholder="Company, Plaza, Estate, Home or School" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-iworld-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-700 uppercase mb-1">Direct Phone / WhatsApp *</label>
+                            <input type="tel" id="leadPhone" required placeholder="0803 000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-iworld-orange">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-700 uppercase mb-1">City Corridor *</label>
+                            <select id="leadCity" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white">
+                                <option>Lagos</option>
+                                <option>Ibadan</option>
+                                <option>Abeokuta / Ogun</option>
+                                <option>Akure / Ondo</option>
+                                <option>Osogbo / Osun</option>
+                                <option>Abuja FCT</option>
+                                <option>Ilorin / Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-700 uppercase mb-1">Product Suite *</label>
+                            <select class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white">
+                                <option>i-World ONE™ (Zero-CAPEX Managed IT &amp; Secondary Power)</option>
+                                <option>Adopt &amp; Upgrade™ (Onboard Existing Working Gear)</option>
+                                <option>EdgeFiber™ (60 Days Free + 2-Hr Plaza/Estate Activation)</option>
+                                <option>EdgeFiber™ Gatekeeper (Free Admin/Gatehouse Link)</option>
+                                <option>EdgeWireless™ (Home, SME or Enterprise Wireless)</option>
+                                <option>NGFEP K-12™ School (1-Term Free Kindergarten–12th Pilot)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold py-3.5 rounded-xl shadow transition text-sm">
+                        Confirm My Request
+                    </button>
+                </form>
+            </div>
+
+            <div id="modalSuccessContainer" class="hidden text-center py-6">
+                <div class="w-14 h-14 rounded-full bg-iworld-greenLight text-iworld-greenDark flex items-center justify-center mx-auto mb-3 text-2xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 id="modalSuccessHeading" class="font-display font-extrabold text-xl text-iworld-charcoal">Request Confirmed!</h4>
+                <p id="modalSuccessText" class="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed"></p>
+                <div class="mt-5 flex justify-center gap-3">
+                    <a href="tel:08000033000" class="bg-iworld-green text-neutral-950 font-extrabold px-5 py-2.5 rounded-xl text-xs">Call 0800 003 3000 Now</a>
+                    <button onclick="closeAssessmentModal()" class="bg-neutral-200 text-iworld-charcoal font-bold px-5 py-2.5 rounded-xl text-xs">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         13. INTERACTIVE JAVASCRIPT ENGINE
+         ========================================== -->
+    <script>
+        // Helper to generate custom sector sub-brand logos matching EdgeFiber™ & i-World Networks brand guidelines
+        function createSubBrandLogoSVG(prefixText) {
+            return `
+                <div class="bg-white px-4 py-2 rounded-2xl border border-neutral-200 shadow-sm inline-flex items-center">
+                    <span class="font-display font-black text-2xl sm:text-3xl tracking-tight leading-none">
+                        <span style="color:#E86C1F">${prefixText}</span><span style="color:#84B826">ONE</span><sup class="text-[11px] font-extrabold ml-0.5" style="color:#2B2B2B">TM</sup>
+                    </span>
+                </div>
+            `;
+        }
+
+        // 1. JUMP TO DOOR FROM HERO 4-DOOR SELF-SELECTOR
+        function jumpToDoor(doorNum) {
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById('doorCard-' + i);
+                if (card) {
+                    if (i === doorNum) card.classList.add('door-active');
+                    else card.classList.remove('door-active');
+                }
+            }
+            if (doorNum === 1) {
+                document.getElementById('industry-ecosystems').scrollIntoView({ behavior: 'smooth' });
+            } else if (doorNum === 2) {
+                document.getElementById('edgefiber-portal').scrollIntoView({ behavior: 'smooth' });
+            } else if (doorNum === 3) {
+                document.getElementById('edgewireless-portal').scrollIntoView({ behavior: 'smooth' });
+            } else if (doorNum === 4) {
+                document.getElementById('smart-schools').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 2. INTERACTIVE MODULE 1: "THE OLD WAY VS. THE TRUSTED i-WORLD UTILITY WAY"
+        function setModelView(mode) {
+            const stage = document.getElementById('modelComparisonStage');
+            const btnOld = document.getElementById('modelBtnOld');
+            const btnNew = document.getElementById('modelBtnNew');
+
+            if (mode === 'old') {
+                btnOld.className = "px-4 sm:px-6 py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-red-600 text-white shadow transition flex items-center space-x-2";
+                btnNew.className = "px-4 sm:px-6 py-3 rounded-xl font-display font-bold text-xs sm:text-sm text-neutral-700 hover:text-neutral-950 transition flex items-center space-x-2";
+                stage.className = "rounded-3xl p-6 sm:p-10 transition-all duration-300 bg-iworld-dark text-white border-2 border-red-500/50 shadow-xl";
+
+                stage.innerHTML = `
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-red-500/20 text-red-300 border border-red-400/30">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i> The Old Way: Traditional Fragmented IT Ownership
+                            </span>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-3">
+                                Heavy Upfront CAPEX, Unprotected IT Power Drops &amp; 4 Separate Vendors Blaming Each Other.
+                            </h3>
+                            <p class="text-neutral-300 text-xs sm:text-sm mt-3 leading-relaxed">
+                                Under the legacy model, your organization absorbs 100% of the capital drain, hardware replacement bills, and vendor finger-pointing:
+                            </p>
+                            <div class="grid sm:grid-cols-2 gap-3.5 mt-5 text-xs">
+                                <div class="p-3.5 rounded-xl bg-red-950/40 border border-red-500/30">
+                                    <strong class="text-red-300 block mb-1"><i class="fa-solid fa-sack-xmark mr-1.5"></i> Heavy Upfront Capital Drain</strong>
+                                    <span class="text-neutral-300">Large, FX-exposed upfront cash outlays required for routers, switches, firewalls, Wi-Fi, and cameras.</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-red-950/40 border border-red-500/30">
+                                    <strong class="text-red-300 block mb-1"><i class="fa-solid fa-users-slash mr-1.5"></i> The Vendor Blame Game</strong>
+                                    <span class="text-neutral-300">Your ISP, networking technician, CCTV installer, and power contractor blame each other during outages.</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-red-950/40 border border-red-500/30">
+                                    <strong class="text-red-300 block mb-1"><i class="fa-solid fa-plug-circle-xmark mr-1.5"></i> IT Reboots on Power Transitions</strong>
+                                    <span class="text-neutral-300">Without a dedicated 24/7 secondary power backup exclusively for the IT rack, switches and POS/EMR freeze during power shifts.</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-red-950/40 border border-red-500/30">
+                                    <strong class="text-red-300 block mb-1"><i class="fa-solid fa-file-invoice mr-1.5"></i> Surprise Replacement Bills</strong>
+                                    <span class="text-neutral-300">Every faulty switch, camera, or router triggers an unbudgeted emergency replacement invoice.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 bg-neutral-900 p-6 rounded-2xl border border-neutral-800 text-center">
+                            <div class="w-14 h-14 rounded-2xl bg-iworld-green/20 text-iworld-green flex items-center justify-center mx-auto mb-3 text-2xl">
+                                <i class="fa-solid fa-handshake-simple"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-white">Switch to a Trusted Single-SLA Partner</h4>
+                            <p class="text-xs text-neutral-300 mt-1 mb-5">See how i-World finances, powers, owns, and manages your entire digital backbone under one trusted SLA and one predictable monthly subscription.</p>
+                            <button onclick="setModelView('new')" class="w-full bg-iworld-green hover:bg-iworld-greenDark text-neutral-950 font-extrabold py-3.5 px-4 rounded-xl text-xs sm:text-sm transition">
+                                View The Trusted i-World Way →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                btnNew.className = "px-4 sm:px-6 py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-iworld-green text-neutral-950 shadow transition flex items-center space-x-2";
+                btnOld.className = "px-4 sm:px-6 py-3 rounded-xl font-display font-bold text-xs sm:text-sm text-neutral-700 hover:text-neutral-950 transition flex items-center space-x-2";
+                stage.className = "rounded-3xl p-6 sm:p-10 transition-all duration-300 bg-iworld-dark text-white border-2 border-iworld-green shadow-xl";
+
+                stage.innerHTML = `
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-iworld-green/20 text-lime-300 border border-iworld-green/40">
+                                <i class="fa-solid fa-circle-check mr-1 text-iworld-green"></i> The Trusted i-World Utility Way: Pure Managed Infrastructure (MaaS)
+                            </span>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-3">
+                                Total Trust. Zero Upfront CAPEX. Dedicated Secondary IT Power Backup for 24/7 Continuity.
+                            </h3>
+                            <p class="text-neutral-300 text-xs sm:text-sm mt-3 leading-relaxed">
+                                We move beyond the internet drop point to finance, deploy, power, own, and manage your complete digital ecosystem under one trusted, outcome-driven SLA:
+                            </p>
+                            <div class="grid sm:grid-cols-2 gap-3.5 mt-5 text-xs">
+                                <div class="p-3.5 rounded-xl bg-white/5 border border-iworld-green/30">
+                                    <strong class="text-lime-300 block mb-1"><i class="fa-solid fa-coins mr-1.5 text-iworld-orange"></i> 100% Zero Upfront CAPEX</strong>
+                                    <span class="text-neutral-200">Keep your capital in your core business. Convert heavy hardware purchases into a predictable monthly OPEX utility.</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white/5 border border-iworld-green/30">
+                                    <strong class="text-lime-300 block mb-1"><i class="fa-solid fa-plug-circle-bolt mr-1.5 text-iworld-green"></i> 24/7 Secondary IT Power Backup</strong>
+                                    <span class="text-neutral-200">Dedicated secondary power backup system exclusively for your IT rack and endpoints so your systems never drop.</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white/5 border border-iworld-green/30">
+                                    <strong class="text-lime-300 block mb-1"><i class="fa-solid fa-handshake mr-1.5 text-iworld-orange"></i> One Trusted Partner &amp; SLA</strong>
+                                    <span class="text-neutral-200">Connectivity, Wi-Fi/LAN, cybersecurity, AI CCTV, intercoms, and IT power backup managed by one accountable team.</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white/5 border border-iworld-green/30">
+                                    <strong class="text-lime-300 block mb-1"><i class="fa-solid fa-rotate mr-1.5 text-iworld-green"></i> Adopt &amp; Upgrade™ + Free Swaps</strong>
+                                    <span class="text-neutral-200">We onboard your existing working hardware at a lower fee and replace any faulty managed device at zero extra cost.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 bg-white text-iworld-charcoal p-6 rounded-2xl shadow-lg text-center">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-iworld-orangeLight text-iworld-orange">60-Minute CPQ Proposal Engine</span>
+                            <h4 class="font-display font-extrabold text-xl mt-2">Get Your Custom Zero-CAPEX Utility Proposal</h4>
+                            <p class="text-xs text-neutral-600 mt-1 mb-5">Book a non-disruptive physical site audit. We evaluate your current setup (including existing gear you want us to adopt) and issue a bundled monthly subscription quote within 60 minutes.</p>
+                            <button onclick="openAssessmentModal('Book Free On-Site Infrastructure & Continuity Audit', 'CAPEX vs Utility Comparison Card')" class="w-full bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold py-3.5 px-4 rounded-xl text-xs sm:text-sm shadow transition">
+                                Book Free On-Site Audit →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // 3. INTERACTIVE MODULE 2: 7 INDUSTRY CONTINUITY ECOSYSTEMS (WITH TRUST + SECONDARY IT POWER BACKUP LAYER)
+        const sectorData = {
+            finance: {
+                prefix: "Finance",
+                subtitle: "Banks, Microfinance Banks, FinTechs & Insurance",
+                title: "Trusted Branch Continuity, CBN/NDPA-Compliant Segmentation & Dedicated Secondary IT Power Backup.",
+                headache: "Single-link failures, power changeover drops, and unsegmented branch networks freeze ATMs and teller screens, stall customer queues, and create compliance audit risks.",
+                impact: "Lost transaction fees, customer churn in banking halls, regulatory penalties under CBN/NDPA mandates, and multi-vendor finger-pointing during branch downtime.",
+                layers: [
+                    "High-Availability Connectivity: Dual-link automatic failover (EdgeFiber™ + EdgeWireless™) ensuring teller workflows, ATMs, and POS gateways never drop.",
+                    "Dedicated 24/7 Secondary IT Power Backup: Isolated secondary power backup system exclusively for branch IT racks, switches, and ATMs to eliminate changeover reboots.",
+                    "CBN & NDPA Network Segmentation: Next-Gen Firewall isolation separating core banking and ATM subnets from staff and public Wi-Fi.",
+                    "Vault & Lobby AI Surveillance: Facial-recognition intelligent monitoring with 60-day local audit archiving across vaults and ATM lobbies.",
+                    "Encrypted Inter-Branch Intercoms: Zero-cost IP voice calling connecting tellers, branch managers, and head office over isolated voice channels."
+                ]
+            },
+            health: {
+                prefix: "Health",
+                subtitle: "Hospitals, Diagnostic Centers & Multi-Specialty Clinics",
+                title: "Trusted 24/7 Clinical Uptime for Electronic Medical Records (EMR), Diagnostics & Hospital Security.",
+                headache: "When clinical networks falter or power changeovers reboot hospital switches, EMR servers go unreachable, radiology scan transfers stall, and sensitive wards lose visibility.",
+                impact: "Delayed clinical decision-making, stalled patient admissions and billing revenue, and compromised pharmacy or ICU security oversight.",
+                layers: [
+                    "Dedicated Clinical Connectivity: High-capacity symmetrical links with automatic wireless failover for instant EMR and PACS diagnostic imaging access.",
+                    "Dedicated 24/7 Secondary IT Power Backup: Secondary power backup system exclusively supporting hospital servers, clinical switches, Wi-Fi, intercoms, and cameras 24/7.",
+                    "Isolated Medical Subnets: Strict logical separation keeping clinical data and diagnostic devices insulated from patient and visitor Wi-Fi.",
+                    "ICU & Pharmacy AI Surveillance: High-definition intelligent camera monitoring across ICUs, pharmacies, reception, and corridors.",
+                    "Clinical Voice Intercoms: Instant, zero-cost desk-to-desk voice intercoms linking nurse stations, doctors' consulting rooms, and laboratories."
+                ]
+            },
+            hotel: {
+                prefix: "Hotel",
+                subtitle: "Hotels, Resorts & Serviced Apartments",
+                title: "Dead-Zone-Free Guest Wi-Fi Everywhere, Protected Front-Desk Check-Ins & 24/7 Property Security.",
+                headache: "Guest bedroom Wi-Fi dead zones, frozen Property Management System (PMS) terminals during power transitions, and unmonitored corridors ruin guest ratings.",
+                impact: "Poor online hospitality reviews, lost conference and corporate bookings, front-desk billing bottlenecks, and guest security liabilities.",
+                layers: [
+                    "Property-Wide High-Density Wi-Fi: Seamless wireless roaming from guest rooms and conference halls to outdoor lounges with branded captive portal login.",
+                    "Dedicated 24/7 Secondary IT Power Backup: Secondary power backup system exclusively for front-desk PMS terminals, core switches, guest Wi-Fi, and surveillance.",
+                    "Guest & Corporate Isolation: Hardware firewall separation protecting hotel accounting and keycard systems from public guest traffic.",
+                    "Low-Light Hallway & Perimeter AI CCTV: Continuous high-definition security visibility across corridors, lobbies, car parks, and entry points.",
+                    "In-Room Guest IP Intercoms: Modern room-to-reception, concierge, and restaurant voice communications with zero call charges."
+                ]
+            },
+            retail: {
+                prefix: "Retail",
+                subtitle: "Supermarkets, Pharmacy Chains & Quick-Service Restaurants",
+                title: "Instant POS Checkout Processing, Secondary IT Power Backup & Anti-Shrinkage Store Surveillance.",
+                headache: "Power switchover drops and unstable checkout connections cause failed customer transfers and long queues, while camera blind spots fuel inventory shrinkage.",
+                impact: "Abandoned shopping carts at checkout, delayed multi-branch ERP inventory reconciliation, and preventable stock and cash leakage.",
+                layers: [
+                    "Dedicated Storefront Connectivity: Priority bandwidth engineered for instant POS card/transfer approvals and real-time cloud ERP sync.",
+                    "Dedicated 24/7 Secondary IT Power Backup: Secondary power backup system exclusively keeping POS checkout switches, payment gateways, and store cameras running 24/7.",
+                    "Protected Payment VLANs: Dedicated network isolation safeguarding POS payment terminals from back-office or public Wi-Fi traffic.",
+                    "Anti-Shrinkage AI Surveillance: High-definition intelligent cameras monitoring cash registers, high-value aisles, and stock receiving bays.",
+                    "Rapid Land-and-Expand Scaling: Add new branches, warehouses, or checkout lanes via a simple one-page addendum with zero upfront CAPEX."
+                ]
+            },
+            industry: {
+                prefix: "Industry",
+                subtitle: "Factories, Logistics Hubs, Agro-Industrial & Free Trade Zones",
+                title: "Ruggedized Industrial Campus Networking, IT/OT Firewall Isolation & Secondary IT/OT Power Backup.",
+                headache: "Factory heat, dust, vibration, and power transition gaps reset automated production controllers (PLCs/SCADA), spoil raw material batches, and disconnect warehouses.",
+                impact: "Spoiled production batches, costly assembly line restarts, disconnected yard machinery, and cross-network cyber exposure.",
+                layers: [
+                    "Industrial Campus Fiber & Private Wireless: High-capacity campus fiber, local edge compute cabinets, and wide-area wireless covering yards and warehouses.",
+                    "Dedicated 24/7 Secondary IT/OT Power Backup: Isolated secondary power backup system keeping industrial switches, PLC/SCADA gateways, and plant networks online through transitions.",
+                    "IT/OT Convergence Firewalls: Strict segmentation between plant-floor operational technology (OT), corporate IT offices, and staff housing networks.",
+                    "Thermal & Rugged AI Monitoring: Anti-corrosion and thermal cameras detecting machinery overheating early before breakdowns occur.",
+                    "Rugged Plant-Floor Intercoms: Weatherproof, noise-resistant IP intercoms connecting assembly lines, control rooms, and loading docks."
+                ]
+            },
+            gov: {
+                prefix: "Gov",
+                subtitle: "Federal & State MDAs, Judiciary & Public Sector Institutions",
+                title: "Zero-Downtime Citizen Portals, Encrypted Inter-Agency Intranets & Full NITDA/NDPA Compliance.",
+                headache: "Public-facing portals and registries suffer downtime during power disruptions, while inter-agency communications face cyber risks and strict compliance mandates.",
+                impact: "Stalled civic service delivery, vulnerability of sensitive government and judicial records, and NITDA/NDPA compliance exposure.",
+                layers: [
+                    "High-Availability Government Transit: Dedicated symmetrical fiber paired with automatic EdgeWireless™ failover and air-gapped encryption.",
+                    "Dedicated 24/7 Secondary IT Power Backup: Secondary power backup system exclusively supporting e-government portal servers, core switches, and security archives 24/7.",
+                    "NITDA & NDPA Compliant Firewalls: Deep-packet inspection and strict logical segmentation separating public portals, judicial vaults, and staff workflows.",
+                    "Perimeter & Access AI Surveillance: Facial-recognition access monitoring and perimeter cameras with 60-day local audit archiving.",
+                    "Encrypted Inter-Agency Voice: Secure SIP desk telephony and intercoms for confidential inter-departmental communication."
+                ]
+            },
+            event: {
+                prefix: "Event",
+                subtitle: "Conventions, Trade Expos, Stadiums & Cultural Festivals",
+                title: "Rapid-Deploy High-Density Crowd Wi-Fi, Priority POS Lanes & Portable Secondary IT Power Backup.",
+                headache: "Standard networks collapse under high-density crowd traffic, stalling ticket validation, vendor POS terminals, and live media broadcast streams.",
+                impact: "Long entry gate bottlenecks, failed merchant sales across exhibition booths, dropped live broadcasts, and crowd-safety blind spots.",
+                layers: [
+                    "Rapid-Deploy Bonded Backhaul: Multi-link high-capacity event connectivity engineered for thousands of simultaneous attendees and media crews.",
+                    "Portable 24/7 Secondary IT Power Backup: Self-contained secondary power backup unit exclusively keeping event switches, ticketing gates, POS lanes, and broadcast links live.",
+                    "4-Sector Traffic Segmentation: Dedicated priority lanes for merchant POS payments, live media encoders, and event ops—isolated from crowd Wi-Fi.",
+                    "Live Crowd-Control AI Surveillance: Rapidly deployed high-definition perimeter and crowd-density monitoring cameras.",
+                    "On-Site Engineering Command: Trusted i-World field engineers stationed on-site throughout your event for real-time management."
+                ]
+            }
+        };
+
+        function renderSector(key) {
+            document.querySelectorAll('.sec-pill').forEach(b => b.classList.remove('pill-active'));
+            const pill = document.getElementById('secPill-' + key);
+            if (pill) pill.classList.add('pill-active');
+
+            const s = sectorData[key];
+            const brandName = `${s.prefix}ONE™`;
+            const layersHtml = s.layers.map((item, idx) => {
+                const parts = item.split(':');
+                return `
+                    <li class="flex items-start space-x-3 p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 shadow-sm">
+                        <span class="w-6 h-6 rounded-lg bg-iworld-orange text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                        <span class="text-xs sm:text-sm text-neutral-700 leading-relaxed"><strong class="text-iworld-charcoal">${parts[0]}:</strong>${parts.slice(1).join(':')}</span>
+                    </li>
+                `;
+            }).join('');
+
+            document.getElementById('sectorDetailBox').innerHTML = `
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex flex-wrap items-center gap-3">
+                            ${createSubBrandLogoSVG(s.prefix)}
+                            <span class="text-xs font-bold text-neutral-500">${s.subtitle}</span>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-iworld-charcoal leading-tight">
+                            ${s.title}
+                        </h3>
+
+                        <div class="p-4 rounded-2xl bg-red-50 border border-red-200">
+                            <span class="text-xs font-extrabold uppercase text-red-700 block mb-1">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i> The Everyday Nigerian Operational Headache
+                            </span>
+                            <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">${s.headache}</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-iworld-orangeLight border border-iworld-orange/30">
+                            <span class="text-xs font-extrabold uppercase text-iworld-orangeDark block mb-1">
+                                <i class="fa-solid fa-chart-line-down mr-1"></i> Business Impact of Downtime
+                            </span>
+                            <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">${s.impact}</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-iworld-greenLight border border-iworld-green/35">
+                            <span class="text-xs font-extrabold uppercase text-iworld-greenDark block mb-1">
+                                <i class="fa-solid fa-recycle mr-1"></i> Trusted Adopt &amp; Upgrade™ Assurance
+                            </span>
+                            <p class="text-xs text-neutral-700 leading-relaxed">
+                                Have existing working switches, cabling, or cameras? We integrate them at a lower management fee and replace them at zero upfront cost when they age out.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-6 sm:p-7 rounded-2xl border border-neutral-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-iworld-charcoal">
+                                How ${brandName} Guarantees 24/7 Continuity (5 Managed Layers)
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-iworld-greenLight text-iworld-greenDark border border-iworld-green/30">Zero Upfront CAPEX</span>
+                        </div>
+                        <ul class="space-y-2.5 mb-6">
+                            ${layersHtml}
+                        </ul>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="openAssessmentModal('Book Free ${brandName} Infrastructure & Continuity Audit', '${brandName} — ${s.subtitle}')" class="flex-1 bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold py-3.5 px-5 rounded-xl shadow transition text-xs sm:text-sm">
+                                Book Free ${brandName} Site Audit →
+                            </button>
+                            <a href="tel:08000033000" class="sm:w-auto bg-neutral-100 hover:bg-neutral-200 text-iworld-charcoal border border-neutral-300 font-extrabold py-3.5 px-4 rounded-xl text-xs sm:text-sm text-center transition">
+                                <i class="fa-solid fa-phone text-iworld-greenDark mr-1"></i> Call 0800 003 3000
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 4. INTERACTIVE MODULE 3: EDGEFIBER™ DUAL-MODE PORTAL & CORRIDOR CHECKER
+        function setEdgeMode(mode) {
+            const viewTenant = document.getElementById('edgeView-tenant');
+            const viewGatekeeper = document.getElementById('edgeView-gatekeeper');
+            const btnTenant = document.getElementById('edgeModeBtn-tenant');
+            const btnGatekeeper = document.getElementById('edgeModeBtn-gatekeeper');
+
+            if (mode === 'tenant') {
+                viewTenant.classList.remove('hidden');
+                viewGatekeeper.classList.add('hidden');
+                btnTenant.className = "px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-iworld-orange text-white shadow transition";
+                btnGatekeeper.className = "px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-iworld-charcoal hover:text-black transition";
+            } else {
+                viewTenant.classList.add('hidden');
+                viewGatekeeper.classList.remove('hidden');
+                btnGatekeeper.className = "px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm bg-iworld-orange text-white shadow transition";
+                btnTenant.className = "px-4 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-iworld-charcoal hover:text-black transition";
+            }
+        }
+
+        function updateCorridorStatus() {
+            const city = document.getElementById('edgeCitySelect').value;
+            const tier = document.getElementById('edgeTierSelect').value;
+            const badge = document.getElementById('corridorStatusBadge');
+
+            if (tier.includes('Enterprise')) {
+                badge.innerHTML = `<i class="fa-solid fa-circle-check text-iworld-green mr-1"></i> <strong>${city.split('(')[0].trim()} Metro OFC Route Active:</strong> Eligible for Dedicated Uncontended Layer-2 / Direct Rack Centre Enterprise Connectivity with 99.9% SLA.`;
+            } else {
+                badge.innerHTML = `<i class="fa-solid fa-circle-check text-iworld-green mr-1"></i> <strong>${city.split('(')[0].trim()} Pre-Lit Corridor Active:</strong> Eligible for Zero Installation Fee, 60 Days Free (with 12-Month SLA), and 2-Hour Instant Activation.`;
+            }
+        }
+
+        function claimEdgeTrial() {
+            const city = document.getElementById('edgeCitySelect').value;
+            const tier = document.getElementById('edgeTierSelect').value;
+            openAssessmentModal(`EdgeFiber™ Activation: ${tier.split('(')[0].trim()}`, `${city} — ${tier}`);
+        }
+
+        // 5. NEW INTERACTIVE MODULE 4: EdgeWireless™ SUITE (CONSOLIDATING EXISTING iwn.ng HOME, SME & ENTERPRISE WIRELESS)
+        const edgeWirelessData = {
+            home: {
+                tierName: "EdgeWireless™ Home",
+                badge: "Residential Fixed Wireless Broadband & Smart Life",
+                headline: "Truly Unlimited, High-Speed Fixed Wireless Home Internet for 4K Streaming, Remote Work & Smart Home Security.",
+                summary: "Streamlined from i-World’s award-winning residential broadband and Smart Life services, EdgeWireless™ Home delivers ultra-stable fixed wireless Wi-Fi directly to residences and compounds outside pre-lit fiber estates—without hidden data caps or throttling.",
+                features: [
+                    "Buffer-Free 4K Entertainment & Gaming: Low-latency wireless broadband engineered for multiple family devices streaming and gaming simultaneously.",
+                    "Work-From-Home Reliability: Consistent upload and download speeds for executive video calls, cloud access, and remote collaboration.",
+                    "i-World Smart Life Ready: Seamless wireless backbone for smart home CCTV cameras, video doorbells, and home automation.",
+                    "24/7 Zero-Cost Customer Care: Direct access to our support engineers anytime via Toll-Free 0800 003 3000."
+                ],
+                idealFor: "Individual residences, townhomes, and family compounds across Lagos, Ibadan, Abeokuta, Akure, Osogbo, Ilorin & Abuja.",
+                ctaText: "Request EdgeWireless™ Home Installation"
+            },
+            sme: {
+                tierName: "EdgeWireless™ SME",
+                badge: "Small & Medium Business Fixed Wireless Connectivity",
+                headline: "Fast, Dependable Wireless Business Internet Built to Keep Growing SMEs, Retail Stores & Clinics Online.",
+                summary: "Designed for small and medium businesses located outside fiber-wired plazas, EdgeWireless™ SME provides high-speed, priority business wireless connectivity essential for cloud accounting, POS terminals, VoIP calls, and team productivity.",
+                features: [
+                    "Priority Business Contention: Engineered for commercial daytime traffic so POS terminals, cloud apps, and customer transactions stay fast.",
+                    "Rapid Roof-to-POP Deployment: Fast line-of-sight wireless installation connecting your office directly to the nearest i-World Point of Presence (POP).",
+                    "Seamless Upgrade Path to i-World ONE™: Start with EdgeWireless™ SME and easily bundle managed Wi-Fi, AI CCTV, and secondary IT power backup anytime.",
+                    "Responsive 24/7 Business Support: Dedicated technical support backed by our 5-time ISP of the Year operational pedigree."
+                ],
+                idealFor: "Growing SMEs, retail shops, pharmacies, law firms, agencies, and branch offices (3–25+ staff).",
+                ctaText: "Request EdgeWireless™ SME Business Connection"
+            },
+            enterprise: {
+                tierName: "EdgeWireless™ Enterprise",
+                badge: "Dedicated 1:1 Microwave Wireless & Redundant Failover",
+                headline: "Dedicated 1:1 Point-to-Point Microwave Connectivity & Automatic Wireless Failover Backed by a 99.9% SLA.",
+                summary: "Powered by i-World’s nationwide IP-MPLS backbone and Rack Centre interconnection, EdgeWireless™ Enterprise delivers uncontended, symmetrical microwave connectivity for corporate HQs, industrial campuses, and banks—as a primary link or diverse-path backup to fiber.",
+                features: [
+                    "Dedicated 1:1 Uncontended Throughput: Guaranteed symmetrical bandwidth with zero neighborhood sharing for mission-critical enterprise workloads.",
+                    "Immune to Road Construction Fiber Cuts: Air-link microwave architecture provides true physical path diversity when street fiber trenches are damaged.",
+                    "Google Cloud & Workspace Ready: Optimized routing for Google Cloud Services, ERP databases, and multi-branch VPN/SD-WAN interconnects.",
+                    "99.9% Institutional SLA & 24/7 NOC Telemetry: Proactive monitoring and priority field engineering response."
+                ],
+                idealFor: "Corporate Headquarters, Bank Branches, Industrial Plants, Universities, and Multi-Branch Enterprises.",
+                ctaText: "Book EdgeWireless™ Enterprise Line-of-Sight Survey"
+            }
+        };
+
+        function renderEdgeWireless(tierKey) {
+            ['home', 'sme', 'enterprise'].forEach(k => {
+                const btn = document.getElementById('ewTab-' + k);
+                if (btn) {
+                    if (k === tierKey) {
+                        btn.className = "wireless-tab-active px-4 py-2.5 rounded-xl border-2 border-neutral-300 bg-neutral-100 font-display font-extrabold text-xs sm:text-sm transition";
+                    } else {
+                        btn.className = "px-4 py-2.5 rounded-xl border-2 border-neutral-200 bg-neutral-100 text-iworld-charcoal hover:bg-neutral-200 font-display font-extrabold text-xs sm:text-sm transition";
+                    }
+                }
+            });
+
+            const d = edgeWirelessData[tierKey];
+            const suffix = tierKey === 'home' ? 'Home' : (tierKey === 'sme' ? 'SME' : 'Enterprise');
+            const featHtml = d.features.map((f, i) => {
+                const pts = f.split(':');
+                return `
+                    <li class="flex items-start space-x-3 p-3.5 rounded-xl bg-white border border-neutral-200 shadow-sm">
+                        <span class="w-6 h-6 rounded-lg bg-iworld-green text-neutral-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                        <span class="text-xs sm:text-sm text-neutral-700 leading-relaxed"><strong class="text-iworld-charcoal">${pts[0]}:</strong>${pts.slice(1).join(':')}</span>
+                    </li>
+                `;
+            }).join('');
+
+            document.getElementById('edgeWirelessStage').innerHTML = `
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="bg-white px-4 py-2 rounded-2xl border border-neutral-200 shadow-sm inline-flex items-center">
+                                <span class="font-display font-black text-2xl tracking-tight leading-none">
+                                    <span class="text-iworld-orange">Edge</span><span class="text-iworld-green">Wireless</span><sup class="text-[10px] text-iworld-charcoal font-extrabold">TM</sup>
+                                    <span class="text-iworld-charcoal ml-1 text-lg font-extrabold">${suffix}</span>
+                                </span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-iworld-orangeLight text-iworld-orange border border-iworld-orange/25">${d.badge}</span>
+                        </div>
+
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-iworld-charcoal leading-tight">
+                            ${d.headline}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                            ${d.summary}
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-iworld-greenLight border border-iworld-green/35">
+                            <span class="text-xs font-extrabold uppercase text-iworld-greenDark block mb-1">
+                                <i class="fa-solid fa-location-dot mr-1"></i> Ideal Deployment Profile
+                            </span>
+                            <p class="text-xs sm:text-sm text-neutral-800 font-medium">${d.idealFor}</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white border border-neutral-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase text-iworld-orange block">Want Zero-CAPEX Managed IT + Secondary Power Backup Too?</span>
+                                <p class="text-xs text-neutral-600 mt-0.5">Any EdgeWireless™ link can be bundled with our 24/7 Secondary IT Power Backup, Enterprise Wi-Fi, and AI CCTV.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-iworld-dark text-white p-6 sm:p-8 rounded-3xl border border-neutral-800 shadow-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-lime-300">
+                                <i class="fa-solid fa-signal mr-1 text-iworld-orange"></i> Key Capabilities (${d.tierName})
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-white">Nationwide POP Network</span>
+                        </div>
+                        <ul class="space-y-2.5 mb-6">
+                            ${featHtml}
+                        </ul>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="openAssessmentModal('${d.ctaText}', '${d.tierName} Inquiry')" class="flex-1 bg-iworld-orange hover:bg-iworld-orangeDark text-white font-extrabold py-3.5 px-5 rounded-xl shadow transition text-xs sm:text-sm">
+                                ${d.ctaText} →
+                            </button>
+                            <a href="tel:08000033000" class="sm:w-auto bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm text-center transition">
+                                <i class="fa-solid fa-phone-volume text-iworld-green mr-1"></i> 0800 003 3000
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 6. INTERACTIVE MODULE 6: 4-CLICK TRUST, CONTINUITY & CAPITAL DIAGNOSTIC
+        const diagState = { 1: 'multi', 2: 'unprotected', 3: 'delayed', 4: 'client' };
+
+        function setDiagAnswer(qNum, val, btnEl) {
+            diagState[qNum] = val;
+            document.querySelectorAll('.diag-q' + qNum).forEach(b => {
+                b.classList.remove('diag-option-selected');
+                const icon = b.querySelector('i');
+                if (icon) icon.className = "fa-solid fa-circle-check text-neutral-300";
+            });
+            btnEl.classList.add('diag-option-selected');
+            const activeIcon = btnEl.querySelector('i');
+            if (activeIcon) activeIcon.className = "fa-solid fa-circle-check text-iworld-orange";
+
+            const vendorPhrase = diagState[1] === 'multi'
+                ? "refereeing 3 to 4+ separate contractors when outages occur"
+                : "splitting accountability across multiple vendors and internal staff";
+
+            const powerPhrase = diagState[2] === 'unprotected'
+                ? "exposed to IT switch and POS/EMR reboots during power transitions"
+                : "relying on short-lived office UPS units that drop your network";
+
+            const capexPhrase = diagState[3] === 'delayed'
+                ? "postponing critical network and security upgrades to preserve cash"
+                : "tying up working capital in depreciating upfront hardware purchases";
+
+            document.getElementById('diagSummaryText').innerHTML = `
+                Based on your selections, your organization is <strong class="text-white">${vendorPhrase}</strong>, <strong class="text-white">${powerPhrase}</strong>, and <strong class="text-white">${capexPhrase}</strong>—while carrying 100% of equipment replacement risk.
+            `;
+        }
+
+        // 7. MOBILE NAV & MODAL CONTROLS
+        function toggleMobileNav() {
+            const m = document.getElementById('mobMenu');
+            const ic = document.getElementById('mobMenuIcon');
+            m.classList.toggle('hidden');
+            ic.className = m.classList.contains('hidden') ? "fa-solid fa-bars text-xl" : "fa-solid fa-xmark text-xl";
+        }
+
+        function openAssessmentModal(title, context) {
+            document.getElementById('modalTitleText').textContent = title;
+            document.getElementById('modalContextInput').value = context;
+            document.getElementById('modalFormContainer').classList.remove('hidden');
+            document.getElementById('modalSuccessContainer').classList.add('hidden');
+            document.getElementById('assessmentModal').classList.remove('hidden');
+        }
+
+        function closeAssessmentModal() {
+            document.getElementById('assessmentModal').classList.add('hidden');
+        }
+
+        function submitAssessmentForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('leadName').value;
+            const org = document.getElementById('leadOrg').value;
+            const city = document.getElementById('leadCity').value;
+
+            document.getElementById('modalFormContainer').classList.add('hidden');
+            document.getElementById('modalSuccessContainer').classList.remove('hidden');
+            document.getElementById('modalSuccessHeading').textContent = `Request Confirmed, ${name}!`;
+            document.getElementById('modalSuccessText').textContent = `Our Solution Architect team in ${city} has received your request for ${org}. We will contact you shortly to conduct your non-disruptive physical site assessment and deliver your tailored Zero-CAPEX proposal within 60 minutes of completing the audit.`;
+        }
+
+        window.onload = function() {
+            setModelView('new');
+            renderSector('finance');
+            renderEdgeWireless('home');
+        };
+    </script>
+</body>
+</html>
+
+Nov 14, 2026
+Website Redevelopment Meeting
+Invited Reformer Ejembi Kolade Adegelu Olumide Adelaja
+Attachments Website Redevelopment Meeting
+
+
+Summary
+Website structure and brand architecture were aligned, with pricing tools reviewed and fixed wireless branding established.
+
+Website Structure And Copywriting
+Website copywriting was revised to appeal broadly to major organizations instead of narrow sectors. Trademark terms were moved to dedicated subdomains while descriptive terms remained on the main landing page.
+
+Brand Naming And Trademarks
+Fixed wireless internet services were officially named Edge Wireless as the optimal trademark. Alternative legal representation will be found to expedite delayed trademark filings.
+
+CPQ Tool And Proposal Generation
+The Configure, Price, Quote system was demonstrated with a mock agricultural prospect to review margins and approval workflows. The bill of materials configuration will be independently reviewed.
+
+
+Decisions
+Aligned
+Google-style website structure with subdomains The team aligned to redesign the website using a main overview page linking to dedicated subdomains for each sector offering.
+Sector-based main navigation terminology The team agreed to use clear sector-based labels on the main navigation instead of internal product trademarks.
+Adoption and trademark registration of product brands The team agreed to adopt edge wireless for the ISP model and proceed with registering all product trademarks, including NGFP.
+Establishment of contract timeline and capital recovery The participants confirmed a minimum renewable contract timeline of 36 months alongside a 15-month capital recovery target.
+
+
+Next steps
+[Reformer Ejembi] Perform research: on website content direction and positioning to bring insights back to the team as soon as possible.
+[Reformer Ejembi] Create the promotional video draft: using the model website publication provided by Kolade for review next Monday.
+[Reformer Ejembi] Send the quotations and plans: to Kolade Adegelu to review the proposal details and pricing structures.
+[Reformer Ejembi] Fix the diagram: in the final proposal document to correct the broken visual elements.
+[Kolade Adegelu] Update the website content: to reflect local contexts and incorporate the word trust in the final drafts.
+[Kolade Adegelu] Complete the Jackex registration: by filling out the form to proceed with the upcoming site visit.
+[Kolade Adegelu] Send a company vehicle: to pick up Reformer for Wednesday's site visit in Ibadan.
+[Kolade Adegelu] Perform final adjustments to the website content: by rephrasing the text using Nigerian business tones and language nuances before sharing it.
+[Kolade Adegelu] Finalize the model website draft: by incorporating power backup and business continuity details to pass on to Reformer for the promotional video.
+[Kolade Adegelu] Share the manual back-end CPQ: with Reformer Ejembi to account for recurring bandwidth costs in pricing evaluations.
+[Kolade Adegelu] Finalize and share the website work: with the team to complete ongoing development tasks.
+[Kolade Adegelu] Provide feedback on the CPQ: to the team regarding configuration and pricing evaluation details.
+[Olumide Adelaja] Find an alternative trademark lawyer: to help fast-track the registration process for the company trademarks, including NGFP.
+
+
+Details
+Digital Infrastructure Business Model and Website Redirection: Kolade Adegelu introduced the company's novel business model as a premier digital infrastructure asset management company in Nigeria, holding infrastructure and capital on their balance sheets. Kolade Adegelu requested Reformer Ejembi to redesign the website content away from technical jargon to appeal psychologically to business owners and provide consumer education, which Reformer Ejembi acknowledged as a novel approach for the region.
+
+Website Structure Modeled After Google: Reformer Ejembi proposed structuring the website similarly to Google, featuring an all-encompassing main landing page with dedicated subdomains for various offerings such as internet services, hardware, renewable energy, and customizable software. Reformer Ejembi explained that this setup aims to eliminate multiple vendors and monthly invoices for enterprises by acting as a single point of contact for digital infrastructure needs.
+
+Content Depth and Sector-Specific Subdomains: Reformer Ejembi outlined that the website content must balance high-level insights for executive decision-makers with detailed business cases and customer examples for researchers. Reformer Ejembi explained that sector-specific subdomains will allow users to dive deeper into specialized areas, mirroring how Google organizes its main page and product pages (such as Workspace, Android, and Gemini).
+
+Demonstration of Google Website Architecture: Reformer Ejembi shared their screen to demonstrate Google's website architecture, showing how the main page provides a high-level overview while clicking specific products redirects users to dedicated subdomains where customer education and detailed information reside. Kolade Adegelu and Reformer Ejembi discussed keeping marketing and pricing on subdomains to avoid overwhelming visitors on the main landing page.
+
+Review of Blueprint Website Structure: Kolade Adegelu presented a drafted blueprint website built on Google Sites to test the proposed structure. Reformer Ejembi confirmed that utilizing tabs as separate pages and subdomains aligned with their original vision and noted that the content would need to be made more engaging. Kolade Adegelu shared the link and granted Reformer Ejembi editor access to the site without needing raw code.
+
+
+Refining Copywriting and Psychological Appeal: Kolade Adegelu noted that current AI-generated website copy sounded too foreign for the Nigerian market and suggested retaining a psychology-driven focus on business owners' pain points. Reformer Ejembi advised softening calls-to-action like booking free audits to reduce perceived commitment and recommended emphasizing key consumer concerns such as trust and uptime.
+
+Structuring Sector Offerings and Subdomain Naming: Kolade Adegelu and Reformer Ejembi discussed whether to use trademarked terms like "Finance One" on the main page. Reformer Ejembi clarified that trademarked names should appear on the dedicated subdomains, whereas the main landing page should use descriptive terminology optimized for search engine keywords.
+
+
+Broadening Industry Scope in Copywriting: Olumide Adelaja and Reformer Ejembi raised concerns that referencing only banks and telecom operators in infrastructure-leasing copy was too narrow. Kolade Adegelu, Olumide Adelaja, and Reformer Ejembi agreed to revise the copy to refer broadly to major business organizations and institutions—incorporating manufacturing sectors like Nestle and breweries—rather than limiting references to specific industries.
+
+Structuring Sector Categories and Edge Fiber Offerings: Kolade Adegelu and Reformer Ejembi reviewed specific sector categories including financial institutions, healthcare and hospitals, hotels and resorts, retail and supermarkets, industries, government, and events. Kolade Adegelu detailed Edge Fiber categories—such as Edge Fiber for business buildings and plazas, estates, and enterprise businesses—and noted a 30-day timeline requirement.
+
+Next Steps and Scheduling: Reformer Ejembi confirmed that the reviewed structure provided sufficient direction to begin work. Kolade Adegelu shared links for Jex and scheduled a follow-up visit and meeting for Wednesday.
+
+Ibadan Site Visit Logistics: Kolade Adegelu discussed travel arrangements for a Wednesday site visit to Ibadan, noting the trip requires a full day, including one to one-and-a-half hours of travel time each way and visits to local vendors. Kolade Adegelu offered to send a company vehicle with a driver to pick up participants. Additionally, Kolade Adegelu mentioned handling the registration for the jackex.
+
+Trademark and Brand Strategy for Wireless Services: Kolade Adegelu raised a question about how to handle existing website wireless internet services, proposing a gradual phase-out or transitional integration under a new brand name. Olumide Adelaja suggested making the transition gradual, noting that wireless serves as the delivery mechanism while internet is the core service. Kolade Adegelu emphasized the importance of securing trademarks through trade and investment organizations to protect company brands like Edge Fiber, Smart K2, iWorld 1, and NGFP, proposing this as part of Olumide Adelaja's first 12-month goals.
+
+Brand Naming for Fixed Wireless Internet: Kolade Adegelu, Reformer Ejembi, and Olumide Adelaja brainstormed a brand name combining wireless, internet, and the iWorld concept. After considering names like I-net and Edge, Kolade Adegelu proposed "Edge Wireless" as the optimal trademark for fixed wireless internet services. Olumide Adelaja and Kolade Adegelu agreed that the present Internet Service Provider model would operate under the Edge Wireless Stock Keeping Unit.
+
+Trademark Registration Challenges and Next Steps: Olumide Adelaja and Kolade Adegelu discussed ongoing trademark registrations, specifically noting that the NGFP registration is currently delayed due to an inefficient lawyer handling the process. Olumide Adelaja agreed to look for alternative legal representation to fast-track the trademark filings. Kolade Adegelu offered to finalize adjustments to the model website using Nigerian business tones and share the draft with Reformer Ejembi for review.
+
+Review of AI-Generated Promotional Video Content: Kolade Adegelu shared their screen to present an artificial intelligence generated video designed for the website homepage, which illustrated operational challenges in Nigeria such as unreliable power grids, diesel costs, generator switching gaps, and the risks of self-owned information technology infrastructure. The video detailed the managed infrastructure service model—encompassing Edge Fiber, iWorld 1, and the NGFP K12 framework—where iWorld finances infrastructure in exchange for a monthly retainer backed by a Service Level Agreement, clean solar power, and dedicated fiber.
+
+
+Refinements for the Explanatory Educational Videos: Kolade Adegelu noted that the reviewed artificial intelligence video focused too heavily on power rather than the complete suite of managed infrastructure offerings. The participants agreed to develop localized educational videos featuring Nigerian voices and relatable graphics to explain the overall model and individual trademarks during customer pitches. Olumide Adelaja emphasized that these videos should clearly communicate an end-to-end digital infrastructure unaffected by grid failures, with Kolade Adegelu committing to incorporate these updates into the model website.
+
+Configure, Price, Quote Dashboard and Pricing Reference Settings: Reformer Ejembi presented the Configure, Price, Quote system for central networks, reviewing the dashboard's revenue workspace, pipeline by sector, saved opportunities, managed nodes, and average payback months. Reformer Ejembi explained the fixed pricing reference rules located in the settings, which include the United States Dollar to Nigerian Naira exchange rate, target capital recovery, minimum contribution and gross margins, labor and cabling buffers, financing rates, uptime Service Level Agreement targets, and standard payment terms. Additionally, Reformer Ejembi highlighted a product catalog containing 67 Stock Keeping Units and an asset lifecycle tracking system for monitoring equipment deployment.
+
+Configure, Price, Quote Practical Demonstration Setup for Agricultural Prospect: At Kolade Adegelu's request, Reformer Ejembi demonstrated a practical quote creation in the Configure, Price, Quote system using a mock agricultural prospect named Farms. Reformer Ejembi entered customer details under industry one (agriculture), specifying a monthly budget of 1,500,000 Nigerian Naira, a one-month delivery timeline, and building parameters including seven stories, corridors, server rooms, and plant area specifications.
+
+Configure, Price, Quote Quote Configuration and Margin Calculations: Reformer Ejembi continued building the quote by selecting various Stock Keeping Units, such as enterprise core gateways and managed controllers, which resulted in a raw capital expenditure of 6,900,000 Nigerian Naira and a total buffered cost of 8,600,000 Nigerian Naira. Reformer Ejembi and Olumide Adelaja reviewed the financial outputs, noting a gross margin of 89 percent and a monthly retainer invoice of approximately 1,200,000 Nigerian Naira. Reformer Ejembi adjusted the credit limit from 2,000,000 Nigerian Naira to 20,000,000 Nigerian Naira upon Olumide Adelaja's instruction.
+
+
+Configure, Price, Quote Capital Recovery and Contractual Terms: Olumide Adelaja and Kolade Adegelu discussed capital recovery and contract timelines within the system, noting a target capital recovery period of 15 months while standard renewable contracts span 36 months. Kolade Adegelu explained that the managed service model does not transfer infrastructure ownership to customers, meaning that even for shorter contract terms, infrastructure is reclaimed and depreciating values are calculated. Reformer Ejembi saved the configured quote after verifying the pricing report parameters.
+
+
+Configure, Price, Quote Underwriting and Quote Approval Process: Reformer Ejembi demonstrated the Configure, Price, Quote underwriting and approval workflow, which requires management review. Reformer Ejembi clicked resume and review to verify that pricing met the 15-month payback target, credit exposure passed benchmarks, security deposits were waived, credit limits were approved at 20,000,000 Nigerian Naira, payment terms were accepted, and mandatory legal and credit checks passed. Reformer Ejembi then saved the final bill of materials and quote configuration.
+
+Accounting for Recurring Bandwidth Costs in Configure, Price, Quote: Olumide Adelaja raised a question about whether recurring bandwidth costs are factored into the Configure, Price, Quote system alongside physical equipment. Kolade Adegelu explained that customer proposals use a "black box code" where bandwidth is not explicitly itemized. However, Olumide Adelaja emphasized that bandwidth costs must still be accounted for during internal cost evaluations.
+
+Backend Costs and CPQ Sharing: Kolade Adegelu discusses backend and customer retainer costs, specifying an equipment cost of 600,000 and a monthly bandwidth cost of 300. Kolade Adegelu states they will share their manual backend CPQ with Olumide Adelaja.
+
+Proposal Generation and Technical Review: Reformer Ejembi explains the proposal generation process, stating that completing the underwriting size allows users to generate bill of material configurations, diagrams, and a composer PDF. Reformer Ejembi notes that a person with technical know-how must balance the bill of materials according to building structures, and they will fix a broken diagram in the final proposal. Furthermore, Reformer Ejembi mentions they used SB part two instead of a CS for the topography based on quotations and plans that they will send over. Kolade Adegelu decides to review the material independently and praises Reformer Ejembi's work.
+
+Website Finalization and CPQ Feedback: Kolade Adegelu states they will finalize work on the website, share it with Reformer Ejembi, and provide feedback on the CPQ.
+
+

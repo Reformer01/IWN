@@ -3,6 +3,23 @@
     RewriteEngine On
     RewriteBase /
 
+    # 0. Subsite redirects (meeting decision D1): the four product brands now
+    #    live as directory subsites. 301 the old flat *.html URLs (and bare
+    #    clean URLs) to the canonical subsite directory so bookmarks/SEO carry
+    #    over and there is one canonical URL per subsite.
+    RewriteRule ^i-world-one\.html$ /i-world-one/ [R=301,L]
+    RewriteRule ^edge-fiber\.html$ /edge-fiber/ [R=301,L]
+    RewriteRule ^edge-wireless\.html$ /edge-wireless/ [R=301,L]
+    RewriteRule ^ngfep-k12\.html$ /smart-k12/ [R=301,L]
+    RewriteRule ^ngfep-k12/?$ /smart-k12/ [R=301,L]
+    RewriteRule ^smart-k12\.html$ /smart-k12/ [R=301,L]
+    RewriteRule ^coverage\.html$ /coverage/ [R=301,L]
+    # Sectors live under i-World ONE™: /sectors/<name>/ now 301s to /i-world-one/<name>/
+    RewriteRule ^sectors/([a-z-]+)\.html$ /i-world-one/$1/ [R=301,L]
+    RewriteRule ^sectors/([a-z-]+)/?$ /i-world-one/$1/ [R=301,L]
+    RewriteRule ^sectors\.html$ /i-world-one/ [R=301,L]
+    RewriteRule ^sectors/?$ /i-world-one/ [R=301,L]
+
     # 1. Remove .html from browser URL by redirecting .html requests to clean URL
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+([^.]+)\.html[\s?] [NC]
     RewriteRule ^ %1 [R=301,L]
@@ -16,3 +33,18 @@
     RewriteRule ^([^/]+)/?$ $1.html [L]
 </IfModule>
 
+
+# Performance: compress text assets and cache static files
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json application/xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType font/otf "access plus 1 year"
+</IfModule>

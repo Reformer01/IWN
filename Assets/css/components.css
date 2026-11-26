@@ -1,0 +1,199 @@
+/* ==========================================================================
+   iWorld component library — Google's measured design, iWorld brand.
+   --------------------------------------------------------------------------
+   Every block below is copied from the downloaded Google pages (see
+   _audit/google-components.md for file/char locations and the verbatim source)
+   and recoloured with the IWN tokens from iwn.css. Structure = Google,
+   colour/typography = iWorld (Titillium Web, orange/lime).
+
+   Components: 1 button pair  2 tinted action pair  3 dark feature panel
+               4 product-highlight card  5 comparison table  6 accordion/FAQ
+               7 stat strip  8 announcement strip
+              10 multi-column carousel  11 responsive <picture> media
+   ========================================================================== */
+
+/* ---------- 1. Buttons: filled + outlined pill pair (verbatim geometry) ---- */
+/* Source: cloud.google.com  .gb_6a / .gb_8a / .GTT0Rb */
+.g-btn-row { display: flex; flex-wrap: wrap; gap: 16px; }        /* .GTT0Rb */
+.g-btn {
+  border-radius: 100px;
+  box-sizing: border-box;
+  display: inline-block;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 18px;
+  min-height: 40px;
+  padding: 10px 24px;
+  text-decoration: none;
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+/* iWorld brand orange fill, black ink (5.3:1 on #FF6600). */
+.g-btn--filled {
+  background: var(--blue);
+  color: #000;
+  border: 1px solid var(--blue);
+}
+.g-btn--filled:hover { background: #F58C29; border-color: #F58C29; }
+.g-btn--outline {
+  background: transparent;
+  color: #000;
+  border: 1.5px solid var(--blue);
+}
+.g-btn--outline:hover { background: #FFF4EC; border-color: #F58C29; color: #000; }
+.g-btn:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 2px; }
+
+/* ---------- 2. Tinted action pair (two 50% cards, 36px pad, 8px radius) --- */
+/* Source: cloud.google.com/products/compute.html  .TPc3Y/.Qd8D2d/.fuezid */
+.g-action-pair { display: flex; flex-wrap: wrap; gap: 24px; }
+.g-action-pair > * { flex: 1 1 calc(50% - 12px); min-width: 280px; }
+.g-tint-card {
+  border-radius: 8px;      /* --r-media */
+  padding: 36px;           /* --card-pad */
+  height: 100%;
+  color: var(--ink);
+}
+.g-tint-card--green { background: #F3F9E8; } /* exact old-site brand green tint */
+.g-tint-card--orange { background: #FFF7ED; } /* exact old-site orange-50 */                        /* IWN-tinted */
+.g-tint-card__eyebrow {
+  font-size: 14px; line-height: 20px; font-weight: 500;
+  letter-spacing: 0; text-transform: uppercase; color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+.g-tint-card__title {
+  font-family: var(--font-display);
+  font-size: 28px; line-height: 36px; font-weight: 500;
+  letter-spacing: 0; margin: 0 0 16px; color: var(--ink);
+}
+.g-tint-card__body { font-size: 16px; line-height: 24px; margin: 0 0 24px; }
+.g-tint-card a { color: var(--iwn-navy); font-weight: 500; }
+
+/* ---------- 3. Dark feature panel (one near-black panel, white text) ------ */
+/* Source: cloud.google.com/products/compute.html  .tlKCe / .GOsz5b */
+.g-panel-dark {background:linear-gradient(160deg,#000000 0%,#000000 100%);color:#fff;border-radius:var(--r-large);padding:var(--card-pad);border:1px solid rgba(255,255,255,.10)}
+.g-panel-dark h2, .g-panel-dark h3, .g-panel-dark p { color:#fff; }
+.g-panel-dark .g-eyebrow { color: #FBBF24; }
+
+/* ---------- 4. Product-highlight card + framed media (bleeds to edge) ---- */
+/* Source: compute.html  .DEedfe / .vscMu / .qPg9F  (Google "pattern 8") */
+.g-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-media);
+  overflow: hidden;
+}
+.g-card__media { position: relative; }
+.g-card__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border-radius: var(--r-media);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.g-card__media img { border-radius: var(--r-media); display: block; width: 100%; }
+.g-card__body { padding: var(--card-pad); }
+.g-card__title {
+  font-family: var(--font-display);
+  font-size: 28px; line-height: 36px; font-weight: 500;
+  letter-spacing: 0; margin: 0 0 12px; color: var(--ink);
+}
+.g-card__text { font-size: 16px; line-height: 24px; color: var(--ink-soft); margin: 0; }
+
+/* ---------- 5. Comparison table (rounded, hairline rows, zebra) ----------- */
+/* Source: cloud.google.com/affiliate-program.html  .xIA6mc/.sBciVd/.QM2ac */
+.g-table-wrap { overflow-x: auto; }
+.g-table {
+  border-collapse: separate; border-radius: 24px; border-spacing: 0;
+  border: 1px solid var(--line); display: table; width: 100%;
+  font-size: 14px; line-height: 20px;
+}
+.g-table th, .g-table td {
+  text-align: left; padding: 20px 24px; vertical-align: top;
+  border-bottom: 1px solid var(--line); overflow-wrap: break-word;
+}
+.g-table thead th { font-weight: 500; color: var(--ink); background: var(--surface); }
+.g-table tr:nth-child(even) { background: var(--surface); } /* zebra */
+.g-table tbody tr:last-child td, .g-table tbody tr:last-child th { border-bottom: 0; }
+.g-table th[scope="row"] { font-weight: 500; color: var(--ink); }
+
+/* ---------- 6. Accordion / FAQ (hairline dividers, 36px/32px padding) ----- */
+/* Source: workspace.google.com  .TemplateFaq_*  (port structure, not colours) */
+.g-faq { border-top: 1px solid var(--line); }
+.g-faq details { border-bottom: 1px solid var(--line); padding: 24px 0; }
+.g-faq summary {
+  font-family: var(--font-display);
+  font-size: 20px; line-height: 28px; font-weight: 500;
+  color: var(--ink); cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.g-faq summary::-webkit-details-marker { display: none; }
+.g-faq summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--iwn-orange); line-height: 1; }
+.g-faq details[open] summary::after { content: "\2212"; }
+.g-faq details p { font-size: 16px; line-height: 24px; color: var(--ink-soft); margin: 16px 0 0; max-width: 68ch; }
+
+/* ---------- 7. Stat strip ---------- */
+.g-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding: 32px 0; }
+.g-stat__num {
+  display: block; font-family: var(--font-display);
+  font-size: 45px; line-height: 52px; font-weight: 500;
+  letter-spacing: 0; color: #000000;
+}
+.g-stat__label { font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+
+/* ---------- 8. Announcement strip (exact old-site recipe) ----------- */
+/* Old site: orange gradient (orange-50 → white → orange-50), orange-200 border,
+   slate-800 text, orange-600 link. */
+.g-announce {
+  background: linear-gradient(90deg, #FFF7ED 0%, #FFFFFF 50%, #FFF7ED 100%);
+  color: #59AF17;
+  border: 1px solid #FED7AA;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px; line-height: 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.g-announce a { color: #C2410C; font-weight: 600; }
+
+/* ---------- 10. Multi-column carousel (Google flex + custom properties) --- */
+/* Source: workspace.google.com  .TemplateMulticolumnCarousel_*  */
+.g-carousel { max-width: 1152px; margin: 0 auto; padding: 0 28px; }
+.g-carousel__track {
+  display: flex; flex-wrap: nowrap; justify-content: flex-start;
+  gap: 24px; width: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.g-carousel__card {
+  flex: 1 0 0; min-width: 280px; max-width: 370px;
+  display: flex; flex-direction: column;
+  scroll-snap-align: start;
+}
+.g-carousel__card .g-card__media { border: 1px solid var(--line); border-radius: 20px; margin-bottom: 24px; }
+@media (max-width: 640px) { .g-carousel__card { min-width: 82%; } }
+
+/* ---------- 11. Responsive <picture> media (srcset 1x/2x + breakpoints) ---- */
+/* Source: workspace.google.com/index.htm first carousel slide  */
+.g-media img { border-radius: var(--r-media); display: block; width: 100%; height: auto; }
+.g-media picture { display: block; border-radius: var(--r-media); overflow: hidden; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .g-btn, .g-carousel__track { transition: none; scroll-behavior: auto; }
+}
+
+/* Homepage film block: poster + script. Drop rendered MP4 into <video> later. */
+.g-video { margin: 0; border: 1px solid var(--line); border-radius: var(--r-large); overflow: hidden; background: #fff; }
+.g-video > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.g-video figcaption { padding: var(--card-pad); }
+.g-video figcaption > p { font-size: 16px; line-height: 24px; color: var(--ink-soft); margin: 12px 0 16px; }
+.g-video details { border-top: 1px solid var(--line); padding-top: 16px; }
+.g-video summary { cursor: pointer; font-weight: 500; color: var(--iwn-navy); }
+.g-video ol { margin: 16px 0 0; padding-left: 22px; color: var(--ink-soft); }
+.g-video li { margin-bottom: 12px; line-height: 24px; }
+
+/* Upgraded sec 8 cards — give them visible edge+shadow to avoid wash-out */
+.g-card {
+  background: #FFFFFF;
+  border: 1px solid #dcdcdc;
+  border-radius: var(--r-large);
+  box-shadow: 0 1px 2px rgba(15,23,42,.08), 0 4px 12px rgba(15,23,42,.06);
+}
+.g-card__body { padding: var(--card-pad); }

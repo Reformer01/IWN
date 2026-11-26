@@ -1,0 +1,239 @@
+/* I-World Networks × Loop reference — structural/visual design system.
+   Scoped to body.lp so legacy pages are untouched. Brand colour stays IWN. */
+@font-face {
+  font-family: "Neue Montreal";
+  src: url("../fonts/NeueMontreal-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neue Montreal";
+  src: url("../fonts/NeueMontreal-Medium.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+body.lp {
+  --lp-ink: #111111;
+  --lp-surface: #f5f5f7;
+  --lp-white: #ffffff;
+  --lp-line: rgba(17, 17, 17, 0.16);
+  --lp-line-light: rgba(255, 255, 255, 0.22);
+  --lp-accent: var(--iwn-orange, #ff6600);
+  --lp-green: var(--iwn-green, #84b826);
+  --lp-curve: var(--loop-curve, cubic-bezier(0.2, 0.03, 0.02, 0.99));
+  --lp-container: 2rem;
+  --lp-radius: 0.5rem;
+  font-family: "Neue Montreal", "Titillium Web", Arial, sans-serif;
+  color: var(--lp-ink);
+  background: var(--lp-surface);
+}
+@media (max-width: 768px) { body.lp { --lp-container: 1.25rem; } }
+/* The phone header hides the CTA; keep that rule winning over the button system. */
+@media (max-width: 480px) { body.lp .nav__end .btn { display: none; } }
+
+/* Editorial container + section rhythm */
+body.lp .wrap,
+body.lp .nav__inner,
+body.lp .container {
+  padding-left: var(--lp-container);
+  padding-right: var(--lp-container);
+  max-width: none;
+}
+body.lp main { margin-top: 0; }
+body.lp .band { padding: clamp(4rem, 8vw, 8rem) 0; }
+
+/* Type scale (exact Loop ratios, fluid for responsiveness) */
+body.lp h1,
+body.lp .display,
+body.lp .hm-hero__title,
+body.lp .ghero__title {
+  font-size: clamp(2.75rem, 6vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+body.lp h2,
+body.lp .h2,
+body.lp .g-eyebrow + h2 {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+body.lp h3,
+body.lp .h3,
+body.lp .h5 {
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  line-height: 1.05;
+  font-weight: 700;
+}
+body.lp .g-eyebrow,
+body.lp .eyebrow,
+body.lp .mini-title,
+body.lp .kicker {
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+body.lp p,
+body.lp .lead { line-height: 1.45; }
+
+/* Hairline surfaces */
+body.lp .card,
+body.lp .g-card,
+body.lp .hm-brand,
+body.lp .door,
+body.lp .k12-item,
+body.lp .one-hl,
+body.lp .g-tint-card {
+  border-radius: var(--lp-radius);
+  border: 1px solid var(--lp-line);
+  background: var(--lp-white);
+  transition: transform 0.6s var(--lp-curve), border-color 0.5s var(--lp-curve), box-shadow 0.6s var(--lp-curve);
+}
+body.lp .card:hover,
+body.lp .hm-brand:hover,
+body.lp .door:hover,
+body.lp .g-tint-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--lp-ink);
+  box-shadow: 0 12px 30px rgba(17, 17, 17, 0.08);
+}
+
+/* Indexed editorial cards — JS assigns data-index "01", "02" … */
+body.lp [data-lp-index] { position: relative; }
+body.lp [data-lp-index]::before {
+  content: attr(data-lp-index);
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--lp-accent);
+  margin-bottom: 1rem;
+}
+
+/* Pill buttons with inset fill sweep + diagonal arrow (exact curve) */
+body.lp .btn,
+body.lp .g-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: fit-content;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  line-height: normal;
+  border-radius: 8px;
+  clip-path: inset(0 round 8px);
+  text-decoration: none;
+  box-shadow: inset 0 0 0 0 var(--lp-white);
+  transition: box-shadow 0.6s var(--lp-curve), color 0.6s var(--lp-curve), background-color 0.6s var(--lp-curve);
+}
+body.lp .btn::after,
+body.lp .g-btn::after {
+  content: "↗";
+  font-size: 1rem;
+  transition: transform 0.6s var(--lp-curve);
+}
+body.lp .btn:hover,
+body.lp .g-btn:hover {
+  box-shadow: inset 0 -100% 0 0 var(--lp-white);
+  color: var(--lp-ink);
+}
+body.lp .btn:hover::after,
+body.lp .g-btn:hover::after { transform: translate(4px, -4px); }
+body.lp .btn--lg,
+body.lp .g-btn--filled { font-size: 1rem; }
+
+/* Homepage hero is .phero with an absolutely-positioned image. Scope the
+   full-height frame + scrim to that variant only, leaving green .phero heroes
+   on the interior pages untouched. The extra left-weighted scrim secures
+   WCAG AA contrast for white copy over the bright Lagos sky. */
+body.lp .phero:has(> img) {
+  min-height: 100svh;
+  overflow: hidden;
+  border-radius: var(--lp-radius);
+  position: relative;
+}
+body.lp .phero:has(> img)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.2) 70%, rgba(0, 0, 0, 0.1) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.25) 50%, rgba(0, 0, 0, 0.65) 100%);
+}
+body.lp .phero:has(> img) > :not(img) { position: relative; z-index: 2; }
+
+/* Full-bleed hero frame: scrim + foreground stacking */
+body.lp .hero,
+body.lp .ghero,
+body.lp .hm-hero,
+body.lp .hero-media {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  border-radius: var(--lp-radius);
+}
+body.lp .hero::before,
+body.lp .ghero::before,
+body.lp .hm-hero::before,
+body.lp .hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.25) 50%, rgba(0, 0, 0, 0.65) 100%);
+}
+body.lp .hero > *,
+body.lp .ghero > *,
+body.lp .hm-hero > *,
+body.lp .hero-media > * { position: relative; z-index: 2; }
+
+/* Image framing — zero CLS, contain for logos/mockups */
+body.lp .card-media,
+body.lp figure,
+body.lp .k12-c,
+body.lp .g-video {
+  overflow: hidden;
+  border-radius: var(--lp-radius);
+}
+body.lp .card-media img,
+body.lp figure img,
+body.lp .k12-c img,
+body.lp .g-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+body.lp img[alt*="logo"],
+body.lp img[src*="logo"],
+body.lp img[src*="ClientZone"],
+body.lp img[src*="Workspace"],
+body.lp img[src*="chromeOS"] {
+  object-fit: contain;
+  background: transparent;
+}
+
+/* Fail-safe: nothing is hidden by CSS alone; GSAP sets initial states at runtime */
+body.lp [data-lp-reveal],
+body.lp [text-split],
+body.lp .appear-fiu,
+body.lp .appear-pop { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.lp *,
+  body.lp *::before,
+  body.lp *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

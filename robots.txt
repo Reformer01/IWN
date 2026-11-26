@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
-Sitemap: https://iwn.ng/sitemap.xml
+Disallow: /Assets/forms/
+Disallow: /Assets/forms/vendor/
+Disallow: /test-post.php
 
 User-agent: GPTBot
 Allow: /
@@ -16,3 +18,5 @@ Allow: /
 
 User-agent: anthropic-ai
 Allow: /
+
+Sitemap: https://iwn.ng/sitemap.xml

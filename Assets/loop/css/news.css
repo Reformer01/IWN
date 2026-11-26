@@ -1,0 +1,65 @@
+.featured {
+  display: flex;
+  min-height: 66vh;
+  /* No background-color: loop-card must stay transparent, its image is drawn on the canvas behind it. */
+  border-radius: 0.5rem;
+  .mini-title {
+    color: var(--grey-text);
+  }
+  h3 {
+    margin-top: 0.5rem;
+  }
+}
+#featured {
+  font-size: 3rem;
+  color: var(--grey-text);
+}
+.news {
+  h1 {
+    margin-bottom: 4rem;
+  }
+  h2:not(#featured) {
+    margin-bottom: 2rem;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .featured {
+    flex-direction: column-reverse;
+    .left,
+    .right {
+      width: 100%;
+    }
+    .right {
+      height: 33vh;
+      img {
+        border-radius: 0.5rem 0.5rem 0 0;
+      }
+    }
+  }
+}
+/* Pagination: looks like the menu (black links, grey current page),
+   hover from .loop-text-button */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+
+  .loop-text-button .content {
+    color: var(--black);
+  }
+  .current,
+  .dots {
+    color: var(--grey-text);
+    padding: 1rem 0.25rem;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  #featured {
+    font-size: 2rem;
+  }
+}

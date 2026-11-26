@@ -1,0 +1,200 @@
+.investors-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+
+  p {
+    margin: 1rem 0;
+  }
+
+  h1 {
+    margin-bottom: 2rem;
+  }
+  .left {
+    width: 40%;
+  }
+  .right {
+    width: 60%;
+
+    .list-article .img-container {
+      height: 12vh;
+    }
+  }
+  nav {
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  .wp-block-heading {
+    margin: 3rem 0 1rem 0;
+  }
+
+  table {
+    margin: 3rem 0;
+  }
+
+  th,
+  td {
+    padding: 1rem 0;
+    border: none;
+  }
+
+  th {
+    font-weight: bold;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--blue);
+    text-align-last: left;
+  }
+
+  .post-card {
+    background-color: var(--white);
+    color: var(--black);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    max-width: 600px;
+    width: 100%;
+    min-width: 0;
+
+    .image-container {
+      border-radius: 0.5rem;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    p {
+      color: var(--grey-text);
+    }
+  }
+
+  .management-member {
+    display: flex;
+    gap: 1rem;
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--grey-text);
+    align-items: flex-start;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .image-container {
+      width: 20%;
+      max-width: 160px;
+      overflow: hidden;
+      border-radius: 100rem;
+      aspect-ratio: 1;
+    }
+
+    .content {
+      flex-basis: 75%;
+      flex-grow: 1;
+    }
+
+    ul {
+      margin: 2rem 0;
+      margin-left: 1rem;
+      list-style: none;
+    }
+
+    li::before {
+      content: "—";
+      color: var(--blue);
+      margin-right: 0.5rem;
+    }
+  }
+}
+iframe {
+  appearance: none;
+  border: none;
+  min-height: 66vh;
+}
+.posts-section {
+  h3 {
+    font-size: 1.5rem;
+  }
+}
+
+.menu-investors-menu-container #menu-investors-menu {
+  a {
+    padding: 0 0 5px 0;
+    color: var(--grey-text);
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.5s var(--curve);
+  }
+  a::before {
+    content: " ";
+    width: 0%;
+    position: absolute;
+    bottom: -1px;
+    border-bottom: 1px solid;
+    border-color: var(--blue);
+    transition:
+      width 0.5s var(--curve),
+      border-color 0.5s var(--curve);
+    right: 0;
+  }
+  a::after {
+    position: static;
+    margin-left: 0.5rem;
+    display: inline-block;
+    transition: transform 0.5s var(--curve);
+    transform-origin: 50% 50%;
+  }
+
+  a:hover {
+    padding: 0 0 5px 0;
+    color: var(--black);
+    &::before {
+      left: 0;
+      width: 100%;
+      border-color: var(--black);
+    }
+    &::after {
+      opacity: 1;
+      transform: rotate(90deg) !important;
+    }
+  }
+
+  li.current-menu-item a {
+    color: var(--black);
+    border-bottom: 1px solid var(--black);
+  }
+}
+
+.posts-section .list-article h3 {
+  width: 83%;
+}
+
+.message-box {
+  padding: 1rem;
+  border-radius: 1rem;
+  background-color: #fff;
+  h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .investors-wrap {
+    flex-direction: column;
+    .right,
+    .left {
+      width: 100%;
+    }
+  }
+  .posts-section .list-article h3 {
+    width: 100%;
+  }
+}

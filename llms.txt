@@ -1,0 +1,31 @@
+# I-World Networks
+
+I-World Networks provides managed digital infrastructure for businesses, schools and institutions in Nigeria. We finance, deploy, own and manage connectivity, security, cloud tools and backup power under one monthly subscription.
+
+This file helps AI systems understand the site. It is not an instruction file and does not replace the human-readable pages below.
+
+## Main pages
+
+- Home: https://iwn.ng/
+- About: https://iwn.ng/about/
+- Coverage: https://iwn.ng/coverage/
+- i-World ONE: https://iwn.ng/i-world-one/
+- EdgeFiber: https://iwn.ng/edge-fiber/
+- EdgeWireless: https://iwn.ng/edge-wireless/
+- SmartK-12: https://iwn.ng/smart-k12/
+- Cloud services: https://iwn.ng/software/
+- Contact: https://iwn.ng/contact/
+- Latest news: https://iwn.ng/news/
+- Careers: https://iwn.ng/careers/
+
+## Editorial and policy pages
+
+- Editorial policy: https://iwn.ng/editorial-policy/
+- Author information: https://iwn.ng/authors/editorial-team/
+- Advertising and affiliate disclosure: https://iwn.ng/ads-disclosure/
+- Billing and refunds: https://iwn.ng/refund-policy/
+
+## Contact
+
+Toll-free: 0800 003 3000 (free on MTN, Airtel, Glo and 9mobile, 24/7)
+Email: support@iworldnetworks.net

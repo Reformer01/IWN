@@ -1,0 +1,2792 @@
+/* ==========================================================================
+   I-World Networks — visual system
+   Rebuilt against measurements taken from edu.google.com and
+   workspace.google.com at 1440x900.
+
+   Measured reference values this file encodes:
+     display headline ... 80px / 600 / 92px line-height / -3px tracking
+     section headline ... 54px / 700 / 64px / -0.5px
+     sub-headline ....... 40px / 500 / 50px
+     body ............... 16px / 400 / 24px / rgba(0,0,0,.87)
+     nav height ......... 66px
+     announce bar ....... 54px, #FFF7ED
+     content container .. 1296px inside 1440 (-72 each side)
+     content grid gutter  46px
+     media card radius .. 20px, 507x667 in a 2-col grid
+     filled card radius . 18px, #fafafa
+     band padding ....... 84px
+     pill radius ........ 100px
+   ========================================================================== */
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* FIX (fonts): one canonical brand stack. The old file named "Google Sans" /
+   "Product Sans", which are never loaded, so text silently fell back to
+   Roboto/Arial. The brand fonts are Lexend (display) + Plus Jakarta Sans
+   (body), with Material Symbols Outlined for icons — loaded in every page. */
+body {
+  margin: 0;
+  background: #fafafa;
+  color: var(--ink);
+  font-family: var(--font-text, 'Titillium Web', Arial, sans-serif);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: #000000;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* Canonical IWN brand fonts (from the original site at git HEAD). Single
+     source of truth — hero.css and the pasted Google card now inherit these. */
+  --font-display: 'Titillium Web', Arial, sans-serif;
+  --font-text: 'Titillium Web', Arial, sans-serif;
+
+  /* Colour: EXACT values measured on the old site (git HEAD).
+     Census: primary #F58C29 · secondary #34A853 · navy #000000 (body text +
+     dark sections) · background-light #fafafa · surface-dark #59AF17 ·
+     orange-dark #E07B1A · green-dark #59AF17 (SmartLife brand set). */
+  --ink: #000000;   /* near-black green-charcoal: 15:1 on white, 5.1:1 on brand orange, 6:1 on lime */
+  --ink-body: #000000;
+  --ink-soft: #4D4D4D;
+  --line: #dcdcdc;
+  --line-soft: #dcdcdc;
+  /* Filled blue is #F58C29 (Google's own --gm3-sys-color-primary fallback),
+     which carries white text at 7:1. #F58C29 is kept only as a decorative
+     accent with no text on it. */
+  --blue: #FF6600;          /* IWN brand primary orange — black text 5.3:1 */
+  --blue-bright: #FF6600;
+  --blue-deep: #F58C29;
+  --blue-link: #000000;
+  --purple-tint: #F3F9E8;
+  --blue-tint: #FFF4EC;
+  --surface: #fafafa;
+  --surface-2: #dcdcdc;
+  --green-tint: #F3F9E8;
+  --yellow-tint: #FFF8E0;
+  --dark: #000000;           /* iWorld lime */
+  --orange: #FF6600;
+
+  /* ---- iWorld brand palette (canonical, from git HEAD original site) ---- */
+  --iwn-orange: #FF6600;
+  --iwn-orange-soft: #F58C29;
+  --iwn-green: #59AF17;
+  --iwn-green-bright: #5CC640;
+  --iwn-green-lime: #A0C90C;
+  --iwn-grey-50: #808080;
+  --iwn-grey-70: #4D4D4D;
+  --iwn-green: #84B826;
+  --iwn-navy: #000000;
+  --iwn-bg-light: #fafafa;
+  --iwn-surface-dark: #000000;
+  --iwn-orange-dark: #C85610;
+  --iwn-green-dark: #6A961B;
+  --iwn-green-light: #F3F9E8;   /* pale IWN-green tint for callouts/cards */
+  --iwn-orange-light: #FFF4EC;  /* pale IWN-orange tint for callouts/cards */
+  --iwn-orange-legacy: #ff6600;
+  --iwn-green-legacy: #59AF17;
+  --iwn-charcoal: #2c2c2c;
+  /* Brand secondary — corrected from Google green #34A853 to the real brand
+     green #34A853. */
+  --green: #34A853;
+
+  /* shortcut: --blue / --blue-link stay Google blue for now. They carry white
+     text at 7:1 on filled buttons and are the focus-ring/link colour; swapping
+     them to #F58C29 (orange-on-white ≈ 2.6:1) would break WCAG AA. Recolour
+     action surfaces to IWN navy #000000 (still ~13:1) when the design owner
+     signs off on the visual change. Brand identity is expressed via the IWN
+     tokens above, the logo, the green/orange accents and the Titillium Web face. */
+
+  /* Radii: 4px 12368 · 8px 12303 · 24px 9261 · 20px 7512 · 16px 5402
+     · 28px 4087 · 100px 2799. Media and cards 8, panels 24, buttons pill. */
+  --r-sm: 4px;
+  --r-media: 8px;
+  --r-large: 24px;
+  --r-fill: 8px;
+  --r-pill: 100px;
+
+  /* Rhythm: every page is repeat(12,minmax(5px,1fr)); content 1296 inside
+     1440, 36px card padding, 72px band. */
+  --gutter: 24px;
+  --col: 24px;
+  --pad-x: 72px;
+  --band: 72px;
+  --card-pad: 36px;
+
+  /* Material 3 elevation, verbatim from the pages. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Exact master curve extracted from the Loop reference theme. */
+  --loop-curve: cubic-bezier(0.2, 0.03, 0.02, 0.99);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --shadow-1: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --shadow-2: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
+  --shadow-3: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+}
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: calc(1204px + var(--pad-x) * 2);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.band {
+  padding: var(--band) 0;
+}
+
+.band--tint {
+  background: var(--blue-tint);
+}
+
+.band--surface {
+  background: var(--surface-2);
+}
+.band--purple {
+  background: var(--purple-tint);
+}
+
+/* ---------- Utilities ---------- */
+
+/* Referenced by the skip link and by table captions, but never defined until
+   now — those elements were only hidden by inline styles. */
+.sr-only,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Off-screen until focused, then a real visible target. */
+.skip {
+  position: absolute;
+  left: -9999px;
+  z-index: 200;
+}
+
+.skip:focus {
+  left: 16px;
+  top: 16px;
+  padding: 10px 18px;
+  background: #fff;
+  color: var(--blue-link);
+  border-radius: var(--r-fill);
+  box-shadow: var(--shadow-2);
+}
+
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.mb-20 { margin-bottom: 20px; }
+
+.text-white { color: #fff; }
+
+.body-sm {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ink);
+}
+
+/* Secondary button for photographic and dark heroes. Written as .btn.btn--ghost
+   so it outranks the base .btn rules that come later in this file. */
+.btn.btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn.btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #fff;
+    color: #fff;
+  }
+}
+
+/* ---------- Typography ---------- */
+
+/* The measured ladder, by frequency: 76/84 · 60/68 · 57/64 · 45/52 ·
+   36/44 · 28/36 · 24/32 · 20/28 · 18/28 · 16/24 · 14/20 · 12/16.
+   Headings are weight 500 and letter-spacing 0 — the earlier build's 400
+   weight and negative tracking were the main reason it read as generic. */
+.display {
+  font-size: clamp(44px, 5.2vw, 76px);
+  line-height: 1.1052;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* 45 / 52 — the page headline of a marketing page. */
+.h1,
+.h2 {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* 28 / 36 — section and card headline. */
+.h3 {
+  font-size: clamp(24px, 2.4vw, 36px);
+  line-height: 1.2222;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* 24 / 32 */
+.h4 {
+  font-size: 24px;
+  line-height: 1.3333;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* 20 / 28 — the muted product-name eyebrow Google puts above a headline. */
+.h5,
+.kicker {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+/* 18 / 28 */
+.lead {
+  font-size: 18px;
+  line-height: 1.5555;
+  color: var(--ink-soft);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.small {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-soft);
+}
+
+/* 14 / 20, weight 500, sentence case — Google Cloud labels are not
+   upper-cased and carry no tracking. */
+.eyebrow {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+/* ---------- Links and buttons ---------- */
+
+.panel--dark .text-link, .g-panel-dark .text-link { color: #FBBF24; }
+.panel--dark .text-link:hover, .g-panel-dark .text-link:hover { color: #FDE68A; text-decoration: underline; }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--blue-link);
+  transition: color 150ms ease;
+}
+
+.text-link::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms var(--ease-out);
+}
+
+.text-link:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  background: var(--blue);
+  color: var(--ink);
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, box-shadow 150ms ease,
+    border-color 150ms ease, color 150ms ease, transform 120ms var(--ease-out);
+}
+
+.btn:hover {
+  background: #F58C29;
+}
+
+/* Press feedback on every pointer type: colour only, so nothing can
+   stick in an active state after a tap. */
+.btn:active {
+  background: var(--blue-deep);
+}
+
+/* Lift and scale belong to pointers that can actually hover. */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    box-shadow: var(--shadow-1);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Outlined pair-mate to the filled button, as on every cloud.google.com
+   product page: white fill, 1px #dcdcdc hairline, ink-coloured label. */
+.btn--ghost {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn--ghost:hover {
+  background: var(--surface);
+  border-color: #dcdcdc;
+}
+
+/* Text-only action, for the third action in a row. */
+.btn--quiet {
+  background: transparent;
+  color: var(--blue-deep);
+  border-color: transparent;
+  padding: 0 12px;
+}
+
+.btn--quiet:hover {
+  background: color-mix(in srgb, #E07B1A 8%, transparent);
+}
+
+.btn--white {
+  background: #fff;
+  color: var(--blue-link);
+}
+
+.btn--white:hover {
+  background: #ececec;
+}
+
+.btn--lg {
+  height: 56px;
+  padding: 0 32px;
+  font-size: 16px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ---------- Announce bar ---------- */
+
+.announce {
+  background: linear-gradient(90deg, #FFF7ED 0%, #FFFFFF 50%, #FFF7ED 100%);
+  border-bottom: 1px solid #FED7AA;
+  color: #59AF17;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  padding: 17px var(--pad-x);
+}
+
+.announce a {
+  color: #C2410C;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.announce strong {
+  font-weight: 700;
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #fff;
+  border-bottom: 1px solid transparent;
+  transition: transform 0.6s var(--loop-curve), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* Scroll-hide / scroll-reveal, authored with the exact master curve. */
+.nav.is-scroll-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  .nav { transition: none; }
+  .nav.is-scroll-hidden { transform: none; }
+}
+
+.nav.is-stuck {
+  border-bottom-color: var(--line);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 64px;
+  max-width: calc(1204px + var(--pad-x) * 2);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav__logo img {
+  height: 34px;
+  width: auto;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+/* .glue-header__link: 1rem / 1.5 / 500 / #4d4d4d, active underline 2px #E07B1A inset 12px */
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-size: 16px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nav__link:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.nav__link.is-current {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--blue);
+  border-radius: 0;
+}
+
+.nav__link .caret {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 160ms var(--ease-out);
+}
+
+.has-menu {
+  position: relative;
+}
+
+.has-menu.is-open .caret {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.nav__end {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  /* .nav__links carries flex:1 and is what pushed this block to the right;
+     once the links are hidden below 1180px nothing did, so it drifted. */
+  margin-left: auto;
+}
+
+.nav__signin {
+  font-size: 16px;
+  color: var(--blue-link);
+  font-weight: 400;
+}
+
+/* Mega menu */
+
+.mega {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -8px;
+  width: 560px;
+  display: block;
+  padding: 20px;
+  background: #fff;
+  border-radius: var(--r-large);
+  box-shadow: var(--shadow-1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top left;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out),
+    visibility 0s linear 160ms;
+}
+
+.has-menu.is-open .mega {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.mega__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.mega a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  transition: background-color 150ms ease;
+}
+
+.mega a:hover {
+  background: var(--surface);
+}
+
+.mega__name {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.mega__desc {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* Mobile */
+
+.nav__burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.nav__burger span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--ink);
+  position: relative;
+}
+
+.nav__burger span::before,
+.nav__burger span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 200ms var(--ease-out), top 200ms var(--ease-out);
+}
+
+.nav__burger span::before {
+  top: -6px;
+}
+
+.nav__burger span::after {
+  top: 6px;
+}
+
+.drawer {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 59;
+  max-height: calc(100vh - 66px);
+  overflow: auto;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 240ms ease, transform 240ms ease, visibility 0s linear 240ms;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  padding: 8px var(--pad-x) 24px;
+}
+
+.drawer.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 240ms ease, transform 240ms ease, visibility 0s linear 0s;
+}
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+
+.drawer a {
+  display: block;
+  padding: 14px 0;
+  font-size: 17px;
+  color: var(--ink);
+  border-bottom: 1px solid #ececec;
+}
+
+.drawer .btn {
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* ---------- Full-bleed media band with floating product ui ---------- */
+
+.showcase {
+  position: relative;
+  padding: 84px 0 0;
+  background: #59AF17;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.showcase__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  z-index: -2;
+}
+
+.showcase::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 22, 40, 0.86) 0%, rgba(12, 28, 52, 0.72) 45%, rgba(12, 28, 52, 0.94) 100%);
+}
+
+.showcase__head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 56px;
+  color: #fff;
+}
+
+.showcase__head h2 {
+  color: #fff;
+}
+
+.showcase__head p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 18px;
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+/* Console mockup — the "show the product" move */
+
+.console {
+  position: relative;
+  width: min(1120px, calc(100% - 96px));
+  margin: 0 auto -1px;
+  background: #fff;
+  border-radius: var(--r-large) var(--r-large) 0 0;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.4), 0 40px 90px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.console__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 18px;
+  background: #ececec;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.console__dots {
+  display: flex;
+  gap: 7px;
+}
+
+.console__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #dcdcdc;
+}
+
+.console__url {
+  flex: 1;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.console__body {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  min-height: 420px;
+}
+
+.console__rail {
+  background: #fafafa;
+  border-right: 1px solid #dcdcdc;
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.console__rail i {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #dcdcdc;
+}
+
+.console__rail i:first-child {
+  background: var(--blue);
+}
+
+.console__main {
+  padding: 26px 30px 30px;
+}
+
+.console__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.console__site {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.console__site span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.pill-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: #F3F9E8;
+  color: #59AF17;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pill-ok .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34A853;
+}
+
+.console__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.metric {
+  padding: 14px 16px;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+}
+
+.metric b {
+  display: block;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.metric span {
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.metric--ok b {
+  color: #59AF17;
+}
+
+.console__chart {
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  padding: 16px 16px 8px;
+  margin-bottom: 14px;
+}
+
+.console__chart .cap {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.console__chart svg {
+  width: 100%;
+  height: 96px;
+}
+
+.console__event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.console__event b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.console__event .tick {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #F3F9E8;
+  color: #59AF17;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* ---------- Section heads ---------- */
+
+.sec-head {
+  max-width: 780px;
+  margin-bottom: 56px;
+}
+
+.sec-head--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.sec-head .lead {
+  margin-top: 20px;
+}
+
+.sec-head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: none;
+}
+
+/* ---------- Media cards (image-led, Google's product card) ---------- */
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gutter);
+}
+
+.media-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  border-radius: var(--r-media);
+  overflow: hidden;
+  background: #000000;
+  isolation: isolate;
+}
+
+.media-card--tall {
+  aspect-ratio: 3 / 4;
+}
+
+.media-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
+}
+
+.media-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 38%, rgba(10, 12, 16, 0.78) 100%);
+}
+
+.media-card__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 28px 30px 30px;
+  color: #fff;
+}
+
+.media-card__tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 10px;
+}
+
+.media-card__title {
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.3333;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.media-card__desc {
+  font-size: 14px;
+  line-height: 21px;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 8px;
+  max-width: 34ch;
+}
+
+.media-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.media-card__go::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 200ms var(--ease-out);
+}
+
+/* Gated: on touch a tap would otherwise leave the image stuck at 1.04. */
+@media (hover: hover) and (pointer: fine) {
+  .media-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .media-card:hover .media-card__go::after {
+    transform: rotate(-45deg) translate(2px, -2px);
+  }
+}
+
+/* ---------- Filled cards ---------- */
+
+.fill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+
+.fill-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.fill-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.fill-card {
+  display: block;
+  padding: 24px;
+  border-radius: var(--r-fill);
+  background: #fafafa;
+  transition: background-color 200ms ease, box-shadow 250ms ease,
+    transform 200ms var(--ease-out);
+}
+
+.fill-card--white {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-fill);
+}
+
+.fill-card .ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #FFF7ED;
+  color: var(--blue);
+  margin-bottom: 22px;
+  font-size: 18px;
+}
+
+.fill-card h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: normal;
+}
+
+.fill-card p {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+.fill-card .text-link {
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* ---------- Job listings (careers) ---------- */
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+
+.job {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: var(--r-large);
+  background: #fff;
+  border: 1px solid var(--line);
+  transition: box-shadow 250ms ease, transform 200ms var(--ease-out);
+}
+
+.job__dept {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--blue-link);
+  letter-spacing: 0.1px;
+}
+
+.job h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.job dl {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.job dl div {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.job dt {
+  color: #64748B;
+  font-size: 13px;
+}
+
+.job dd {
+  margin: 0;
+}
+
+.job__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.job__tags span {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid #dcdcdc;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-soft);
+}
+
+.job .text-link {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .job:hover {
+    box-shadow: var(--shadow-1);
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- Numbered doors ---------- */
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gutter);
+}
+
+.door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: var(--r-large);
+  background: #fafafa;
+  border: 1px solid transparent;
+  transition: border-color 200ms ease, background-color 200ms ease,
+    transform 200ms var(--ease-out);
+}
+
+.door__num {
+  position: absolute;
+  top: 34px;
+  right: 36px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+.door__name {
+  font-size: 24px;
+  line-height: 1.3333;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: normal;
+}
+
+.door__sector {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue-link);
+  margin-top: 6px;
+}
+
+.door p {
+  font-size: 15px;
+  line-height: 23px;
+  color: #000;
+  margin-top: 14px;
+}
+
+.door ul {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.door li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink);
+}
+
+.door li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FFF7ED;
+}
+
+.door li::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 11px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.door .text-link {
+  margin-top: 26px;
+}
+
+/* ---------- Sector rows ---------- */
+
+.sector-list {
+  border-top: 1px solid var(--line);
+}
+
+.sector {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 26px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  transition: transform 200ms var(--ease-out), background-color 200ms ease;
+}
+
+.sector__name {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  /* FIX (F-4): removed `min-width: 320px` — a fixed minimum in a flex row
+     that overflows narrow viewports. This legacy class is unused by the
+     current pages (they use .hm-sector), so no visual regression. */
+  letter-spacing: normal;
+}
+
+.sector__desc {
+  flex: 1;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-soft);
+}
+
+.sector__arrow {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--ink-soft);
+  border-bottom: 1.5px solid var(--ink-soft);
+  transform: rotate(-45deg);
+  transition: transform 200ms var(--ease-out);
+  flex-shrink: 0;
+}
+
+/* ---------- Stats ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter);
+}
+
+.stat b {
+  display: block;
+  font-size: clamp(36px, 3.2vw, 48px);
+  line-height: 1.1;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.stat span {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Quotes ---------- */
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+
+.quote {
+  padding: 24px;
+  border-radius: var(--r-fill);
+  background: #fff;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 200ms ease, transform 200ms var(--ease-out);
+}
+
+.quote blockquote {
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--ink);
+  flex: 1;
+}
+
+.quote footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #ececec;
+}
+
+.quote footer img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.quote cite {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  display: block;
+}
+
+.quote small {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Callout (dark) ---------- */
+
+.callout {
+  border-radius: var(--r-large);
+  background: #000000;
+  color: #fff;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.callout .eyebrow {
+  color: #FBBF24;
+}
+
+.callout h2 {
+  color: #fff;
+  margin-top: 16px;
+}
+
+.callout p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  line-height: 27px;
+  margin-top: 20px;
+}
+
+.callout ul {
+  margin-top: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.callout li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 15px;
+  line-height: 23px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.callout li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #EA580C;
+}
+
+.callout .btn {
+  margin-top: 32px;
+}
+
+.callout__figure {
+  border-radius: var(--r-fill);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #59AF17;
+}
+
+.callout__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Compare ---------- */
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+}
+
+.compare__col {
+  padding: 32px;
+  border-radius: var(--r-large);
+}
+
+.compare__col--old {
+  background: var(--surface);
+}
+
+.compare__col--new {
+  background: var(--blue-tint);
+}
+
+.compare__label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+
+.compare__col--new .compare__label {
+  color: var(--blue-link);
+}
+
+.compare__col h3 {
+  font-size: 24px;
+  line-height: 1.3333;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 22px;
+  letter-spacing: normal;
+}
+
+.compare__col ul {
+  display: grid;
+  gap: 16px;
+}
+
+.compare__col li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ink);
+}
+
+.compare__col--old li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: #64748B;
+}
+
+.compare__col--new li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.tab {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: #fff;
+  transition: background-color 150ms ease, color 150ms ease,
+    border-color 150ms ease;
+}
+
+.tab:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+/* Legacy two-column panel from the previous build. Scoped to the pages that
+   actually use its children (.panel__lede / .layers) — as a bare .panel rule
+   it turned every tinted Google panel into a 0.9fr/1.1fr grid. */
+.panel:has(.panel__lede) {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.panel__lede h3 {
+  font-size: 28px;
+  line-height: 1.2857;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--ink);
+}
+
+.panel__lede p {
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--ink-soft);
+  margin-top: 14px;
+}
+
+.layers {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.layer b {
+  display: block;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.layer span {
+  display: block;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.layer__n {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue-tint);
+  color: var(--blue-link);
+  font-size: 12px;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Tiers ---------- */
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: var(--r-large);
+  background: #fff;
+  border: 1px solid var(--line);
+  transition: box-shadow 200ms ease, transform 200ms var(--ease-out);
+}
+
+.tier--featured {
+  border-color: var(--blue);
+  box-shadow: 0 1px 0 var(--blue), 0 8px 24px rgba(26, 115, 232, 0.12);
+}
+
+.tier__kicker {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.tier h3 {
+  font-size: 24px;
+  line-height: 1.3333;
+  font-weight: 400;
+  color: var(--ink);
+  margin-top: 8px;
+  letter-spacing: normal;
+}
+
+.tier__for {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  min-height: 42px;
+}
+
+.tier dl {
+  margin: 24px 0 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid #ececec;
+}
+
+.tier dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ececec;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.tier dt {
+  color: var(--ink-soft);
+}
+
+.tier dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+  font-weight: 500;
+}
+
+.tier ul {
+  margin-top: 22px;
+  display: grid;
+  gap: 11px;
+}
+
+.tier li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink);
+}
+
+.tier li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.tier .btn {
+  margin-top: 28px;
+  width: 100%;
+}
+
+/* ---------- Feature split ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.split--media-right .split__media {
+  order: 2;
+}
+
+.split__media {
+  border-radius: var(--r-large);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--surface);
+}
+
+.split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.split h2 {
+  margin-bottom: 20px;
+}
+
+.split p {
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink-soft);
+}
+
+.split .text-link {
+  margin-top: 24px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 40px;
+  margin-top: 32px;
+}
+
+.feature b {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.feature span {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Coverage ---------- */
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  border-top: 1px solid var(--line);
+  max-width: 900px;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--ink);
+  transition: color 150ms ease;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-right: 2px solid var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft);
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform 220ms var(--ease-in-out), border-color 150ms ease;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(-135deg) translateY(-3px);
+}
+
+.faq summary:hover {
+  color: var(--blue-link);
+}
+
+.faq details p {
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink-soft);
+  padding: 0 48px 26px 0;
+  max-width: 820px;
+}
+
+/* ---------- CTA band ---------- */
+
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  padding: 104px var(--pad-x);
+  color: #fff;
+  background: #59AF17;
+}
+
+.cta-band__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.5;
+}
+
+.cta-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 20, 36, 0.8), rgba(10, 20, 36, 0.92));
+}
+
+.cta-band h2 {
+  color: #fff;
+  max-width: 820px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+.cta-band p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  line-height: 28px;
+  max-width: 620px;
+  margin: 20px auto 0;
+}
+
+.cta-band .btn-row {
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.cta-band .phone {
+  display: block;
+  margin-top: 28px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cta-band .phone a {
+  color: #fff;
+  font-weight: 500;
+}
+
+/* ---------- Sub-nav (subsites) ---------- */
+
+.subnav {
+  position: sticky;
+  top: 64px;
+  z-index: 40;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.subnav__inner {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: calc(1204px + var(--pad-x) * 2);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  scrollbar-width: none;
+}
+
+.subnav__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav a {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 4px;
+  margin-right: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.subnav a:hover,
+.subnav a.is-current {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background: #0F172A;
+  padding: 64px 0 32px;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  gap: 40px;
+}
+
+.footer__brand img {
+  height: 32px;
+  width: auto;
+  margin-bottom: 16px;
+}
+
+.footer__brand p {
+  font-size: 14px;
+  line-height: 21px;
+  color: #94A3B8;
+  max-width: 260px;
+}
+
+.footer h4 {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #FBBF24;
+  margin-bottom: 14px;
+}
+
+.footer ul {
+  display: grid;
+  gap: 10px;
+}
+
+.footer a {
+  font-size: 14px;
+  line-height: 20px;
+  color: #d8d8d8;
+  transition: color 150ms ease;
+}
+
+.footer a:hover {
+  color: #FBBF24;
+}
+
+.footer li { color:#d8d8d8; }
+.footer li a { color:inherit; }
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-size: 13px;
+  color: #94A3B8;
+}
+.footer__legal a { color:#d8d8d8; }
+
+.footer__legal ul {
+  display: flex;
+  gap: 24px;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.console {
+  animation: rise 760ms var(--ease-out) 200ms both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms var(--ease-out), transform 620ms var(--ease-out);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.panel:not([hidden]) {
+  animation: fade 220ms var(--ease-out) both;
+}
+
+.media-card,
+.fill-card,
+.door,
+.quote,
+.tier {
+  will-change: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fill-card:hover {
+    background: #ececec;
+  }
+
+  .fill-card--white:hover {
+    background: #fff;
+    box-shadow: var(--shadow-1);
+  }
+
+  .door:hover {
+    background: #fff;
+    border-color: var(--line);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-1);
+  }
+
+  .quote:hover,
+  .tier:hover {
+    box-shadow: var(--shadow-2);
+    transform: translateY(-2px);
+  }
+
+  .sector:hover {
+    transform: translateX(6px);
+  }
+
+  .sector:hover .sector__arrow {
+    transform: rotate(-45deg) translate(2px, 2px);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1180px) {
+  :root {
+    --pad-x: 40px;
+    --gutter: 32px;
+  }
+
+  .nav__links {
+    display: none;
+  }
+
+  .nav__burger {
+    display: inline-flex;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* Small tablets and large phones: the CTA stays, the sign-in link goes, which
+   buys ~70px for the longer button labels ("Check my building"). */
+@media (max-width: 600px) {
+  .nav__signin {
+    display: none;
+  }
+}
+
+/* Phone only. Below ~480px the logo, sign-in, CTA and burger no longer fit on
+   one row and the burger was pushed off-screen, leaving no way to open the
+   menu. Between 481px and 1180px the row still fits, so the CTA stays. */
+@media (max-width: 480px) {
+  .nav__signin,
+  .nav__end .btn {
+    display: none;
+  }
+
+  .nav__end {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --pad-x: 24px;
+    --band: 64px;
+  }
+
+  .wrap,
+  .nav__inner,
+  .subnav__inner {
+    padding-left: var(--pad-x);
+    padding-right: var(--pad-x);
+  }
+
+  .media-grid,
+  .media-grid--3,
+  .fill-grid,
+  .fill-grid--4,
+  .fill-grid--2,
+  .doors,
+  .compare,
+  .tiers,
+  .quotes,
+  .split,
+  .panel,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .sec-head--row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .console {
+    width: calc(100% - 32px);
+  }
+
+  .console__body {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .console__rail {
+    display: none;
+  }
+
+  .console__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .console__main {
+    padding: 20px;
+  }
+
+  .callout {
+    grid-template-columns: 1fr;
+    padding: 36px;
+    gap: 36px;
+  }
+
+  .sector {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 22px 0;
+  }
+
+  .sector__name {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .footer li { color:#d8d8d8; }
+.footer li a { color:inherit; }
+
+.footer__legal {
+    margin-top: 40px;
+  }
+
+  .subnav {
+    top: 64px;
+  }
+}
+
+@media (max-width: 560px) {
+  .display {
+    font-size: 38px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .console__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-band {
+    padding: 64px var(--pad-x);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }.console, .panel:not([hidden]) {
+    animation: fade 200ms ease both;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .media-card:hover img,
+  .door:hover,
+  .quote:hover,
+  .tier:hover,
+  .sector:hover,
+  .sector:hover .sector__arrow,
+  .btn:active {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Google Cloud component layer
+   Added after measuring all 228 cloud.google.com pages. These are the block
+   types Google actually composes pages from: a 12-column grid, tinted
+   panels, hairline cards, the floating contents capsule, icon tiles.
+   ========================================================================== */
+
+/* Every cloud page is a 12-column grid: repeat(12,minmax(5px,1fr)), 1526 uses. */
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+/* FIX (grid span collapse): set the span on the END longhand, never the
+   shorthand. `grid-column: span N` writes the span to grid-column-START, which
+   a later `.start-M` then overwrites, collapsing the item to ONE track (the
+   FAQ "one word per line" bug). With the span on the end, `.cN.start-M` and
+   `.cN` alone both behave correctly and no per-combo patches are needed. */
+.c2 { grid-column-end: span 2; }
+.c3 { grid-column-end: span 3; }
+.c4 { grid-column-end: span 4; }
+.c5 { grid-column-end: span 5; }
+.c6 { grid-column-end: span 6; }
+.c7 { grid-column-end: span 7; }
+.c8 { grid-column-end: span 8; }
+.c9 { grid-column-end: span 9; }
+.c10 { grid-column-end: span 10; }
+.c12 { grid-column-end: span 12; }
+
+.start-2 { grid-column-start: 2; }
+.start-4 { grid-column-start: 4; }
+.start-6 { grid-column-start: 6; }
+.start-7 { grid-column-start: 7; }
+.start-8 { grid-column-start: 8; }
+.start-9 { grid-column-start: 9; }
+
+/* At narrow widths every column span becomes full width. Set the span on the
+   END longhand and the start to line 1 (not `auto`, which would cancel the
+   span and collapse the item to a single 60px track). */
+@media (max-width: 900px) {
+  .c2, .c3, .c4, .c5, .c6, .c7, .c8, .c9, .c10, .c12 { grid-column-end: span 12; }
+  .start-2, .start-4, .start-6, .start-7, .start-8, .start-9 { grid-column-start: 1; }
+}
+
+/* Panels. ~1 block in 3 is tinted on a Google page; 24px radius, 36px pad. */
+.panel {
+  border-radius: var(--r-large);
+  padding: var(--card-pad);
+  background: #FFFFFF;
+  border: 1px solid #dcdcdc;
+  box-shadow: 0 1px 2px rgba(15,23,42,.08), 0 4px 12px rgba(15,23,42,.06);
+  color: var(--ink);
+}
+
+.panel--blue { background: #FF6600; color:#000; border:0 }
+.panel--green { background: #59AF17; color:#000; border:0 }
+.panel--yellow { background: #F58C29; color:#000; border:0 }
+.panel--grey { background: #FFFFFF; border: 1px solid #dcdcdc; color:#000 }
+.panel--pad-lg { padding: 48px; }
+
+.panel--dark {background:linear-gradient(135deg,#000000 0%,#000000 100%);color:#fff}
+
+.panel--dark h2,
+.panel--dark h3,
+.panel--dark h4,
+.panel--dark .h1,
+.panel--dark .h2,
+.panel--dark .h3,
+.panel--dark .h4,
+.panel--dark .display { color: #fff; }
+
+.panel--dark p,
+.panel--dark li,
+.panel--dark .lead { color: #d8d8d8; }
+
+.panel--dark .eyebrow,
+.panel--dark .kicker { color: #FDBA74; }
+
+.panel--dark a:not(.btn) { color: var(--blue-link); font-weight:500; }
+
+/* Hairline card: white, 1px #dcdcdc, 8px radius, 36px padding. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--card-pad);
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  border-radius: var(--r-large);
+  color: var(--ink);
+}
+
+/* Google's filled variant: #fafafa, radius 8, no border, no shadow.
+   Head is 24px 24px 8px; hairline rows are 12px 24px. */
+.card--fill {
+  background: #fafafa;
+  border-radius: 8px;
+  padding: 0 0 8px;
+}
+
+.card h3,
+.card .h5 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #000000;
+}
+.card p {
+  font-size: 16px;
+  line-height: 24px;
+  color: #4d4d4d;
+}
+
+.card--flat { border-color: transparent; background: var(--surface); }
+.card--flush { padding: 0; overflow: hidden; }
+.card p:last-child { margin-bottom: 0; }
+
+/* 48px icon tile, 12px radius, sitting at the top of a card. */
+.ico-tile {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--blue-deep);
+  flex: none;
+}
+
+.ico-tile--blue { background: var(--blue-tint); border-color: transparent; }
+.ico-tile--green { background: var(--green-tint); border-color: transparent; color: #14532D; }
+.ico-tile--yellow { background: var(--yellow-tint); border-color: transparent; color: #000000; }
+
+/* Announcement strip: exact old-site recipe — cream orange-50 gradient with slate-800 text. */
+.announce--green {
+  background: linear-gradient(90deg, #FFF7ED 0%, #FFFFFF 50%, #FFF7ED 100%);
+  border-bottom: 1px solid #FED7AA;
+  color: #4d4d4d;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  padding: 10px 16px;
+}
+
+.announce--green strong { color: #000000; }
+.announce--green a { color: #C2410C; font-weight: 700; text-decoration: none; }
+.announce--green a:hover { color: #000000; text-decoration: underline; }
+
+/* Full-bleed inside a .wrap parent. */
+.bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* 853px is the text measure Google uses most after 1440. */
+.measure { max-width: 853px; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.tag--blue { background: var(--blue-tint); border-color: transparent; color: #000000; }
+.tag--green { background: var(--green-tint); border-color: transparent; color: #14532D; }
+
+.arrow-chip {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: var(--ink);
+  flex: none;
+}
+
+.rule {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--line-soft);
+}
+
+/* Media block inside a card: bleeds to the card edge, 8px radius on top. */
+.card-media {
+  margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 4px;
+  border-radius: var(--r-media) var(--r-media) 0 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1000px) {
+  .grid12 { gap: 16px; }
+  /* FIX (grid collapse, patch #3 of 3): the old rules used the `grid-column`
+     shorthand (`.c7 { grid-column: span 12 }`) which writes the span to the
+     START longhand, then `.start-6 { grid-column-start: auto }` cancelled it —
+     collapsing the FAQ/CTA columns to one ~61px track. Spans now always go on
+     the END longhand so a start override cannot destroy them. */
+  .c3, .c4, .c5 { grid-column-end: span 6; }
+  .c6, .c7, .c8, .c9, .c10 { grid-column-end: span 12; }
+  .start-2, .start-4, .start-6, .start-7, .start-8, .start-9 { grid-column-start: 1; }
+}
+
+@media (max-width: 680px) {
+  /* End longhand only — the shorthand writes the span to grid-column-START,
+     so any child carrying a .start-N class collapses the column. */
+  .grid12 > * { grid-column-end: span 12; }
+  .panel { padding: 24px; }
+  .panel--pad-lg { padding: 28px; }
+  /* Google tiles carry no padding at any width */
+  .card-media { margin: -24px -24px 4px; }
+}
+
+/* ============================================================
+   Tinted panels + section rhythm, measured from cloud.google.com
+   ai.html (wide panel) and bigquery.html (card + notice) at 1440.
+
+     wide panel   #FFF7ED  radius 16  padding 32  h2 45/52 500 #000000
+     card         #F3F9E8  radius  8  padding 36  h3 14/20 500 #000000
+     notice       #F3F9E8  radius  4  padding 12px 16px  14/20 #166534
+     rhythm       sections sit 88px apart (margin: 0 63.6px 88px)
+   ============================================================ */
+
+.panel--blue,
+.panel--green,
+.panel--yellow,
+.panel--grey {
+  border-radius: 16px;
+  padding: 32px;
+}
+
+/* Google scales the headline up inside a wide tinted panel: 45/52, not 36/44. */
+.panel--blue .h2,
+.panel--green .h2,
+.panel--yellow .h2,
+.panel--grey .h2 {
+  font-size: 45px;
+  line-height: 52px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Body copy on a tint is #000000, not the grey used on white. */
+.panel--blue p,
+.panel--green p,
+.panel--yellow p,
+.panel--grey p {
+  color: #000000;
+}
+
+/* The small tinted card variant. */
+.card--fill {
+  background: #fafafa;
+  border-radius: 8px;
+  padding: 36px;
+}
+.card--fill.tint-blue  { background: #FFF7ED; }
+.card--fill.tint-green { background: #F3F9E8; }
+.card--fill.tint-yellow { background: #FFF4EC; }
+
+/* Bands butt together, so each contributes half of Google's 88px gap. */
+.band { padding: 44px 0; }
+.band--tight { padding: 24px 0; }
+
+@media (max-width: 900px) {
+  .panel--blue,
+  .panel--green,
+  .panel--yellow,
+  .panel--grey { padding: 24px; border-radius: 16px; }
+  .panel--blue .h2,
+  .panel--green .h2,
+  .panel--yellow .h2,
+  .panel--grey .h2 { font-size: 28px; line-height: 36px; }
+  .band { padding: 32px 0; }
+}
+
+/* 45/52 is Google's scale for a 8-word pull line inside a 1296px panel. Our
+   panels are 592px wide with full sentences, so the measured 28/36 (the same
+   panel on Google's small breakpoint) is the one that fits without overflow. */
+.panel--blue .h2,
+.panel--green .h2,
+.panel--yellow .h2,
+.panel--grey .h2 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: #000000;
+}
+.panel--blue .h3,
+.panel--green .h3,
+.panel--yellow .h3,
+.panel--grey .h3 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Panel body copy was picking up weight 500 from a legacy rule; Google's is
+   400. Inner padding is 32 everywhere (measured), not 36. */
+.panel--blue p,
+.panel--green p,
+.panel--yellow p,
+.panel--grey p,
+.panel--blue li,
+.panel--green li,
+.panel--yellow li { font-weight: 400; color: #000000; }
+
+.ab-pillar,
+.k12-apply,
+.cr-always { padding: 32px; }
+
+/* REMOVED: four explicit `.cN.start-M` combos and this block's 900px reset were
+   patch #2 of three that masked the span-collapse bug. The utilities above now
+   set the span on grid-column-END, so every `.cN.start-M` combination resolves
+   correctly without enumeration. */
+
+/* Roles the hero work needed and had no token for (better-colors: a literal
+   where a role exists, or a role with no token, is a finding). */
+:root {
+  --header-h: 140px;   /* 74 announce + 65 nav measured at 1440 */
+  --ink-max: #000000;
+  --ink-muted: #4d4d4d;
+  --night: #000000;          /* light canvas */
+  --night-2: #000000;
+  --night-panel: #000000;
+  --night-card: #000000;
+  --on-dark-accent: #FDBA74;   /* warm orange, 10.6:1 on navy */
+  --on-dark-accent-2: #FBBF24;
+  --on-dark-text: rgba(255,255,255,.75);
+  --on-dark-line: rgba(255,255,255,.14);
+}
+/* Sticky chrome must not swallow anchored targets. */
+html { scroll-padding-block-start: var(--header-h); }
+
+:root {
+  --night-canvas: #000000;   /* wireless hero canvas */
+  --line-faint: #dcdcdc;     /* hairline rules on white */
+  --surface-page: #ececec;   /* form-split hero ground */
+}
+
+/* Breadcrumb trail on subsite and sector pages (wayfinding; WCAG: not the only nav). */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-soft, #4d4d4d);
+}
+.crumbs a { color: var(--ink-max, #000000); font-weight: 500; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-hidden="true"] { color: var(--ink-soft, #4d4d4d); }
+@media (max-width: 640px) { .crumbs { font-size: 12px; padding-top: 10px; } }
+
+/* Lavender band body copy: slate-700 + 600 weight — the 4.6:1 #4d4d4d default read washed-out on #DDD4FB. */
+.band--purple .lead { color: #000000; font-weight: 600; }
+
+/* Mobile safety net (≤768px): nothing should extend past the viewport edge —
+   stops the page sliding right. Intentional scrolls live in their own
+   containers (.subnav__inner, .ctable-wrap, mobile carousel) and are unaffected. */
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; }
+  body { overflow-wrap: break-word; }
+}

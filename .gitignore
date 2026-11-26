@@ -1,3 +1,28 @@
-.qodo
-
+# Archives and generated packages
 *.zip
+IWN-Site-Preview.zip
+IWN.zip
+
+# Local tooling and scratch
+.claude/
+.freebuff/
+.cloud-attachments/
+audit/
+_audit/
+.refology*
+nul
+skills-lock.json
+node_modules/
+
+# Third-party reference trees kept locally, not part of the deployed site
+about.google/
+workspace.google.com/
+cloud.google.com/
+_reference/
+_google/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store

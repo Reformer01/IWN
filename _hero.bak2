@@ -1,0 +1,958 @@
+/* ==========================================================================
+   HERO LAYER — the only file with hero rules.
+
+   One system: every page renders the same .phero shell and picks a
+   composition modifier. Nothing here is duplicated in iwn.css or pages.css.
+
+     1. Type            display + text faces used by the heroes
+     2. Shell           .phero / .ghero base: grid, kicker, title, lead, aside
+     3. Archetypes      one per page, each a different STRUCTURE
+     4. Responsive      collapsing rules, grouped by breakpoint
+   ========================================================================== */
+
+/* ---------- 1. Type ---------- */
+/* FIX (fonts): hero.css loads LAST, so its old redefinition of --font-display
+   / --font-text (Bricolage Grotesque + Inter) overrode the brand stack and was
+   the main "bad fonts" cause. The tokens are now defined once in iwn.css
+   (Titillium Web throughout) and merely consumed here. */
+body, .lead, p, li, a, .btn, input, select, textarea {
+  font-family: var(--font-text, 'Titillium Web', Arial, sans-serif);
+}
+h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h5, .phero__title, .ghero__title {
+  font-family: var(--font-display, 'Titillium Web', Arial, sans-serif);
+}
+/* ---------- 2. Shell and base ---------- */
+
+.ghero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 640px;
+  background: #000000;
+  overflow: hidden;
+}
+.ghero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.ghero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.5) 46%, rgba(15, 23, 42, 0.9) 100%);
+}
+/* Solid saturated variants, for pages that should not use a photograph. */
+.ghero__inner {
+  position: relative;
+  padding: 104px 0 88px;
+  text-align: center;
+}
+.ghero__kicker {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+.ghero__title {
+  margin: 18px auto 20px;
+  max-width: 19ch;
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #fff;
+}
+.ghero__lead {
+  margin: 0 auto;
+  max-width: 58ch;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+}
+.ghero .btn-row {
+  justify-content: center;
+  margin-top: 36px;
+}
+.ghero .btn--ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+.ghero__stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px 72px;
+  max-width: 900px;
+  margin: 64px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  list-style: none;
+}
+.ghero__stats b {
+  display: block;
+  font-size: 34px;
+  line-height: 42px;
+  font-weight: 500;
+  color: #fff;
+}
+.ghero__stats span {
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.82);
+}
+/* ==========================================================================
+   PRODUCT HERO — the shape google.cloud actually uses
+   Measured on cloud.google.com/products/compute.html at 1440 and 820:
+     section   white, 12-column grid (12 x 38.26px tracks at 820), left 40px
+     copy      DIV.AlLELb → 8 of 12 columns (474px of 723)
+     aside     DIV.AZgcHf → 4 of 12 columns (225px), a card, one image
+     eyebrow   20/28 w500 #4d4d4d above the headline
+     headline  36/44 w500 #000000, left aligned, max ~26ch
+     body      16/24 #4d4d4d, 6-column measure
+     actions   filled pill + outlined pill
+   No hero photograph, no dark overlay, no centred type. Media lives in the
+   aside card and in the bands below.
+   ========================================================================== */
+.phero {
+  padding: 40px 0 0;
+  background: #000000;
+}
+.phero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.phero__copy {
+  grid-column: span 8;
+}
+.phero__aside {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.phero__kicker {
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #FDBA74;
+}
+.phero__title {
+  margin: 0 0 20px;
+  max-width: 26ch;
+  font-size: clamp(30px, 3.2vw, 45px);
+  line-height: 1.1555;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #fff;
+}
+.phero__lead {
+  margin: 0 0 28px;
+  max-width: 58ch;
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(255,255,255,.72);
+}
+.phero__lead strong {
+  color: #fff;
+  font-weight: 500;
+}
+.phero .btn-row {
+  gap: 16px;
+}
+.phero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin: 40px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.14);
+  list-style: none;
+}
+.phero__facts b {
+  display: block;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 500;
+  color: #fff;
+}
+.phero__facts span {
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255,255,255,.72);
+}
+/* Aside card with a photo, the way the "Product highlights" card works. */
+.phero__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: var(--r-media);
+  background: #000000;
+  overflow: hidden;
+}
+.phero__card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.phero__card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.phero__card-body h2, .phero__card-body h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  color: #fff;
+}
+.phero__card-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255,255,255,.72);
+}
+/* Keep the aside panels from stretching to the photo card's height. */
+.phero__aside .panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.phero__aside .panel--blue {
+  flex: none;
+}
+/* Spacing above the hero: the capsule, then the eyebrow, nothing in between. */
+.phero {
+  padding-top: 8px;
+}
+.phero__kicker {
+  margin-top: 0;
+}
+/* width/height attributes on <img> were forcing the pixel height and
+   defeating aspect-ratio, which stretched the hero card photos. */
+.phero__card img {
+  height: auto;
+}
+/* EdgeFiber keeps the photographic hero; the steps strip tucks up under it. */
+.ghero + .wrap > .fb-steps {
+  margin-top: -56px;
+}
+/* Google's image cards have no border: image, then text, on the page. */
+.phero__card {
+  border: 0;
+}
+/* ...and the grid was align-items:start, so the copy column never stretched and
+   margin-top:auto on the facts row did nothing. */
+.phero__grid {
+  align-items: stretch;
+}
+/* Revert the stretch experiment: with the duplicate panel gone the aside is
+   shorter than the copy, so alignment is left to start again. */
+.phero__grid {
+  align-items: start;
+}
+.phero__copy {
+  display: block;
+}
+.phero__facts {
+  margin-top: 0;
+  padding-top: 40px;
+}
+/* FIX (F-2): the four conflicting `.page-contact .phero__grid` align-items
+   declarations (center / start / start / stretch) collapsed to ONE rule in the
+   main grid definition below. The image no longer forces 21/9 over its
+   intrinsic 640x400 ratio. */
+/* Contact at 390: the status panel ran past the column and clipped its text,
+   and the stacked buttons were two different widths. */
+.phero__aside {
+  min-width: 0;
+}
+.phero__aside > * {
+  max-width: 100%;
+}
+.phero__aside p {
+  overflow-wrap: break-word;
+}
+/* ---------- 3. Archetypes ---------- */
+
+/* ---------- HOME: editorial ---------- */
+.page-home .phero {
+  background: #fff;
+  padding: 56px 0 0;
+}
+.page-home .phero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: end;
+}
+.page-home .phero__copy {
+  grid-column: 1 / span 8;
+}
+.page-home .phero__aside {
+  grid-column: 9 / span 4;
+}
+.page-home .phero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 26px;
+  font-family: var(--font-text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #FDBA74;
+}
+.page-home .phero__kicker::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: #FDBA74;
+}
+.page-home .phero__title {
+  font-size: clamp(40px, 4.4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: #fff;
+  max-width: 19ch;
+}
+.page-home .phero__lead {
+  margin-top: 26px;
+  font-size: 18px;
+  line-height: 28px;
+  color: #d8d8d8;
+  max-width: 54ch;
+}
+.page-home .phero .btn-row {
+  margin-top: 34px;
+}
+/* ---------- FIBER: cinematic ---------- */
+.page-fiber .ghero {
+  min-height: 84vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 0 64px;
+  overflow: hidden;
+}
+.page-fiber .ghero__bg {
+  filter: saturate(1.05) brightness(.82);
+}
+.page-fiber .ghero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6,8,12,.30) 0%, rgba(6,8,12,.55) 55%, rgba(6,8,12,.92) 100%);
+}
+.page-fiber .ghero__inner {
+  position: relative;
+  z-index: 2;
+}
+.page-fiber .ghero__kicker {
+  color: var(--on-dark-accent-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.page-fiber .ghero__title {
+  color: #fff;
+  font-size: clamp(42px, 4.8vw, 64px);
+  line-height: 1.04;
+  letter-spacing: 0;
+  font-weight: 500;
+  max-width: 18ch;
+}
+.page-fiber .ghero__lead {
+  color: rgba(255,255,255,.72);
+  font-size: 19px;
+  line-height: 30px;
+  max-width: 56ch;
+  margin-top: 24px;
+}
+.page-fiber .ghero .btn--ghost {
+  border-color: rgba(255,255,255,.35);
+  color: #fff;
+  background: transparent;
+}
+.page-fiber .ghero .btn--ghost:hover {
+  background: rgba(255,255,255,.10);
+}
+/* ---------- WIRELESS: signal ---------- */
+.page-wireless .phero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg,#000000 0%,#000000 100%);
+  color: #fff;
+  padding: 96px 0 88px;
+}
+.page-wireless .phero::before {
+  content: '';
+  position: absolute;
+  right: -18vw;
+  top: -22vw;
+  width: 62vw;
+  height: 62vw;
+  max-width: 880px;
+  max-height: 880px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 8vw rgba(132,184,38,.14), 0 0 0 16vw rgba(232,108,31,.08);
+  pointer-events: none;
+  /* FIX (F-4): was a fixed 880px circle with 110/220px shadow rings on every
+     viewport. Now scales with vw and is capped at the original 880px. */
+}
+.page-wireless .phero__grid {
+  position: relative;
+  z-index: 1;
+}
+.page-wireless .phero__kicker {
+  color: var(--on-dark-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.page-wireless .phero__title {
+  color: #fff;
+  font-size: clamp(38px, 4.2vw, 52px);
+  line-height: 1.06;
+  letter-spacing: 0;
+  font-weight: 500;
+  max-width: 16ch;
+}
+.page-wireless .phero__lead {
+  color: var(--on-dark-text);
+  margin-top: 24px;
+  font-size: 19px;
+  line-height: 30px;
+  max-width: 50ch;
+}
+.page-wireless .phero .btn--ghost {
+  border-color: rgba(255,255,255,.35);
+  color: #fff;
+  background: transparent;
+}
+.page-wireless .phero .btn--ghost:hover {
+  background: rgba(255,255,255,.10);
+}
+.page-wireless .phero__card {
+  background: #000000;
+  border-color: var(--on-dark-line);
+}
+.page-wireless .phero__card h2 {
+  color: #fff;
+}
+.page-wireless .phero__card p {
+  color: rgba(255,255,255,.72);
+}
+/* Fiber: bottom-anchored, left-aligned cinematic composition - deliberately
+   the opposite arrangement to the home hero's top-anchored editorial one. */
+.page-fiber .ghero__inner {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.page-fiber .ghero__kicker {
+  display: block;
+}
+.page-fiber .ghero__title {
+  text-align: left;
+}
+.page-fiber .ghero__lead {
+  text-align: left;
+  margin-left: 0;
+}
+.page-fiber .ghero .btn-row {
+  justify-content: flex-start;
+}
+/* Sharper sector rings for the wireless canvas. */
+.page-wireless .phero::before {
+  right: -180px;
+  top: -340px;
+  opacity: .9;
+}
+/* ============================================================
+   Five more hero archetypes, one per page, each restructuring the
+   shared .phero skeleton rather than recolouring it:
+     ONE       product-interface - statement centred over a window
+     K-12      editorial collage - overlapping, slightly rotated frames
+     About     typographic mission - no image, rules and scale
+     Careers   portrait grid      - three staggered portraits
+     Contact   form-split         - copy left, status panel right,
+                                    contact strip riding the seam
+   ============================================================ */
+/* ---------- i-World ONE: product interface ---------- */
+.page-one .phero {
+  background: var(--night);
+  color: #fff;
+  padding: 84px 0 0;
+}
+.page-one .phero__grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.page-one .phero__copy {
+  max-width: 760px;
+  text-align: center;
+}
+.page-one .phero__kicker {
+  color: var(--on-dark-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.page-one .phero__title {
+  color: #fff;
+  font-size: clamp(36px, 3.8vw, 48px);
+  line-height: 1.08;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.page-one .phero__lead {
+  color: var(--on-dark-text);
+  margin: 22px auto 0;
+  max-width: 56ch;
+  font-size: 18px;
+  line-height: 29px;
+}
+.page-one .phero .btn-row {
+  justify-content: center;
+  margin-top: 30px;
+}
+.page-one .phero .btn--ghost {
+  border-color: rgba(255,255,255,.35);
+  color: #fff;
+  background: transparent;
+}
+.page-one .phero__aside {
+  width: min(1000px, 100%);
+  margin: 56px auto 0;
+}
+.page-one .phero__card {
+  border: 1px solid var(--on-dark-line);
+  border-radius: 12px;
+  background: #000000;
+  overflow: hidden;
+  padding: 0;
+}
+.page-one .phero__card::before {
+  content: '\25CF  \25CF  \25CF';
+  display: block;
+  padding: 11px 16px;
+  background: rgba(255,255,255,.05);
+  border-bottom: 1px solid var(--line);
+  color: rgba(255,255,255,.72);
+  font-size: 9px;
+  letter-spacing: 5px;
+}
+.page-one .phero__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+}
+.page-one .phero__card-body {
+  padding: 18px 22px 22px;
+  text-align: left;
+}
+.page-one .phero__card-body h2 {
+  color: #fff;
+  font-size: 16px;
+}
+.page-one .phero__card-body p {
+  color: rgba(255,255,255,.72);
+  font-size: 14px;
+  line-height: 21px;
+}
+/* ---------- K-12: editorial collage ---------- */
+.page-k12 .phero {
+  background: #fff;
+  padding: 64px 0 120px;
+  position: relative;
+  overflow: hidden;
+}
+.page-k12 .phero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.page-k12 .phero__copy {
+  grid-column: 2 / span 7;
+}
+.page-k12 .phero__kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 20px;
+}
+.page-k12 .phero__title {
+  font-size: clamp(40px, 4.4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: 0;
+  font-weight: 500;
+  max-width: 14ch;
+  color: var(--ink);
+}
+.page-k12 .phero__lead {
+  margin-top: 26px;
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 29px;
+  color: var(--ink-muted);
+}
+.page-k12 .phero__aside {
+  grid-column: 9 / span 4;
+  margin: 8px 0 0;
+  transform: rotate(-1.6deg);
+}
+.page-k12 .phero__card {
+  border: 0;
+  background: transparent;
+}
+.page-k12 .phero__card img {
+  border-radius: 2px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.page-k12 .phero__card-body {
+  padding: 10px 0 0;
+}
+.page-k12 .phero__card-body h2 {
+  font-size: 14px;
+}
+.page-k12 .phero__card-body p {
+  font-size: 13px;
+  line-height: 19px;
+}
+/* A second, rotated frame sat on top of the CTA row; the single framed
+   portrait plus the offset copy column already reads as an editorial hero. */
+.page-k12 .phero {
+  padding-bottom: 88px;
+}
+/* ---------- About: typographic mission ---------- */
+.page-about .phero {
+  background: #fff;
+  padding: 88px 0 76px;
+  border-bottom: 1px solid var(--line-faint);
+}
+.page-about .phero__grid {
+  display: block;
+}
+.page-about .phero__aside {
+  display: none;
+}
+.page-about .phero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #000000;
+}
+.page-about .phero__kicker::before {
+  content: '';
+  width: 48px;
+  height: 1px;
+  background: var(--ink);
+}
+.page-about .phero__title {
+  font-size: clamp(40px, 4.4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 21ch;
+}
+.page-about .phero__lead {
+  margin-top: 44px;
+  max-width: 44ch;
+  font-size: 20px;
+  line-height: 33px;
+  color: var(--ink-muted);
+  padding-top: 28px;
+  border-top: 1px solid var(--line-faint);
+}
+.page-about .phero .btn-row {
+  margin-top: 30px;
+}
+/* ---------- Careers: portrait grid ---------- */
+.page-careers .phero {
+  background: #000000;
+  color: #fff;
+  padding: 76px 0 0;
+}
+.page-careers .phero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: end;
+}
+.page-careers .phero__copy {
+  grid-column: 1 / span 6;
+  padding-bottom: 60px;
+}
+.page-careers .phero__kicker {
+  color: var(--on-dark-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.page-careers .phero__title {
+  color: #fff;
+  font-size: clamp(38px, 4.2vw, 52px);
+  line-height: 1.06;
+  letter-spacing: 0;
+  font-weight: 500;
+  max-width: 13ch;
+}
+.page-careers .phero__lead {
+  color: var(--on-dark-text);
+  margin-top: 22px;
+  max-width: 44ch;
+  font-size: 18px;
+  line-height: 29px;
+}
+.page-careers .phero .btn--ghost {
+  border-color: rgba(255,255,255,.35);
+  color: #fff;
+  background: transparent;
+}
+.page-careers .phero__aside {
+  grid-column: 7 / span 6;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+  border: 0;
+  background: transparent;
+}
+.page-careers .phero__card {
+  border: 0;
+  background: transparent;
+}
+.page-careers .phero__card img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.page-careers .phero__card-body {
+  display: none;
+}
+.page-careers .phero__aside::before,
+.page-careers .phero__aside::after {
+  content: '';
+  display: block;
+  aspect-ratio: 3 / 4;
+  background-size: cover;
+  background-position: center;
+}
+.page-careers .phero__aside::before {
+  background-image: url(../img/opt/support.webp);
+  margin-bottom: 26px;
+}
+.page-careers .phero__aside::after {
+  background-image: url(../img/opt/Network-Engineering.webp);
+  margin-bottom: 52px;
+}
+/* ---------- Contact: form split ---------- */
+.page-contact .phero {
+  background: var(--surface-page);
+  padding: 64px 0 96px;
+}
+.page-contact .phero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch; /* single source of truth (was 4 conflicting rules) */
+}
+.page-contact .phero__copy {
+  grid-column: 1 / span 6;
+}
+.page-contact .phero__kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 18px;
+}
+.page-contact .phero__title {
+  font-size: clamp(36px, 3.8vw, 48px);
+  line-height: 1.08;
+  letter-spacing: 0;
+  font-weight: 500;
+  max-width: 15ch;
+  color: var(--ink);
+}
+.page-contact .phero__lead {
+  margin-top: 20px;
+  max-width: 40ch;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--ink-muted);
+}
+.page-contact .phero__aside {
+  grid-column: 8 / span 5;
+}
+.page-contact .phero__card {
+  border: 0;
+  background: transparent;
+}
+.page-contact .phero__card img {
+  display: none;
+}
+.page-contact .phero__card-body {
+  padding: 0;
+}
+.page-contact .phero .panel--blue {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+}
+.page-contact .phero + .band {
+  margin-top: -56px;
+  position: relative;
+  z-index: 2;
+}
+.page-contact .quickline > a {
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(16,18,22,.10);
+}
+
+@media (max-width: 900px) {
+  .page-k12 .phero__copy, .page-k12 .phero__aside,
+  .page-careers .phero__copy, .page-careers .phero__aside,
+  .page-contact .phero__copy, .page-contact .phero__aside,
+  .page-one .phero__aside {
+    grid-column: 1 / -1;
+  }
+  .page-careers .phero__copy {
+    padding-bottom: 32px;
+  }
+}
+/* Contact: the right column's copy ended high, leaving a void beside the
+   taller left column; push the branch note to the hero's baseline. */
+.page-contact .phero__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* Fourth tile: the tinted fill came from pages.css; white with a blue edge. */
+.page-contact .quickline > a:last-child {
+  background: #fff;
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+/* The right column stretches via the single align-items rule above. */
+.page-contact .phero__aside {
+  height: 100%;
+}
+/* ---------- 4. Responsive ---------- */
+/* FIX (F-3): the dead `.hero--*` archetype rules (`.hero--split`,
+   `.hero--overlay`, `.hero--dark`, `.hero--editorial`, `.hero--contact`) were
+   removed — none of the 8 pages use those classes. The LIVE `.ghero` (fiber
+   photo hero) and `.fb-steps` rules below are preserved. */
+@media (max-width: 900px) {
+  .ghero {
+    min-height: 0;
+  }
+  .ghero__inner {
+    padding: 72px 0 64px;
+  }
+  .ghero__stats {
+    gap: 20px 40px;
+    margin-top: 44px;
+  }
+  .ghero + .wrap > .fb-steps {
+    margin-top: 24px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ghero .btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #fff;
+  }
+}
+
+@media (max-width: 680px) {
+  .ghero__inner {
+    padding: 56px 0 48px;
+  }
+  .ghero__title {
+    max-width: 14ch;
+  }
+  .ghero__stats {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .phero {
+    padding: 28px 0 0;
+  }
+  .phero__facts {
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .phero__copy .btn-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .phero__copy .btn-row .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .phero__copy, .phero__aside {
+    grid-column: span 12;
+  }
+  .phero__aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .phero__aside > * {
+    flex: 1 1 240px;
+  }
+  .phero__aside {
+    align-items: flex-start;
+  }
+  .phero__card {
+    max-width: 420px;
+  }
+}

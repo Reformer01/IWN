@@ -1,0 +1,1007 @@
+/* Shared IWN motion/interaction components — used by homepage + product pages.
+   Do not use Tailwind CDN. Light surfaces only for hero/door cards (no black). */
+
+/* Large embedded video in hero: framed, visible, no dark overlay */
+.iwn-video-embed { position:relative; width:100%; border-radius:1rem; overflow:hidden; background:#fff; border:1px solid #E2E8F0; box-shadow:0 24px 50px -20px rgba(0,0,0,.18); }
+.iwn-video-embed video, .iwn-video-embed iframe { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border:0; }
+.iwn-video-embed figcaption { padding:.85rem 1.1rem; font-size:.8rem; color:#808080; background:#fff; }
+
+/* Hero on light surface (HTML style, no black) */
+.iwn-hero-light { background:#F8FAFC; color:#111; padding:3rem 1rem; }
+.iwn-hero-light .eyebrow { display:inline-flex; align-items:center; gap:.5rem; padding:.4rem .9rem; border:1px solid #F58C29; color:#F58C29; border-radius:100px; font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+.iwn-hero-light h1 { font-size:clamp(2rem,4.2vw,3.6rem); line-height:1.08; letter-spacing:-.02em; font-weight:800; max-width:26ch; margin:1rem auto; }
+.iwn-hero-light h1 .accent { color:#F58C29; }
+.iwn-hero-light p.lede { max-width:70ch; margin:0 auto; color:#4D4D4D; line-height:1.6; }
+.iwn-hero-cta { display:flex; gap:.75rem; flex-wrap:wrap; justify-content:center; margin-top:1.5rem; }
+
+/* Door cards — light typography cards with logos, no photos, no dark bg */
+.iwn-door-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:1rem; scroll-margin-top:6rem; }
+.iwn-hero-light, .iwn-door-grid section, [id] { scroll-margin-top:5.5rem; }
+.iwn-door { display:block; background:#fff; border:1px solid #E2E8F0; border-radius:1rem; padding:1.5rem; text-decoration:none; color:#111; transition:transform .5s var(--curve),border-color .5s var(--curve),box-shadow .5s var(--curve); }
+.iwn-door:hover { transform:translateY(-6px); border-color:#F58C29; box-shadow:0 20px 35px -14px rgba(255,102,0,.3); }
+.iwn-door .door-top { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:1rem; }
+.iwn-door .door-logo { background:#fff; border:1px solid #E2E8F0; border-radius:.75rem; padding:.4rem .6rem; font-weight:900; font-size:.95rem; }
+.iwn-door .door-badge { font-size:.62rem; font-weight:900; text-transform:uppercase; letter-spacing:.06em; padding:.25rem .5rem; border-radius:.4rem; background:#F8FAFC; color:#F58C29; border:1px solid rgba(255,102,0,.3); }
+.iwn-door h3 { font-size:1.05rem; line-height:1.25; margin:0 0 .6rem; }
+.iwn-door p { font-size:.82rem; color:#808080; line-height:1.55; }
+.iwn-door ul { list-style:none; padding:0; margin:1rem 0; border-top:1px solid #eee; padding-top:1rem; }
+.iwn-door li { font-size:.78rem; color:#4D4D4D; padding:.3rem 0; display:flex; gap:.45rem; }
+.iwn-door .door-cta { border-top:1px solid #eee; padding-top:.8rem; margin-top:auto; font-size:.78rem; font-weight:800; color:#F58C29; display:flex; justify-content:space-between; }
+.iwn-door .psych { color:#59AF17; font-weight:800; font-size:.74rem; margin-top:.6rem; }
+
+/* Frictionless in-place toggles */
+.iwn-toggle-bar { display:inline-flex; flex-wrap:wrap; gap:.4rem; padding:.4rem; background:#ececef; border-radius:.9rem; margin:1.5rem 0; }
+.iwn-toggle-btn { padding:.7rem 1.2rem; border:0; border-radius:.65rem; background:transparent; color:#4D4D4D; font-weight:800; font-size:.85rem; cursor:pointer; transition:all .5s var(--curve); }
+.iwn-toggle-btn.is-active { background:#F58C29; color:#fff; box-shadow:0 10px 20px -8px rgba(255,102,0,.35); }
+.iwn-toggle-panel { display:none; animation:iwnPanelIn .5s var(--curve); }
+.iwn-toggle-panel.is-active { display:block; }
+@keyframes iwnPanelIn { from { opacity:0; transform:translateY(1rem); } to { opacity:1; transform:none; } }
+
+/* Sector sidebar (Loop investors style) */
+.iwn-sector-layout { display:grid; grid-template-columns:240px 1fr; gap:1.5rem; align-items:start; }
+.iwn-sector-sidebar { display:flex; flex-direction:column; gap:.4rem; position:sticky; top:5rem; }
+.iwn-sector-sidebar button { text-align:left; padding:.8rem 1rem; border:1px solid #E2E8F0; background:#fff; border-radius:.7rem; font-weight:800; cursor:pointer; transition:all .4s var(--curve); }
+.iwn-sector-sidebar button.is-active { border-color:#F58C29; background:#F8FAFC; color:#F58C29; }
+@media (max-width:820px){ .iwn-sector-layout { grid-template-columns:1fr; } .iwn-sector-sidebar { position:static; flex-direction:row; overflow-x:auto; } }
+
+/* ===== Unified IWN navigation (one style on every page) ===== */
+.iwn-mainnav { position:relative; }
+.iwn-mainnav .menu-container { gap:.75rem; }
+.iwn-mainnav .menu-container #menu-main,
+.iwn-mainnav .mobile-menu ul.menu { gap:.9rem; flex-wrap:nowrap; }
+/* loop.css hides the 8th menu item globally — the unified menu has 8 real links */
+.iwn-mainnav .menu-container ul li:nth-child(n) { display:block; }
+.iwn-mainnav .menu-container a,
+.iwn-mainnav .menu-container summary {
+  font-size:.82rem; font-weight:700; color:var(--black); text-decoration:none;
+  white-space:nowrap; cursor:pointer; list-style:none;
+}
+.iwn-mainnav .menu-container summary::-webkit-details-marker { display:none; }
+.iwn-mainnav .menu-container summary::marker { content:""; }
+.iwn-caret { font-size:.7em; margin-left:.2rem; color:#F58C29; }
+.iwn-dropdown { position:relative; }
+.iwn-dropdown > details { position:static; }
+.iwn-dropdown-menu {
+  display:none; position:absolute; top:calc(100% + 1rem); left:0; z-index:1000;
+  min-width:215px; background:#fff; border:1px solid #E2E8F0; border-radius:.75rem;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.2); padding:.5rem; list-style:none;
+}
+.iwn-dropdown > details[open] .iwn-dropdown-menu { display:block; animation:iwnPanelIn .3s var(--curve); }
+.iwn-dropdown-menu li { display:block; }
+.iwn-dropdown-menu a {
+  display:block; padding:.55rem .7rem; border-radius:.5rem; font-size:.82rem;
+  color:var(--black); text-decoration:none; white-space:normal;
+}
+.iwn-dropdown-menu a:hover { background:#F8FAFC; color:#F58C29; }
+.iwn-mainnav .iwn-navbar-cta { align-self:center; white-space:nowrap; }
+.iwn-mainnav .iwn-navbar-phone {
+  align-self:center; font-size:.8rem; font-weight:800; color:#F58C29;
+  text-decoration:none; white-space:nowrap;
+}
+/* Nav mark matches the footer mark's rendered width: 132px @1440, 159px @390.
+   Footer mark sits in a fluid 50%-wide card, so the width tracks it across viewports. */
+.iwn-mainnav #main-logo,
+.iwn-mainnav #main-logo img {
+  width: clamp(132px, calc(169.02px - 2.5686vw), 159px) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+@media screen and (max-width:1180px){
+  .iwn-mainnav .desktop-menu,
+  .iwn-mainnav .iwn-navbar-cta,
+  .iwn-mainnav .iwn-navbar-phone { display:none; }
+  .iwn-mainnav .mobile-button { display:flex; align-items:center; justify-content:center; }
+  /* keep the header at its natural height when open: loop.css's full-screen padding
+     shoves the split-text hero out of place on this site */
+  .iwn-mainnav .menu-container.open { padding-bottom:.75rem !important; }
+  .iwn-mainnav .mobile-menu {
+    position:absolute; top:calc(100% + .35rem); left:0; right:0; z-index:1000;
+    background:#fff; border:1px solid #E2E8F0; border-radius:.75rem;
+    padding:1rem; box-shadow:0 20px 40px -12px rgba(0,0,0,.2);
+  }
+  /* main.js + motion.js both drive the hamburger; force links visible so either path works */
+  .iwn-mainnav .mobile-menu.visible a,
+  .iwn-mainnav .mobile-menu.visible li { opacity:1 !important; visibility:visible !important; transform:none !important; }
+  .iwn-mainnav .mobile-menu summary { font-size:1.25rem; }
+  .iwn-mainnav .mobile-menu .iwn-dropdown-menu {
+    position:static; display:none; min-width:0; border:0; box-shadow:none;
+    padding:0 0 0 1rem; margin:.25rem 0 .5rem;
+  }
+  .iwn-mainnav .mobile-menu .iwn-dropdown > details[open] .iwn-dropdown-menu { display:block; }
+  .iwn-mainnav .mobile-menu .iwn-dropdown-menu a { font-size:1rem; padding:.4rem 0; border-radius:0; }
+  .iwn-mainnav .mobile-menu .iwn-mobile-phone {
+    display:block; font-size:1rem; font-weight:800; color:#F58C29;
+    text-decoration:none; padding:.75rem 0;
+  }
+}
+/* GLOBAL FAIL-SAFES — visibility and unified nav color (all pages load components.css) */
+.Split--ready .Split--line,
+.Split--ready .Split--word,
+.Split--ready .Split--char {
+  transform:none !important;
+  opacity:1 !important;
+  clip-path:none !important;
+  visibility:visible !important;
+}
+.iwn-mainnav a, .iwn-mainnav summary { color:#111 !important; text-decoration:none !important; }
+.iwn-mainnav .iwn-navbar-cta { color:#fff !important; }
+.iwn-mainnav .iwn-navbar-phone { color:#111 !important; }
+/* Box headings must not be white on white (about page resilience cards) */
+.box h3, .boxes .box h3 { color:#111 !important; }
+
+/* ===== IWN global spacing layer =====
+   Section backgrounds stay full-bleed; their CONTENT is inset into a centered,
+   gutter-bearing area. Kept in sync with the copy at the end of loop.css because
+   some pages (e.g. coverage/) do not load components.css. */
+:root {
+  --iwn-gutter: max(clamp(32px, 3vw, 44px), calc((100vw - 1440px) / 2));
+}
+@media (max-width: 1024px) { :root { --iwn-gutter: 20px; } }
+@media (max-width: 640px)  { :root { --iwn-gutter: 16px; } }
+
+/* Content gutter: applies even to sections whose children are plain divs. */
+main section {
+  padding-left: var(--iwn-gutter) !important;
+  padding-right: var(--iwn-gutter) !important;
+  margin-top: 3rem !important; /* modest rhythm; replaces the legacy 8rem wall */
+  margin-bottom: 3rem !important;
+}
+
+/* Full-bleed backgrounds/images keep their edge-to-edge canvas. */
+main section > .about-banner,
+/* Carousel containers that are content (not full-bleed backgrounds) must stay
+   inside the gutter — the platform carousel was overflowing the body by 43px. */
+#template-product .carousel-container,
+#template-product .bgi.carousel-container {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+main section > .bgi.carousel-container,
+main section > .carousel-container {
+  margin-left: calc(-1 * var(--iwn-gutter)) !important;
+  margin-right: calc(-1 * var(--iwn-gutter)) !important;
+  width: calc(100% + 2 * var(--iwn-gutter)) !important;
+}
+
+/* Equitify-style cards: the bold lead-in label is immediately followed by body
+   text in the same <p> (no whitespace), and the h3 already serves as the heading —
+   keep the label inline and restore the missing space after it. */
+.iw-eq-card p > strong::after { content: " "; }
+
+/* No forced 85vh-style empty bands. */
+main section.hero,
+main section.hero-product,
+main section.about-hero,
+main .about-block,
+main .values,
+main .hero-product > .wrapper,
+main .values .slide-inner { min-height: 0 !important; }
+main section.hero { height: auto !important; }
+
+/* Inline SVG glyphs that replaced visual emoji characters. */
+.iwn-ico { display:inline-block; width:1em; height:1em; flex:none; vertical-align:-.12em; }
+
+/* ===== Icons stand alone: glyph keeps its colour, tinted badge goes away.
+   Loaded on every page; !important beats page-local <style> blocks that come later. */
+.iw-eq-icon,
+.iw-eq-icon--orange,
+.iw-eq-icon--green,
+.iw-eq-icon--blue,
+.iw-eq-icon--amber,
+.iw-eq-icon--purple,
+.iw-eq-icon--red,
+.ew-icon-badge,
+[class*="icon-badge"],
+.feature-icon {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Regular Loop card look for the Old Way / Trusted Way toggle panels:
+   hairline border, white surface, dark heading — no coloured side strip. */
+.iwn-toggle-panel [style*="border-left:3px solid"] {
+  border-left: 1px solid #E2E8F0 !important;
+  border-radius: .85rem !important;
+}
+.iwn-toggle-panel [style*="border-left:3px solid"] strong { color: #111 !important; }
+.iwn-toggle-panel [style*="border-top:4px solid"] { border-top: 1px solid #E2E8F0 !important; }
+.iwn-diag-output { border-left: 1px solid #E2E8F0 !important; }
+
+/* Bento layout for the seven EdgeWireless reasons (3 tracks, no orphan row). */
+.ew-cards { grid-auto-rows: minmax(0, auto); }
+.ew-card { height: 100%; }
+@media (min-width: 981px) {
+  .ew-card:nth-child(1), .ew-card:nth-child(7) {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 1.5rem;
+  }
+  .ew-card:nth-child(1) .ew-icon-wrap,
+  .ew-card:nth-child(7) .ew-icon-wrap { grid-column: 1; grid-row: 1 / span 2; }
+  .ew-card:nth-child(1) h3, .ew-card:nth-child(7) h3 { grid-column: 2; grid-row: 1; }
+  .ew-card:nth-child(1) p, .ew-card:nth-child(7) p { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 980px) and (min-width: 641px) {
+  .ew-card:nth-child(7) { grid-column: span 2; }
+}
+
+/* ===== Mobile card/carousel integrity =====
+   At 390px Loop's wide-screen widths survive in several places: .science stays a
+   4-column row, .half keeps 50% cards (whose arrow covers the heading), and
+   slider cards shrink to slivers. Number spans also ran straight into headings.
+   Loop re-declares some widths after its own media queries, hence !important. */
+.box h3 > span,
+.iwn-block h3 > span { margin-right: .4em; }
+#trust-pillar .boxes .box,
+#trust-pillar .iwn-block { min-height: 0 !important; }
+
+@media (max-width: 640px) {
+  /* Stacked text, not four narrow columns */
+  .science { display: flex !important; flex-direction: column !important; gap: 1rem !important; }
+  .science p,
+  .science video { width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box; }
+
+  /* One full-width card per row (door grids, fact cards, .half image cards) */
+  .iwn-door-grid { grid-template-columns: 1fr !important; }
+  .iwn-door,
+  .iwn-door-grid > * { width: 100% !important; min-width: 0 !important; }
+  .iwn-door .door-top { flex-wrap: wrap; }
+  .iwn-door .door-logo { white-space: normal !important; overflow-wrap: anywhere; }
+  .boxes, main .boxes { display: grid !important; grid-template-columns: 1fr !important; }
+  .boxes > .box,
+  .boxes .box.has-media { width: 100% !important; min-width: 0 !important; }
+  main section.half,
+  main .half { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 1rem !important; }
+  .half > .box { width: 100% !important; min-width: 0 !important; }
+  /* loop-card's .content is absolutely positioned — it needs a real card height */
+  .half > loop-card.box { min-height: 360px !important; }
+
+  /* loop-card headings wrap inside the card, clear of the top-right arrow */
+  loop-card .content { padding: 1.25rem !important; }
+  loop-card h2 { font-size: clamp(1.5rem, 6vw, 2rem) !important; line-height: 1.2 !important; overflow-wrap: break-word; }
+  loop-card .content h2 { padding-right: 3rem !important; }
+  loop-card .arrow { top: 1rem !important; right: 1rem !important; width: 34px !important; height: 34px !important; }
+
+  /* Kill the 40vh/50vh empty bands; keep text at the top of each card */
+  .box:not(loop-card),
+  .boxes .box,
+  .iwn-block,
+  .se-block,
+  .about-block {
+    min-height: 0 !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+    gap: .75rem !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Carousels: a readable card at a time, with a sliver of the next one */
+  .carousel-wrapper,
+  .se-section .carousel-wrapper {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  .carousel-wrapper .carousel { width: auto !important; max-width: none !important; flex-wrap: nowrap !important; gap: .75rem !important; }
+  .carousel > .carousel-item,
+  .carousel > .se-block,
+  .carousel > .about-block { flex: 0 0 88% !important; min-width: 0 !important; max-width: 88% !important; }
+  #diagnostic .carousel > .se-block { width: 100% !important; max-width: none !important; }
+  .se-block h3,
+  .about-block h3,
+  .box h3 { overflow-wrap: break-word; }
+  .values .carousel { padding: 0 !important; }
+
+  /* The fixed Client Zone button covered form fields on phones */
+  #client-zone-widget,
+  .client-zone-btn,
+  [class*="client-zone"] { display: none !important; }
+}
+
+/* One consistent dark end-of-page CTA (.iw-eq-cta) — used on every page */
+.iw-eq-cta{background:#0F172A;color:#fff;text-align:center;padding:52px 20px;box-sizing:border-box;border:0}
+.iw-eq-cta .iw-eq-wrap{max-width:1025px;margin:0 auto;box-sizing:border-box}
+.iw-eq-cta .iw-eq-kicker{display:inline-block;padding:6px 14px;border:1px solid #F58C29;color:#F58C29;border-radius:100px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.iw-eq-cta h2{font-size:clamp(1.9rem,4.3vw,3rem);line-height:1.16;letter-spacing:-.02em;color:#fff;margin:0 0 12px;overflow-wrap:anywhere}
+.iw-eq-cta p{font-size:1.04rem;line-height:1.6;color:#ddd;max-width:80ch;margin:0 auto 22px;overflow-wrap:anywhere}
+.iw-eq-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.iw-eq-actions .loop-button{text-decoration:none}
+@media(max-width:760px){.iw-eq-actions{flex-direction:column;align-items:stretch}}
+
+/* ============================================================
+   I-WORLD design system v2
+   Semantic split: ORANGE = commercial action (book/apply/price).
+   GREEN #5CC640 = continuity, uptime, nationwide readiness, success,
+   verification, guarantees and connection actions. LIME #5CC640 = speed.
+   Section rhythm borrowed from bridgement / stric / equitify:
+   solid dark hero -> slate-50 & white hairline sections -> bold navy bands.
+   ============================================================ */
+:root{
+  --iwn-orange:#F58C29;
+  --iwn-orange-deep:#FF6600;
+  --iwn-green:#5CC640;
+  --iwn-green-deep:#59AF17;
+  --iwn-lime:#5CC640;
+  --iwn-grey-50:#808080;
+  --iwn-grey-70:#4D4D4D;
+  --iwn-black:#000000;
+  --iwn-white:#FFFFFF;
+  --iwn-navy:#0F172A;
+  --iwn-navy-deep:#0B1220;
+  --iwn-card:#1B2A4A;
+  --iwn-muted:#F8FAFC;
+  --iwn-slate-50:rgb(241 245 249 / var(--tw-bg-opacity, 1));
+  --iwn-line:#E2E8F0;
+  --iwn-line-soft:#F1F5F9;
+  --iwn-ink:#222222;
+}
+
+/* every section is separated by the same hairline the original uses */
+main > section{
+  border-top:1px solid rgba(226,232,240,.8);
+}
+/* alternating light sections — slate-50 with a faint green continuity tint */
+main > section:not(.iw-eq-cta):not(.technology-hero):not(.about-hero):not(.iwn-hero-light):not(.hero-product):not(.hero-gradient):not(.contact-hero):not([style*="url("]):not([style*="0f172a"]):not([style*="0b1220"]):not([style*="070d19"]):not([style*="141414"]):nth-of-type(even){
+  background:linear-gradient(180deg,#F8FAFC 0%,rgba(92,198,64,.055) 55%,#FFFFFF 100%);
+}
+main > section:not(.iw-eq-cta):not(.technology-hero):not(.about-hero):not(.iwn-hero-light):not(.hero-product):not(.hero-gradient):not(.contact-hero):not([style*="url("]):not([style*="0f172a"]):not([style*="0b1220"]):not([style*="070d19"]):not([style*="141414"]):nth-of-type(odd){
+  background:#FFFFFF;
+}
+
+/* SOLID dark hero bands — no photographs, flush under the nav (no white gap) */
+.iwn-hero-light,.technology-hero,.about-hero,.hero-product,
+.wrapper.iwn-compact-hero,.hero-section,.contact-hero,.hero-gradient,
+section[class*="hero-gradient"],main > section:first-of-type{
+  position:relative;
+  margin-top:0 !important;
+  border-top:0 !important;
+  background-color:#0B1220 !important;
+  background-image:
+    radial-gradient(circle at 82% 16%,rgba(92,198,64,.13),transparent 52%),
+    radial-gradient(circle at 10% 88%,rgba(245,140,41,.09),transparent 46%),
+    linear-gradient(135deg,#0B1220 0%,#0F172A 62%,#111A33 100%) !important;
+  background-size:cover !important;
+  background-position:center !important;
+  color:#FFFFFF !important;
+}
+.iwn-hero-light h1,.iwn-hero-light h2,.iwn-hero-light .lede,
+.technology-hero h1,.technology-hero h2,.technology-hero .big-text,
+.about-hero h1,.about-hero h2,.about-hero .medium-text,
+.hero-product h1,.hero-product h2,.hero-product p,
+.wrapper.iwn-compact-hero h1,.wrapper.iwn-compact-hero p,
+.hero-section h1,.hero-section p,.contact-hero h1,.contact-hero p,
+section[class*="hero-gradient"] h1,section[class*="hero-gradient"] p{
+  color:#FFFFFF !important;
+}
+/* section labels are green (readiness/continuity); commercial CTAs stay orange */
+.technology-hero .mini-title,.iwn-hero-light .eyebrow,.about-hero .about-eyebrow,
+.hero-product .mini-title,.hero-section .mini-title{
+  color:#5CC640 !important;
+}
+.iwn-hero-light .eyebrow span[style*="border-radius"]{background:#5CC640 !important}
+
+/* green is the default accent; orange is reserved for book/apply/price actions */
+.eyebrow,.mini-title,[class*="-kicker"]:not(.iw-eq-kicker),[class*="section-label"]{
+  color:#5CC640;
+}
+.iw-eq-kicker{color:#F58C29}
+
+main > section:first-of-type > h1,
+main > section:first-of-type > p,
+main > section:first-of-type > div > h1,
+main > section:first-of-type > div > h2,
+main > section:first-of-type > div > p{color:#FFFFFF !important}
+
+/* hero body copy stays white on the navy wash; light pills keep dark text */
+.iwn-hero-light p,.iwn-hero-light li,
+.technology-hero p,.technology-hero li,
+.wrapper.iwn-compact-hero p,.hero-section p,
+main > section:first-of-type > p,
+main > section:first-of-type > div > p{
+  color:#FFFFFF !important;
+}
+.iwn-hero-light .inline-flex,.iwn-hero-light .inline-flex span:not([class*="text-primary"]){
+  color:#222222 !important;
+}
+
+/* careers hero: page-local Tailwind utilities use !important, so out-specify them */
+main .iwn-hero-light p,
+main .iwn-hero-light p[class*="text-slate"],
+main .iwn-hero-light [class*="text-slate-"]{color:#FFFFFF !important}
+main .iwn-hero-light .text-primary{color:#F58C29 !important}
+
+/* ---- semantic colour assignments ----
+   green  = continuity / uptime / nationwide / success / verification / connect
+   orange = book, apply, pricing and other commercial actions
+   lime   = speed promises (48h, 60-min, 2-hr)
+   greys  = metadata and secondary copy                                   */
+.iwn-green{color:#5CC640 !important}
+.iwn-green-deep{color:#59AF17 !important}
+.iwn-lime{color:#5CC640 !important}
+.iwn-muted{color:#808080 !important}
+.iwn-muted-strong{color:#4D4D4D !important}
+[data-tone="green"]{color:#5CC640 !important}
+[data-tone="green-deep"]{color:#59AF17 !important}
+[data-tone="lime"]{color:#5CC640 !important}
+[data-tone="orange"]{color:#F58C29 !important}
+[data-tone="muted"]{color:#808080 !important}
+
+/* green buttons are used for connection / continuity actions */
+.loop-button.green{--blue:#5CC640}
+.loop-button.green:hover{background-color:#59AF17}
+.loop-button.green:before,.loop-button.green .icon:after{color:#59AF17}
+.loop-button.lime{--blue:#5CC640}
+
+/* semantic pill badges on the dark hero */
+[data-tone="green"].iwn-hero-badges span,
+.iwn-hero-badges span[data-tone="green"]{
+  border-color:rgba(92,198,64,.55) !important;
+  color:#5CC640 !important;
+  background:rgba(92,198,64,.08) !important;
+}
+.iwn-hero-badges span[data-tone="orange"]{
+  border-color:rgba(245,140,41,.55) !important;
+  color:#F58C29 !important;
+  background:rgba(245,140,41,.08) !important;
+}
+.iwn-hero-badges span[data-tone="lime"]{
+  border-color:rgba(160,201,12,.55) !important;
+  color:#5CC640 !important;
+  background:rgba(160,201,12,.08) !important;
+}
+
+/* bold dark band with brighter cards — the bridgement / stric method */
+.iwn-dark-band{
+  background:#0F172A !important;
+  color:#FFFFFF !important;
+  border-top:1px solid rgba(255,255,255,.12) !important;
+}
+.iwn-dark-band .box,.iwn-dark-band .se-block,.iwn-dark-band article,
+.iwn-dark-band .bc,.iwn-dark-band .iw-eq-card{
+  background:#1B2A4A !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.1) !important;
+}
+.iwn-dark-band h2,.iwn-dark-band h3,.iwn-dark-band p{color:#FFFFFF !important}
+.iwn-dark-band .n,.iwn-dark-band [class*="number"],
+.iwn-dark-band h3 > span{color:#5CC640 !important}
+
+@media(max-width:640px){
+  .iwn-hero-light,.technology-hero,.about-hero,.hero-product,
+  main > section:first-of-type{margin-top:0 !important}
+}
+
+/* nav sits flush on the hero: no 1rem sticky offset, no white gap or bleed */
+.header-wrapper{top:0 !important}
+
+/* about page has its own scoped 3rem offset — override it for the flush hero */
+#template-about .about-hero{margin-top:0 !important}
+
+/* dark-band numbers: out-specify the page-local warm-orange number rule */
+main .iwn-dark-band .se-block h3 span,
+main .iwn-dark-band .box h3 span,
+main .iwn-dark-band .carousel-item h3 span{color:#5CC640 !important}
+/* continuity headline accent is green, commercial CTAs remain orange */
+.iwn-hero-light h1 .accent{color:#5CC640 !important}
+
+/* white cards inside a dark band keep dark text */
+main .iwn-dark-band .iwn-block h2,
+main .iwn-dark-band .iwn-block h3,
+main .iwn-dark-band .iwn-block p,
+main .iwn-dark-band .iwn-block li{color:#0F172A !important}
+
+/* ============================================================
+   ONE colour per component family — never mixed within a family
+   Commercial CTAs are all orange; hero labels/pills are all green.
+   ============================================================ */
+.iw-eq-actions .loop-button,
+.iw-eq-actions .loop-button.green,
+.iw-eq-actions .loop-button.lime{--blue:#F58C29 !important}
+.iw-eq-actions .loop-button.green:hover{background-color:#FF6600 !important}
+.iw-eq-actions .loop-button.green:before,
+.iw-eq-actions .loop-button.green .icon:after{color:#FF6600 !important}
+
+.iwn-hero-light .eyebrow,
+.iwn-hero-light .eyebrow span[style*="border-radius"]{
+  border-color:#5CC640 !important;
+  color:#5CC640 !important;
+  background:transparent !important;
+}
+.iwn-hero-badges span,
+.iwn-hero-badges span[data-tone="orange"],
+.iwn-hero-badges span[data-tone="green"],
+.iwn-hero-badges span[data-tone="lime"]{
+  border-color:#5CC640 !important;
+  color:#5CC640 !important;
+  background:rgba(92,198,64,.08) !important;
+}
+
+/* the four value-pillar cards in the comparison band: orange, text unchanged */
+main .iwn-dark-band .iwn-pillars .iwn-block{
+  background:#F58C29 !important;
+  border:1px solid #F58C29 !important;
+  color:#0F172A !important;
+}
+main .iwn-dark-band .iwn-pillars .iwn-block h3,
+main .iwn-dark-band .iwn-pillars .iwn-block p,
+main .iwn-dark-band .iwn-pillars .iwn-block li,
+main .iwn-dark-band .iwn-pillars .iwn-block h3 span{color:#0F172A !important}
+
+/* dark bands and heroes get breathing room at both ends */
+main section.iwn-dark-band,
+main > section:first-of-type,
+.iwn-hero-light,.technology-hero,.about-hero,.hero-product,
+.wrapper.iwn-compact-hero,.hero-section,.contact-hero,.iw-eq-cta{
+  padding-top:clamp(56px,6vw,88px) !important;
+  padding-bottom:clamp(56px,6vw,88px) !important;
+  margin-bottom:0 !important;
+}
+
+/* all commercial buttons share one colour — no green/orange alternation */
+.loop-button,.loop-button.green,.loop-button.lime{--blue:#F58C29 !important}
+
+/* one colour per pill family: door badges are orange, diagnostic badge orange */
+main .iwn-door .door-badge,
+main .iwn-door[href="/edge-fiber/"] .door-badge,
+main .iwn-door[href="/smart-k12/"] .door-badge{
+  color:#F58C29 !important;
+  border:1px solid #F58C29 !important;
+  background:#F8FAFC !important;
+}
+main .iwn-diag-badge{
+  color:#F58C29 !important;
+  border:1px solid #F58C29 !important;
+  background:#F8FAFC !important;
+}
+
+/* ============================================================
+   Large buttons and toggles use GREEN as one consistent family.
+   Filled buttons: #5CC640, hover #59AF17. Small text links stay
+   transparent; badges and section labels keep their own families.
+   ============================================================ */
+.loop-button,
+.loop-button.green,.loop-button.lime,
+.iw-eq-actions .loop-button,
+.iw-eq-actions .loop-button.green,
+.iw-eq-actions .loop-button.lime{--blue:#5CC640 !important}
+.loop-button:hover,
+.loop-button.green:hover,
+.iw-eq-actions .loop-button:hover{background-color:#59AF17 !important}
+.loop-button:before,
+.loop-button.green:before,
+.loop-button .icon:after,
+.iw-eq-actions .loop-button:before{color:#59AF17 !important}
+.loop-button .content,
+.loop-button .icon:before{color:#FFFFFF !important}
+
+/* segmented controls / toggles: one green family */
+.iwn-toggle-btn{color:#4D4D4D !important}
+.iwn-toggle-btn.is-active{
+  background:#5CC640 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 10px 20px -8px rgba(92,198,64,.4) !important;
+}
+.iwn-sector-sidebar button.is-active{
+  border-color:#5CC640 !important;
+  background:rgba(92,198,64,.1) !important;
+  color:#59AF17 !important;
+}
+
+/* dark ink on the bright green keeps button/toggle text readable (8.2:1) */
+.loop-button .content,
+.loop-button .icon:before,
+.loop-button:before,
+.loop-button .icon:after{color:#0F172A !important}
+.iwn-toggle-btn.is-active{color:#0F172A !important}
+
+/* icons are bare glyphs site-wide — no tinted squares behind them */
+main .ico,
+main .feature-icon,
+main [class*="icon-badge"],
+main [class*="icon-tile"],
+main [class*="icon-square"],
+main [class*="icon-box"]{
+  background:transparent !important;
+  background-color:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+}
+main .ico svg,
+main .feature-icon svg,
+main [class*="icon-badge"] svg,
+main [class*="icon-tile"] svg,
+main .iwn-ico{color:#F58C29 !important;stroke:#F58C29 !important}
+
+/* sector tabs: the brand title is the link; no separate Page button */
+.iwn-sector-brand a{
+  color:#F58C29 !important;
+  text-decoration:none;
+  border-bottom:1px solid rgba(245,140,41,.35);
+}
+.iwn-sector-brand a:hover{color:#FF6600 !important;border-bottom-color:#FF6600}
+#industry-ecosystems > .lede{margin-bottom:30px !important}
+/* platform carousel: text card matches the image card footprint */
+#template-product .carousel-slide .slide-inner{
+  flex:1 1 50% !important;
+  min-width:0 !important;
+  width:50% !important;
+  align-self:stretch !important;
+}
+#template-product .carousel-slide .image-container{
+  flex:1 1 50% !important;
+  width:50% !important;
+  align-self:stretch !important;
+}
+#template-product .carousel-slide{display:flex !important;align-items:stretch !important;gap:1.5rem}
+@media(max-width:760px){
+  #template-product .carousel-slide{flex-direction:column !important}
+  #template-product .carousel-slide .slide-inner,
+  #template-product .carousel-slide .image-container{width:100% !important}
+}
+
+/* verified live contact details, shown consistently in every footer */
+.iwn-footer-contact{
+  display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;
+  padding:12px 0;margin:0 0 16px;
+  border-top:1px solid rgba(255,255,255,.18);
+  border-bottom:1px solid rgba(255,255,255,.18);
+  color:#E2E8F0;font-size:.78rem;line-height:1.5;
+}
+.iwn-footer-contact a{color:#F58C29;text-decoration:none;font-weight:700}
+.iwn-footer-contact a:hover{text-decoration:underline}
+@media(max-width:640px){.iwn-footer-contact{flex-direction:column;align-items:flex-start;gap:4px}}
+
+.iwn-emergency-contact{padding:24px 0;border-top:1px solid var(--iwn-line,#E2E8F0);background:#F8FAFC}
+.iwn-emergency-contact .wrapper{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.iwn-emergency-contact p{margin:0;font-size:1rem;color:#4D4D4D}
+.iwn-emergency-contact .loop-button{--blue:#F58C29 !important}
+@media(max-width:640px){.iwn-emergency-contact .wrapper{flex-direction:column;align-items:flex-start}}
+
+/* ============================================================
+   Mature door heroes — iwn.ng structure on a solid navy band,
+   no photograph. Orange rule under the headline is the same cue
+   iwn.ng uses under "What Our Clients Say".
+   ============================================================ */
+.iwn-mature-hero{
+  display:block !important;
+  text-align:center !important;
+  background-image:none !important;
+  background-color:#0F172A !important;
+  border-bottom:1px solid rgba(226,232,240,.18) !important;
+  padding-top:clamp(64px,7vw,104px) !important;
+  padding-bottom:clamp(64px,7vw,104px) !important;
+}
+.iwn-mature-hero .mini-title,
+.iwn-mature-hero .eyebrow{
+  display:inline-block;color:#F58C29 !important;
+  font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  margin:0 0 22px !important;
+}
+.iwn-mature-hero h1{
+  font-family:'Lexend','Neue Montreal',sans-serif !important;
+  font-size:clamp(2.1rem,4.6vw,3.8rem) !important;
+  line-height:1.12 !important;
+  letter-spacing:-.025em !important;
+  font-weight:700 !important;
+  max-width:24ch !important;
+  margin:0 auto !important;
+  color:#FFFFFF !important;
+}
+.iwn-mature-hero h1::after{
+  content:"";display:block;width:80px;height:4px;
+  background:#F58C29;border-radius:2px;margin:26px auto 0;
+}
+.iwn-mature-hero h1 .accent{color:#F58C29 !important}
+.iwn-mature-hero > .big-text,
+.iwn-mature-hero > div > .big-text,
+.iwn-mature-hero > p:not(.mini-title){
+  font-family:Lato,'Plus Jakarta Sans',sans-serif !important;
+  max-width:70ch !important;
+  margin:24px auto 0 !important;
+  color:#CBD5E1 !important;
+  font-size:1rem !important;
+  line-height:1.7 !important;
+  text-align:center !important;
+}
+.iwn-mature-hero > div[style*="display:flex"]{
+  justify-content:center !important;
+  margin-top:28px !important;
+}
+.iwn-mature-hero .loop-button{--blue:#5CC640 !important}
+.iwn-mature-hero .loop-button .content,
+.iwn-mature-hero .loop-button .icon:before{color:#0F172A !important}
+.iwn-mature-hero .iwn-video-embed,
+.iwn-mature-hero .iwn-contact-strip{margin-top:34px !important}
+
+/* headings use Lexend; body copy stays with local Lato */
+h1,h2,h3,h4,.mini-title,.eyebrow,.iw-eq-kicker{
+  font-family:'Lexend','Neue Montreal',sans-serif;
+}
+
+/* Testimonials — the iwn.ng pattern */
+.iwn-testimonials{text-align:center;margin-top:3rem !important}
+.iwn-testimonials > h3,
+.iwn-testimonials > h2{
+  font-family:'Lexend','Neue Montreal',sans-serif;
+  font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;color:#0F172A;margin:0 0 16px;
+}
+.iwn-testimonials > h3::after,
+.iwn-testimonials > h2::after{
+  content:"";display:block;width:80px;height:4px;background:#F58C29;
+  border-radius:2px;margin:16px auto 0;
+}
+.iwn-testimonials > p{color:#4D4D4D;line-height:1.6;margin:0 0 28px}
+.iwn-testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1140px;margin:0 auto}
+@media(max-width:900px){.iwn-testimonial-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.iwn-testimonial-grid{grid-template-columns:1fr}}
+.iwn-testimonial{
+  background:#F8FAFC;border:1px solid #E2E8F0;border-top:0;border-radius:16px;
+  padding:24px;box-shadow:none;text-align:left;
+}
+.iwn-testimonial .client-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.iwn-testimonial .client-head img{
+  width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;background:#E2E8F0;
+}
+.iwn-testimonial .client-name{font-weight:800;color:#0F172A;font-size:.95rem;margin:0 0 2px}
+.iwn-testimonial .client-role{font-size:.75rem;color:#808080;margin:0}
+.iwn-testimonial blockquote{
+  margin:0;color:#4D4D4D;font-style:italic;font-size:.9rem;line-height:1.7;
+  font-family:Lato,'Plus Jakarta Sans',sans-serif;
+}
+.iwn-testimonial footer{margin:0;padding:0;border:0;font-size:0}
+
+
+/* out-specify the global hero rule: mature heroes are flat navy, no glow */
+main > section.iwn-mature-hero,
+section.iwn-mature-hero{
+  background-color:#0F172A !important;
+  background-image:none !important;
+}
+
+/* testimonial cards keep only the slate hairline — no green top strip */
+main .iwn-testimonial{border-top:0 !important}
+
+/* iwn.ng typography scale: 30px mobile -> 60px desktop, extrabold, tight leading */
+main h1,
+main section.hero h1,
+main section.hero-product > h1,
+main section.about-hero h2{
+  font-family:'Lexend','Neue Montreal',sans-serif !important;
+  font-size:clamp(1.875rem,4.2vw,3.75rem) !important;
+  line-height:1.1 !important;
+  letter-spacing:-.025em !important;
+  font-weight:800 !important;
+}
+/* sector pills behave as links */
+.iwn-sector-chip a,.iwn-sector-brand a{color:#F58C29 !important;text-decoration:none}
+.iwn-sector-chip a:hover,.iwn-sector-brand a:hover{text-decoration:underline}
+/* platform carousel: fix collapsed words and make slides readable */
+#template-product .carousel-slide h3,
+#template-product .carousel-slide p{overflow-wrap:anywhere}
+main #template-product .section-top h1{font-size:clamp(1.875rem,4.2vw,3.75rem) !important}
+/* contact hero uses Tailwind !important utilities — out-specify them */
+main .contact-hero h1,
+main .contact-hero .text-8xl{
+  font-size:clamp(1.875rem,4.2vw,3.75rem) !important;
+  line-height:1.1 !important;
+}
+
+/* no glow on the five door cards */
+.iwn-door:hover{box-shadow:none !important;transform:none !important}
+.iwn-door{box-shadow:none !important}
+
+/* four testimonial cards tile as 2x2 so heights align */
+.iwn-testimonial-grid:has(.iwn-testimonial:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.iwn-testimonial-grid:has(.iwn-testimonial:nth-child(4)) .iwn-testimonial{min-height:100%}
+@media(max-width:640px){.iwn-testimonial-grid:has(.iwn-testimonial:nth-child(4)){grid-template-columns:1fr !important}}
+
+/* white footer everywhere, matching iwn.ng, with the linked logo */
+body > footer,
+main ~ footer,
+footer{
+  background:#FFFFFF !important;
+  color:#4D4D4D !important;
+  border-top:1px solid #E2E8F0 !important;
+}
+footer h1,footer h2,footer h3,footer h4,footer p,footer li,footer span,footer div{
+  color:#4D4D4D !important;
+}
+footer a{color:#F58C29 !important}
+footer .iwn-footer-logo{
+  display:inline-block;margin:0 0 14px;
+}
+footer .iwn-footer-logo img{
+  display:block;height:34px;width:auto;object-fit:contain;
+}
+footer .iwn-footer-contact{
+  border-top-color:#E2E8F0 !important;
+  border-bottom-color:#E2E8F0 !important;
+  color:#4D4D4D !important;
+}
+
+/* mobile menu button: no colour block, visible larger dark icon */
+@media screen and (max-width:1180px){
+  .iwn-mainnav .mobile-button{
+    background:transparent !important;
+    background-color:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    color:#0F172A !important;
+    padding:.4rem !important;
+    min-width:2.75rem !important;
+    height:2.75rem !important;
+  }
+  .iwn-mainnav .mobile-button .iwn-ico,
+  .iwn-mainnav .mobile-button svg{
+    width:1.8em !important;
+    height:1.8em !important;
+    color:#0F172A !important;
+    stroke:#0F172A !important;
+  }
+}
+
+/* one footer style everywhere: light surface, black text and links */
+footer,
+footer *{
+  color:#000000 !important;
+}
+footer loop-card,
+footer .footer-big-block.twist-block{
+  background:#F8FAFC !important;
+  background-image:none !important;
+  border:1px solid #E2E8F0 !important;
+}
+footer .iwn-footer-logo img{display:block;height:34px;width:auto}
+
+/* out-specify the earlier footer rules: every footer word is black */
+body footer a,
+body footer a .content,
+body footer h1,body footer h2,body footer h3,body footer h4,
+body footer p,body footer li,body footer span,body footer div,
+body footer strong{color:#000000 !important}
+
+/* centre hero copy and actions consistently */
+.iwn-mature-hero .hero-cta,
+.iwn-mature-hero .iwn-hero-cta,
+.iwn-mature-hero > div > div[style*="display:flex"],
+.iwn-mature-hero form{justify-content:center !important;text-align:center !important}
+.iwn-mature-hero .hero-texts,
+.iwn-mature-hero > div{max-width:100% !important;margin-left:auto !important;margin-right:auto !important}
+
+/* centre the sector hero intro blocks, not just their text */
+.iwn-mature-hero > p,
+.iwn-mature-hero > div > p{
+  margin-left:auto !important;
+  margin-right:auto !important;
+  text-align:center !important;
+}
+
+/* news category tags stay readable on light cards */
+.iwn-news-tag{color:#F58C29 !important;background:#FFF4EC !important;border:1px solid #F58C29 !important}
+
+/* mobile breathing room: hero copy, actions, badges and video */
+@media(max-width:640px){
+  .iwn-hero-badges{display:flex !important;flex-wrap:wrap !important;gap:8px !important;margin:24px 0 0 !important}
+  .iwn-hero-badges span{display:inline-block !important;margin:0 !important}
+  .iwn-hero-cta,
+  .iwn-mature-hero > div > div[style*="display:flex"]{margin:24px 0 0 !important;gap:12px !important}
+  .iwn-video-embed{margin:32px 0 0 !important}
+  main section{padding-top:48px !important;padding-bottom:48px !important}
+}
+/* footer: readable columns on small screens */
+.footer-bottom{display:block !important}
+.footer-bottom .menu-links{display:flex !important;flex-wrap:wrap !important;gap:8px 16px !important;margin:8px 0 !important}
+.footer-bottom p{max-width:100% !important;font-size:.75rem !important;line-height:1.6 !important;text-align:left !important;word-break:normal !important}
+.footer-top .footer-big-block,
+.footer-top .footer-mini-block{padding:12px 0 !important}
+@media(max-width:640px){
+  .footer-top{display:block !important}
+  .footer-top .footer-big-block,
+  .footer-top .footer-mini-block{width:100% !important;display:block !important;margin:0 0 18px !important}
+  .footer-bottom h2{margin:0 0 8px !important;font-size:1.1rem !important}
+}
+
+
+/* ===== permanent layout repairs ===== */
+/* base links and heading scale */
+a{color:#0F172A;text-decoration:none}
+a:hover{color:#F58C29;text-decoration:underline}
+main h2{font-size:clamp(1.5rem,3vw,2.5rem) !important;line-height:1.15 !important}
+
+/* diagnostic: full-width wrapper and five equal cards */
+#diagnostic .wrapper{display:block !important;width:100% !important;max-width:1354px !important;margin:0 auto !important}
+#diagnostic .iwn-diag-grid{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:16px !important;width:100% !important;max-width:100% !important}
+#diagnostic .iwn-diag-output{display:block !important;width:100% !important;max-width:100% !important;clear:both !important;margin-top:8px !important;padding:24px !important;background:#F8FAFC !important;border:1px solid #E2E8F0 !important;border-radius:1rem !important}
+@media(max-width:1100px){#diagnostic .iwn-diag-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media(max-width:640px){#diagnostic .iwn-diag-grid{grid-template-columns:1fr !important}}
+
+/* value pillars: four separate cards, not one block */
+.iwn-pillars{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:16px !important;width:100% !important;max-width:1354px !important;margin:24px auto 0 !important}
+.iwn-pillars .iwn-block{box-sizing:border-box;padding:24px !important;border-radius:1rem !important;border:1px solid #F58C29 !important;background:#F58C29 !important;overflow-wrap:anywhere}
+.iwn-pillars .iwn-block h3{font-size:1.15rem !important;line-height:1.3 !important;margin:0 0 12px !important;color:#0F172A !important}
+.iwn-pillars .iwn-block p{font-size:.92rem !important;line-height:1.6 !important;color:#0F172A !important;margin:0 !important}
+@media(max-width:1100px){.iwn-pillars{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media(max-width:640px){.iwn-pillars{grid-template-columns:1fr !important}}
+
+/* brand carousel cards */
+.brand-card{display:flex !important;flex-direction:column !important;gap:.6rem !important;box-sizing:border-box !important;min-width:0 !important;padding:1.25rem !important;background:#fff !important;border:1px solid #E2E8F0 !important;border-radius:1rem !important;box-shadow:0 12px 28px -22px rgba(0,0,0,.28) !important}
+.brand-card .brand-no{font-size:.7rem;font-weight:900;letter-spacing:.08em;color:#808080}
+.brand-card .brand-logo{font-size:.9rem;font-weight:800;color:#F58C29}
+.brand-card h3{font-size:1.15rem !important;line-height:1.3 !important;margin:0 !important;color:#0F172A !important}
+.brand-card p{font-size:.88rem !important;line-height:1.6 !important;color:#4D4D4D !important;margin:0 !important}
+.brand-card .brand-go{display:inline-flex;align-items:center;gap:.35rem;margin-top:auto;padding-top:.75rem;font-size:.82rem;font-weight:800;color:#F58C29}
+.brand-card .brand-go a{color:#F58C29;font-weight:800}
+.brand-card:hover{border-color:#F58C29 !important;transform:translateY(-4px)}
+
+/* hero pills readable at every width */
+.iwn-hero-badges{display:flex !important;flex-wrap:wrap !important;gap:8px !important;margin-top:24px !important}
+.iwn-hero-badges span{display:inline-block !important;margin:0 !important}
+#diagnostic{display:block !important}
+
+/* ===== unified icon system: bare glyphs, green or orange only ===== */
+.material-symbols-outlined,
+.ph,
+.ph-duotone,
+.iwn-ico,
+svg.iwn-ico,
+.cw-offer-icon,
+.ew-icon,
+.ew-plan-icon{
+  background:transparent !important;
+  background-color:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:#5CC640 !important;
+  font-size:20px !important;
+  line-height:1 !important;
+  vertical-align:-.14em !important;
+}
+.iwn-ico,
+svg.iwn-ico{
+  width:1.1em !important;
+  height:1.1em !important;
+  fill:none !important;
+  stroke:#5CC640 !important;
+  stroke-width:2 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}
+/* action / commercial icons use orange */
+.loop-button .icon,
+.loop-button .icon::before,
+.iwn-navbar-cta .icon,
+.iwn-door .material-symbols-outlined,
+.iwn-door .iwn-ico,
+button .material-symbols-outlined,
+button .ph{color:#F58C29 !important}
+.iwn-door .iwn-ico,
+button .iwn-ico{stroke:#F58C29 !important}
+/* out-specify page-local icon colours from older inline style blocks */
+body .iwn-ico,
+body svg.iwn-ico,
+body .material-symbols-outlined,
+body .ph,
+body .cw-offer-icon,
+body .ew-icon,
+body .ew-plan-icon{color:#5CC640 !important;stroke:#5CC640 !important}
+span.material-symbols-outlined[class*="text-slate"]{color:#5CC640 !important}
+body .loop-button .icon,
+body .iwn-navbar-cta .icon,
+body .iwn-door .material-symbols-outlined,
+body .iwn-door .iwn-ico,
+body button .material-symbols-outlined,
+body button .ph{color:#F58C29 !important;stroke:#F58C29 !important}
+body main .mobile-button .iwn-ico,
+body main .mobile-button svg{color:#F58C29 !important;stroke:#F58C29 !important}
+html body .header-wrapper .mobile-button svg.iwn-ico,
+html body .header-wrapper .mobile-button .iwn-ico{color:#F58C29 !important;stroke:#F58C29 !important}

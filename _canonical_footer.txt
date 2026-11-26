@@ -1,0 +1,58 @@
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="Assets/icons/logos/logo_1.png" alt="I-World Networks">
+        <p>Nigeria's digital infrastructure asset manager. We finance, deploy and operate what your organisation runs on.</p>
+      </div>
+      <div>
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="/i-world-one/">i-World ONE™</a></li>
+          <li><a href="/edge-fiber/">EdgeFiber™ — Building · Estate · Enterprise</a></li>
+          <li><a href="/edge-wireless/">EdgeWireless™ — Home · SME · Enterprise</a></li>
+          <li><a href="/smart-k12/">SmartK-12™ (Kindergarten to 12th Grade)</a></li>
+          <li><a href="/i-world-one/#adopt">Adopt &amp; Upgrade™</a></li>
+          <li><a href="/smart-k2/">Smart estates (Smart K2)</a></li>
+          <li><a href="/pricing/">Pricing &amp; CPQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sectors</h4>
+        <ul>
+          <li><a href="/i-world-one/finance/">FinanceONE™</a></li>
+          <li><a href="/i-world-one/healthcare/">HealthONE™</a></li>
+          <li><a href="/i-world-one/hospitality/">HotelONE™</a></li>
+          <li><a href="/i-world-one/retail/">RetailONE™</a></li>
+          <li><a href="/i-world-one/">All seven sector pages</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="/coverage/">Coverage</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="https://app.iwn.ng">Client Zone</a></li>
+          <li><a href="tel:08000033000">0800 003 3000</a></li>
+          <li><a href="mailto:support@iworldnetworks.net">Email support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <span>© 2026 I-World Networks Limited. All rights reserved.</span>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms-and-conditions.html">Terms</a></li>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
