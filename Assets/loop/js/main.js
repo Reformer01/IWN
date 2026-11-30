@@ -1,3 +1,16 @@
+// Native <details> dropdowns stay open on same-page links and history restores.
+(function () {
+  const nav = document.querySelector(".iwn-mainnav");
+  if (!nav) return;
+  function closeDropdowns() {
+    nav.querySelectorAll("details").forEach(function (d) { d.open = false; });
+  }
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) closeDropdowns();
+  });
+  window.addEventListener("pageshow", closeDropdowns);
+})();
+
 window.addEventListener("resize", switchMobile);
 
 function switchMobile() {
