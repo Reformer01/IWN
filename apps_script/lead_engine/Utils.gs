@@ -2,15 +2,15 @@
  * Shared helpers for the Lead Engine.
  */
 
-function iwnSs_() {
-  return SpreadsheetApp.getActiveSpreadsheet();
+function iwnSs_ {
+  return SpreadsheetApp.getActiveSpreadsheet;
 }
 
 function iwnSheet_(name) {
-  const ss = iwnSs_();
+  const ss = iwnSs_;
   let sheet = ss.getSheetByName(name);
   if (!sheet) {
-    bootstrapLeadEngineWorkbook();
+    bootstrapLeadEngineWorkbook;
     sheet = ss.getSheetByName(name);
   }
   return sheet;
@@ -18,24 +18,24 @@ function iwnSheet_(name) {
 
 function iwnAppend_(sheet, rows) {
   if (!rows || !rows.length) return;
-  const start = Math.max(sheet.getLastRow() + 1, 2);
+  const start = Math.max(sheet.getLastRow + 1, 2);
   sheet.getRange(start, 1, rows.length, rows[0].length).setValues(rows);
 }
 
-function iwnToday_() {
-  const tz = iwnSetting_('TIMEZONE', Session.getScriptTimeZone() || 'Africa/Lagos');
-  return Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+function iwnToday_ {
+  const tz = iwnSetting_('TIMEZONE', Session.getScriptTimeZone || 'Africa/Lagos');
+  return Utilities.formatDate(new Date, tz, 'yyyy-MM-dd');
 }
 
 function iwnIsWeekday_(date) {
-  const d = date || new Date();
+  const d = date || new Date;
   const tz = iwnSetting_('TIMEZONE', 'Africa/Lagos');
   const day = Number(Utilities.formatDate(d, tz, 'u')); // 1=Mon … 7=Sun
   return day >= 1 && day <= 5;
 }
 
-function iwnNextLeadId_() {
-  const props = PropertiesService.getScriptProperties();
+function iwnNextLeadId_ {
+  const props = PropertiesService.getScriptProperties;
   const n = Number(props.getProperty('LEAD_SEQ') || '1000') + 1;
   props.setProperty('LEAD_SEQ', String(n));
   return 'IWN-' + n;
@@ -50,8 +50,8 @@ function iwnSafeFetch_(url, options) {
       timeout: options.timeout || 20,
       headers: options.headers || { 'User-Agent': 'IWN-LeadEngine/2.0' }
     });
-    const code = res.getResponseCode();
-    if (code >= 200 && code < 400) return res.getContentText();
+    const code = res.getResponseCode;
+    if (code >= 200 && code < 400) return res.getContentText;
     Logger.log('Fetch ' + code + ' for ' + url);
     return '';
   } catch (err) {
@@ -65,8 +65,8 @@ function iwnParseRssItems_(xmlText) {
   if (!xmlText) return items;
   try {
     const doc = XmlService.parse(xmlText);
-    const root = doc.getRootElement();
-    const rootName = root.getName();
+    const root = doc.getRootElement;
+    const rootName = root.getName;
 
     if (rootName === 'rss' || rootName === 'RDF') {
       const channel = root.getChild('channel') || root;
@@ -80,12 +80,12 @@ function iwnParseRssItems_(xmlText) {
         });
       });
     } else if (rootName === 'feed') {
-      const atom = root.getNamespace();
+      const atom = root.getNamespace;
       root.getChildren('entry', atom).forEach(function (entry) {
         const linkEl = entry.getChild('link', atom);
         items.push({
           title: entry.getChildText('title', atom) || '',
-          link: (linkEl && linkEl.getAttribute('href')) ? linkEl.getAttribute('href').getValue() : '',
+          link: (linkEl && linkEl.getAttribute('href')) ? linkEl.getAttribute('href').getValue : '',
           description: entry.getChildText('summary', atom) || entry.getChildText('content', atom) || '',
           pubDate: entry.getChildText('updated', atom) || entry.getChildText('published', atom) || ''
         });
@@ -99,12 +99,12 @@ function iwnParseRssItems_(xmlText) {
 
 function textOf_(el, name) {
   const child = el.getChild(name);
-  return child ? child.getText() : '';
+  return child ? child.getText : '';
 }
 
 function iwnStripHtml_(html) {
   return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim;
 }
 
 function iwnMapsLink_(company, location) {
@@ -117,13 +117,13 @@ function iwnLinkedInSearch_(company) {
 }
 
 function iwnSuggestedPitch_(sector, intent) {
-  const s = String(sector || '').toLowerCase();
-  const i = String(intent || '').toLowerCase();
+  const s = String(sector || '').toLowerCase;
+  const i = String(intent || '').toLowerCase;
   if (/hotel|hospitality|resort|motel|inn|chill spot/.test(s)) {
     return 'Hotel / Guest Wi-Fi portal + dedicated low-latency metro fibre';
   }
   if (/school|edu|university|college|polytechnic|academy/.test(s)) {
-    return 'Campus e-Learning fibre + Google Workspace / NGFEP bundle';
+    return 'Campus e-Learning fibre + Google Workspace /  bundle';
   }
   if (/hospital|health|clinic|pharmacy|diagnostic/.test(s)) {
     return 'Telemedicine dedicated link + uninterrupted POS & inventory sync';
@@ -160,6 +160,6 @@ function iwnSuggestedPitch_(sector, intent) {
 
 function iwnLogDist_(type, recipient, count, messageId, notes) {
   iwnAppend_(iwnSheet_(IWN.SHEETS.DIST_LOG), [[
-    new Date(), type, recipient, count, messageId || '', notes || ''
+    new Date, type, recipient, count, messageId || '', notes || ''
   ]]);
 }

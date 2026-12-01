@@ -87,10 +87,10 @@
 
     <script type="text/javascript" src="./assets/js/md5.js"></script>
     <script type="text/javascript">
-        function doLogin() {
+        function doLogin {
             document.sendin.username.value = document.login.username.value;
             document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
-            document.sendin.submit();
+            document.sendin.submit;
             return false;
         }
     </script>
@@ -125,7 +125,7 @@
             <div class="flex items-center gap-4">
                 <div class="flex items-center gap-2">
                     <div class="flex items-center gap-3">
-                        <img src="./assets/img/ngfep-no-bg.png" alt="NGFEP Logo" class="h-10 md:h-14 object-contain">
+                        <img src="./assets/img/logo-no-bg.png" alt=" Logo" class="h-10 md:h-14 object-contain">
                         <img src="./assets/img/Acheivers-logo-2.png" alt="School Logo"
                             class="h-10 md:h-14 object-contain">
                     </div>
@@ -201,7 +201,7 @@
                     </div>
                     <!-- Form -->
                     <form name="login" action="$(link-login-only)" class="space-y-6" method="POST" $(if chap-id)
-                        onSubmit="return doLogin()" $(endif)>
+                        onSubmit="return doLogin" $(endif)>
                         <input type="hidden" name="dst" value="$(link-orig)" />
                         <input type="hidden" name="popup" value="true" />
 
@@ -439,7 +439,7 @@
     -->
 
     <script>
-        (function () {
+        (function  {
             var AD_METRICS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw_PBeCji3wKRhgeKNLU2cn7R54YBF1m12zZATXpq5ydJpJjF9nRVPmclex8WT4fHgd/exec';
 
             var ADS = [
@@ -477,8 +477,8 @@
                 }
             ];
 
-            function nowHour() {
-                return new Date().getHours();
+            function nowHour {
+                return new Date.getHours;
             }
 
             function isInWindow(hour, startEnd) {
@@ -489,15 +489,15 @@
                 return hour >= start || hour < end;
             }
 
-            function selectActiveAd() {
-                var h = nowHour();
+            function selectActiveAd {
+                var h = nowHour;
                 for (var i = 0; i < ADS.length; i++) {
                     if (isInWindow(h, ADS[i].activeHours)) return ADS[i];
                 }
                 return ADS[0];
             }
 
-            function isMobile() {
+            function isMobile {
                 return window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
             }
 
@@ -505,7 +505,7 @@
                 try { return JSON.parse(s); } catch (e) { return fallback; }
             }
 
-            function getQueue() {
+            function getQueue {
                 return safeJsonParse(localStorage.getItem('iwn_ad_metrics_queue') || '[]', []);
             }
 
@@ -514,7 +514,7 @@
             }
 
             function enqueueMetric(evt) {
-                var q = getQueue();
+                var q = getQueue;
                 q.push(evt);
                 if (q.length > 50) q = q.slice(q.length - 50);
                 setQueue(q);
@@ -526,7 +526,7 @@
             function flushMetrics(force) {
                 if (!AD_METRICS_ENDPOINT) return;
                 if (metricsFlushInFlight) return;
-                var q = getQueue();
+                var q = getQueue;
                 if (!q.length) return;
                 if (!force && q.length < 3) return;
 
@@ -535,7 +535,7 @@
                 var payload = {
                     source: 'hotspot-achievers',
                     userAgent: navigator.userAgent,
-                    ts: new Date().toISOString(),
+                    ts: new Date.toISOString,
                     events: q
                 };
 
@@ -567,7 +567,7 @@
                             // With no-cors, res is opaque. If we got here, the request was dispatched.
                             setQueue([]);
                             metricsFlushInFlight = false;
-                        }).catch(function () {
+                        }).catch(function  {
                             metricsFlushInFlight = false;
                         });
                     } catch (e) { }
@@ -581,9 +581,9 @@
             function track(eventName, ad, extra) {
                 var eid = '';
                 try {
-                    eid = (crypto && crypto.randomUUID) ? crypto.randomUUID() : (String(Date.now()) + '_' + Math.random().toString(16).slice(2));
+                    eid = (crypto && crypto.randomUUID) ? crypto.randomUUID : (String(Date.now) + '_' + Math.random.toString(16).slice(2));
                 } catch (e) {
-                    eid = String(Date.now()) + '_' + Math.random().toString(16).slice(2);
+                    eid = String(Date.now) + '_' + Math.random.toString(16).slice(2);
                 }
                 var ev = {
                     id: eid,
@@ -592,9 +592,9 @@
                     href: ad && ad.href ? ad.href : '',
                     page: location.pathname,
                     ref: document.referrer || '',
-                    mobile: isMobile(),
+                    mobile: isMobile,
                     extra: extra || {},
-                    at: new Date().toISOString()
+                    at: new Date.toISOString
                 };
                 enqueueMetric(ev);
 
@@ -621,7 +621,7 @@
                     v.autoplay = true;
                     v.preload = 'auto';
                     v.style.cursor = 'pointer';
-                    v.addEventListener('click', function () {
+                    v.addEventListener('click', function  {
                         track('click', ad, { placement: 'modal' });
                         window.open(ad.href, '_blank', 'noopener');
                     });
@@ -636,7 +636,7 @@
                 img.decoding = 'async';
                 img.style.cursor = 'pointer';
                 try { img.fetchPriority = 'high'; } catch (e) { }
-                img.addEventListener('click', function () {
+                img.addEventListener('click', function  {
                     track('click', ad, { placement: 'modal' });
                     window.open(ad.href, '_blank', 'noopener');
                 });
@@ -658,7 +658,7 @@
                 a.target = '_self';
                 a.rel = 'noopener';
                 a.addEventListener('click', function (e) {
-                    e.preventDefault();
+                    e.preventDefault;
                     track('click', ad, { placement: placement });
                     window.open(ad.href, '_blank', 'noopener');
                 });
@@ -674,8 +674,8 @@
                     v.preload = 'auto';
                     v.style.cursor = 'pointer';
                     v.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        e.stopPropagation();
+                        e.preventDefault;
+                        e.stopPropagation;
                         track('click', ad, { placement: placement });
                         window.open(ad.href, '_blank', 'noopener');
                     });
@@ -689,8 +689,8 @@
                     img.style.cursor = 'pointer';
                     try { img.fetchPriority = 'high'; } catch (e) { }
                     img.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        e.stopPropagation();
+                        e.preventDefault;
+                        e.stopPropagation;
                         track('click', ad, { placement: placement });
                         window.open(ad.href, '_blank', 'noopener');
                     });
@@ -747,7 +747,7 @@
                     heroLink.style.display = 'block';
                     heroLink.target = '_self';
                     heroLink.onclick = function (e) {
-                        e.preventDefault();
+                        e.preventDefault;
                         track('click', ad, { placement: 'hero' });
                         window.open(ad.href, '_blank', 'noopener');
                     };
@@ -782,7 +782,7 @@
                 title.innerHTML = ad.title || 'Sponsored';
                 media.innerHTML = '';
 
-                cta.onclick = function () {
+                cta.onclick = function  {
                     track('click', ad, { placement: 'modal' });
                     window.open(ad.href, '_blank', 'noopener');
                 };
@@ -797,7 +797,7 @@
                 renderMedia(media, ad);
 
                 var remaining = 5;
-                var timer = setInterval(function () {
+                var timer = setInterval(function  {
                     remaining -= 1;
                     if (remaining > 0) {
                         closeBtn.textContent = String(remaining);
@@ -809,9 +809,9 @@
                     closeBtn.style.opacity = '1';
                 }, 1000);
 
-                closeBtn.onclick = function () {
+                closeBtn.onclick = function  {
                     backdrop.style.display = 'none';
-                    setTimeout(function () { swapHeroToAd(ad); }, 0);
+                    setTimeout(function  { swapHeroToAd(ad); }, 0);
                 };
             }
 
@@ -844,7 +844,7 @@
                 }
 
                 try {
-                    var img = new Image();
+                    var img = new Image;
                     img.src = safeSrc;
                 } catch (e) { }
 
@@ -857,8 +857,8 @@
                 } catch (e) { }
             }
 
-            function init() {
-                var ad = selectActiveAd();
+            function init {
+                var ad = selectActiveAd;
                 if (!ad) return;
 
                 // Show hero + inline ads on login page, but do not show the modal popup.
@@ -866,16 +866,16 @@
                 // applyHero(ad, true);
                 // renderInlineAd(document.getElementById('mobileTopAd'), ad, 'mobile_top');
 
-                window.addEventListener('beforeunload', function () { flushMetrics(true); });
-                setInterval(function () { flushMetrics(false); }, 8000);
+                window.addEventListener('beforeunload', function  { flushMetrics(true); });
+                setInterval(function  { flushMetrics(false); }, 8000);
             }
 
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', init);
             } else {
-                init();
+                init;
             }
-        })();
+        });
     </script>
 
 </body>

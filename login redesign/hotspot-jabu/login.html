@@ -88,10 +88,10 @@
 
     <script type="text/javascript" src="./assets/js/md5.js"></script>
     <script type="text/javascript">
-        function doLogin() {
+        function doLogin {
             document.sendin.username.value = document.login.username.value;
             document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
-            document.sendin.submit();
+            document.sendin.submit;
             return false;
         }
     </script>
@@ -126,7 +126,7 @@
     <div class="flex items-center gap-4">
             <div class="flex items-center gap-2">
                 <div class="flex items-center gap-3">
-                    <img src="./assets/img/ngfep-no-bg.png" alt="NGFEP Logo" class="h-10 md:h-14 object-contain">
+                    <img src="./assets/img/logo-no-bg.png" alt=" Logo" class="h-10 md:h-14 object-contain">
                     <img src="./assets/img/JABU-Logo-n-Header.png" alt="School Logo"
                         class="h-10 md:h-14 object-contain">
                 </div>
@@ -208,7 +208,7 @@
                     </div>
                     <!-- Form -->
                     <form name="login" action="$(link-login-only)" class="space-y-6" method="POST" $(if chap-id)
-                        onSubmit="return doLogin()" $(endif)>
+                        onSubmit="return doLogin" $(endif)>
                         <input type="hidden" name="dst" value="$(link-orig)" />
                         <input type="hidden" name="popup" value="true" />
 
@@ -340,7 +340,7 @@
     -->
 
     <script>
-        (function () {
+        (function  {
             var AD_METRICS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZlsONwBsmumE1bbbQ5xZoxj0RNNj2C5J9Qs2Ld1RJX_wle-ImujUp_trNvwsR6EhORQ/exec';
 
             var ADS = [
@@ -376,8 +376,8 @@
                 }
             ];
 
-            function nowHour() {
-                return new Date().getHours();
+            function nowHour {
+                return new Date.getHours;
             }
 
             function isInWindow(hour, startEnd) {
@@ -390,15 +390,15 @@
                 return hour >= start || hour < end;
             }
 
-            function selectActiveAd() {
-                var h = nowHour();
+            function selectActiveAd {
+                var h = nowHour;
                 for (var i = 0; i < ADS.length; i++) {
                     if (isInWindow(h, ADS[i].activeHours)) return ADS[i];
                 }
                 return ADS[0];
             }
 
-            function isMobile() {
+            function isMobile {
                 return window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
             }
 
@@ -406,7 +406,7 @@
                 try { return JSON.parse(s); } catch (e) { return fallback; }
             }
 
-            function getQueue() {
+            function getQueue {
                 return safeJsonParse(localStorage.getItem('iwn_ad_metrics_queue_jabu') || '[]', []);
             }
 
@@ -415,7 +415,7 @@
             }
 
             function enqueueMetric(evt) {
-                var q = getQueue();
+                var q = getQueue;
                 q.push(evt);
                 if (q.length > 50) q = q.slice(q.length - 50);
                 setQueue(q);
@@ -427,14 +427,14 @@
             function flushMetrics(force) {
                 if (!AD_METRICS_ENDPOINT) return;
                 if (metricsFlushInFlight) return;
-                var q = getQueue();
+                var q = getQueue;
                 if (!q.length) return;
                 metricsFlushInFlight = true;
 
                 var payload = {
                     source: 'hotspot-jabu',
                     userAgent: navigator.userAgent,
-                    ts: new Date().toISOString(),
+                    ts: new Date.toISOString,
                     events: q
                 };
 
@@ -459,10 +459,10 @@
                         mode: 'no-cors',
                         body: body,
                         keepalive: true
-                    }).then(function () {
+                    }).then(function  {
                         setQueue([]);
                         metricsFlushInFlight = false;
-                    }).catch(function () {
+                    }).catch(function  {
                         metricsFlushInFlight = false;
                     });
                 } catch (e) {
@@ -473,9 +473,9 @@
             function track(eventName, ad, extra) {
                 var eid = '';
                 try {
-                    eid = (crypto && crypto.randomUUID) ? crypto.randomUUID() : (String(Date.now()) + '_' + Math.random().toString(16).slice(2));
+                    eid = (crypto && crypto.randomUUID) ? crypto.randomUUID : (String(Date.now) + '_' + Math.random.toString(16).slice(2));
                 } catch (e) {
-                    eid = String(Date.now()) + '_' + Math.random().toString(16).slice(2);
+                    eid = String(Date.now) + '_' + Math.random.toString(16).slice(2);
                 }
 
                 enqueueMetric({
@@ -485,9 +485,9 @@
                     href: ad && ad.href ? ad.href : '',
                     page: location.pathname,
                     ref: document.referrer || '',
-                    mobile: isMobile(),
+                    mobile: isMobile,
                     extra: extra || {},
-                    at: new Date().toISOString()
+                    at: new Date.toISOString
                 });
             }
 
@@ -514,7 +514,7 @@
                     v.style.width = 'auto';
                     v.style.height = 'auto';
                     v.style.objectFit = 'contain';
-                    v.addEventListener('click', function () {
+                    v.addEventListener('click', function  {
                         track('click', ad, { placement: placement });
                         window.open(ad.href, '_blank', 'noopener');
                     });
@@ -531,7 +531,7 @@
                 img.style.width = 'auto';
                 img.style.height = 'auto';
                 img.style.objectFit = 'contain';
-                img.addEventListener('click', function () {
+                img.addEventListener('click', function  {
                     track('click', ad, { placement: placement });
                     window.open(ad.href, '_blank', 'noopener');
                 });
@@ -585,7 +585,7 @@
                     heroLink.href = ad.href;
                     heroLink.style.display = 'block';
                     heroLink.target = '_blank';
-                    heroLink.onclick = function () {
+                    heroLink.onclick = function  {
                         track('click', ad, { placement: 'hero' });
                     };
                 } else if (heroLink) {
@@ -624,7 +624,7 @@
                 media.innerHTML = '';
                 renderMedia(media, ad, 'modal');
 
-                cta.onclick = function () {
+                cta.onclick = function  {
                     track('click', ad, { placement: 'modal' });
                     window.open(ad.href, '_blank', 'noopener');
                 };
@@ -638,7 +638,7 @@
 
                 track('impression', ad, { placement: 'modal' });
 
-                var timer = setInterval(function () {
+                var timer = setInterval(function  {
                     remaining -= 1;
                     if (remaining > 0) {
                         closeIcon.textContent = String(remaining);
@@ -649,31 +649,31 @@
                     closeBtn.disabled = false;
                 }, 1000);
 
-                closeBtn.onclick = function () {
+                closeBtn.onclick = function  {
                     backdrop.classList.add('hidden');
                     backdrop.classList.remove('flex');
-                    setTimeout(function () { swapHeroToAd(ad); }, 0);
+                    setTimeout(function  { swapHeroToAd(ad); }, 0);
                 };
             }
 
-            function init() {
-                var ad = selectActiveAd();
+            function init {
+                var ad = selectActiveAd;
                 if (!ad) return;
 
                 // Show hero + inline ads on login page, but do not show the modal popup.
                 // applyHero(ad, true);
                 // renderInlineAd(document.getElementById('mobileTopAd'), ad, 'mobile_top');
 
-                window.addEventListener('beforeunload', function () { flushMetrics(true); });
-                setInterval(function () { flushMetrics(false); }, 8000);
+                window.addEventListener('beforeunload', function  { flushMetrics(true); });
+                setInterval(function  { flushMetrics(false); }, 8000);
             }
 
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', init);
             } else {
-                init();
+                init;
             }
-        })();
+        });
     </script>
 </body>
 

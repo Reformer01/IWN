@@ -48,7 +48,7 @@ foreach ($school in $schools) {
     
     # Update Logo Source (Standardize to school-logo.png)
     $content = $content -replace './assets/img/JABU-Logo-n-Header.png', './assets/img/school-logo.png'
-    $content = $content -replace './assets/img/ngfep no bg.png', './assets/img/ngfep no bg.png' # Ensure path is relative
+    $content = $content -replace './assets/img/logo no bg.png', './assets/img/logo no bg.png' # Ensure path is relative
     
     # Update Title
     $content = $content -replace '<title>.*?</title>', "<title>$($school.Name) | Login</title>"

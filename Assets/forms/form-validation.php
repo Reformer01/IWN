@@ -64,7 +64,7 @@ define('BLOCK_THRESHOLD', 5);           // Failed reCAPTCHA attempts before bloc
 define('BLOCK_DURATION', 86400);        // Block duration in seconds (24 hours)
 
 // Get client IP (handle proxies)
-function getClientIP() {
+function getClientIP {
     $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
     // Check for forwarded IP from Cloudflare/proxy
     if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
@@ -87,8 +87,8 @@ function isIPBlocked($ip) {
     $blockFile = getSecurityFilePath($ip, 'block');
     if (file_exists($blockFile)) {
         $blockData = json_decode(file_get_contents($blockFile), true);
-        if ($blockData && isset($blockData['blocked_until']) && time() < $blockData['blocked_until']) {
-            return $blockData['blocked_until'] - time();
+        if ($blockData && isset($blockData['blocked_until']) && time < $blockData['blocked_until']) {
+            return $blockData['blocked_until'] - time;
         }
         // Block expired, remove file
         @unlink($blockFile);
@@ -99,25 +99,25 @@ function isIPBlocked($ip) {
 // Record failed reCAPTCHA attempt
 function recordFailedRecaptcha($ip) {
     $failFile = getSecurityFilePath($ip, 'fail');
-    $failData = ['count' => 0, 'first_fail' => time(), 'last_fail' => time()];
+    $failData = ['count' => 0, 'first_fail' => time, 'last_fail' => time];
     
     if (file_exists($failFile)) {
         $failData = json_decode(file_get_contents($failFile), true) ?: $failData;
         // Reset if older than 24 hours
-        if (time() - $failData['first_fail'] > 86400) {
-            $failData = ['count' => 0, 'first_fail' => time(), 'last_fail' => time()];
+        if (time - $failData['first_fail'] > 86400) {
+            $failData = ['count' => 0, 'first_fail' => time, 'last_fail' => time];
         }
     }
     
     $failData['count']++;
-    $failData['last_fail'] = time();
+    $failData['last_fail'] = time;
     file_put_contents($failFile, json_encode($failData));
     
     // Check if should block
     if ($failData['count'] >= BLOCK_THRESHOLD) {
         $blockFile = getSecurityFilePath($ip, 'block');
         $blockData = [
-            'blocked_until' => time() + BLOCK_DURATION,
+            'blocked_until' => time + BLOCK_DURATION,
             'reason' => 'Too many failed reCAPTCHA attempts',
             'fail_count' => $failData['count']
         ];
@@ -137,7 +137,7 @@ function checkRateLimit($ip) {
         $rateData = json_decode(file_get_contents($rateFile), true) ?: $rateData;
     }
     
-    $now = time();
+    $now = time;
     // Clean old submissions outside the window
     $rateData['submissions'] = array_filter($rateData['submissions'], function($time) use ($now) {
         return ($now - $time) <= RATE_LIMIT_WINDOW;
@@ -151,13 +151,13 @@ function checkRateLimit($ip) {
 function recordSubmission($ip) {
     $rateFile = getSecurityFilePath($ip, 'rate');
     $rateData = checkRateLimit($ip);
-    $rateData['submissions'][] = time();
+    $rateData['submissions'][] = time;
     $rateData['count'] = count($rateData['submissions']);
     file_put_contents($rateFile, json_encode($rateData));
 }
 
 // Log the incoming request
-$clientIP = getClientIP();
+$clientIP = getClientIP;
 if (empty($_POST['full_name']) && !empty($_POST['fullname'])) {
     $_POST['full_name'] = $_POST['fullname'];
 }
@@ -196,7 +196,7 @@ if ($rateData['count'] >= RATE_LIMIT_MAX) {
 }
 
 // Simple duplicate submission prevention using session
-session_start();
+session_start;
 $submissionKey = md5(serialize($_POST) . serialize($_FILES));
 if (isset($_SESSION['last_submission']) && $_SESSION['last_submission'] === $submissionKey) {
     logDebug('Duplicate submission detected and blocked', ['submission_key' => $submissionKey]);
@@ -224,7 +224,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
     // Check submission timing (bots fill forms too fast)
     $formToken = isset($_POST['form_token']) ? (int)$_POST['form_token'] : 0;
-    $currentTime = time();
+    $currentTime = time;
     if ($formToken > 0 && ($currentTime - $formToken < TIMING_MIN_SECONDS)) {
         $isSpam = true;
         $spamReason = 'timing';
@@ -315,7 +315,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $fields = $_POST;
     $uploads = $_FILES;
-    $content = $files = array();
+    $content = $files = array;
     
     // Helper function to recursively handle nested arrays
     function formatValue($value, $prefix = '') {
@@ -413,7 +413,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
           'Career Application' => [
               'to' => 'hr.iworldnetworks@gmail.com',
           ],
-          'NGFEP Enquiry' => [
+          ' Enquiry' => [
               'to' => 'hr.iworldnetworks@gmail.com',
 
           ],
@@ -591,8 +591,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         
     } catch (Exception $e) {
-        $errorMsg = 'Error sending email: ' . $e->getMessage();
-        logDebug($errorMsg, ['trace' => $e->getTraceAsString()]);
+        $errorMsg = 'Error sending email: ' . $e->getMessage;
+        logDebug($errorMsg, ['trace' => $e->getTraceAsString]);
         $data['status'] = false;
         $data['message'] = 'There was an error processing your request. Please try again later.';
     }

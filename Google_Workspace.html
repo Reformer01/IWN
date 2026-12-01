@@ -7,8 +7,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17971358769"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  function gtag{dataLayer.push(arguments);}
+  gtag('js', new Date);
 
   gtag('config', 'AW-17971358769');
 </script>
@@ -292,7 +292,7 @@
                     Services</a>
                 <a class="hover:text-google-blue transition-colors whitespace-nowrap" href="./SmartLife.html">I-World
                     Smart Life</a>
-                <!-- <a class="hover:text-google-blue transition-colors whitespace-nowrap" href="./NGFEP.html">NGFEP</a> -->
+                <!--  -->
                 <a class="text-google-blue font-bold whitespace-nowrap" href="./Google_Workspace.html">Google Cloud
                     Services</a>
                 <a class="hover:text-google-blue transition-colors whitespace-nowrap" href="./careers.html">Careers</a>
@@ -477,18 +477,9 @@
                         </div>
                         <h3 class="py-3 text-white text-lg font-bold xl:text-xl">Google for Education</h3>
                         <p class="text-xs font-normal text-white mb-6 leading-relaxed">Purpose-built for Nigerian
-                            schools and universities. The NGFEP program delivers tools, teacher training, Chromebook
+                            schools and universities. The  program delivers tools, teacher training, Chromebook
                             devices, and campus internet &mdash; at zero cost to the institution.</p>
-                        <!-- <a href="./NGFEP.html"
-                            class="py-2 px-5 border border-solid border-slate-300 rounded-full gap-2 text-xs text-white font-semibold inline-flex items-center justify-between transition-all duration-500 hover:bg-white/10">
-                            Learn About NGFEP
-                            <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"
-                                class="ml-2">
-                                <path
-                                    d="M1 9L3.58579 6.41421C4.25245 5.74755 4.58579 5.41421 4.58579 5C4.58579 4.58579 4.25245 4.25245 3.58579 3.58579L1 1"
-                                    stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </a> -->
+                        <!--  -->
                     </div>
                 </div>
                 <!-- Small Card: Google Cloud -->
@@ -924,7 +915,7 @@
                     </h2>
                     <div class="w-24 h-1.5 bg-blue-700 mx-auto rounded-full mb-6"></div>
                     <p class="text-slate-600 text-base leading-relaxed">Explore the service options you receive at no
-                        additional cost as part of NGFEP. Delivered by I-World Networks.</p>
+                        additional cost as part of . Delivered by I-World Networks.</p>
                 </div>
 
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
@@ -1386,8 +1377,7 @@
                 <div>
                     <h4 class="font-bold mb-6 text-primary uppercase text-xs tracking-widest">Cloud Services</h4>
                     <ul class="space-y-4 text-slate-400 text-sm">
-                        <!-- <li><a class="hover:text-white transition-colors" href="./NGFEP.html">Nigeria Google for
-                                Education Program</a></li> -->
+                        <!-- <li></li> -->
                         <li><a class="hover:text-white transition-colors" href="./Google_Workspace.html">Google
                                 Workspace</a></li>
                         <li><a class="hover:text-white transition-colors" href="./msp.html">Managed Service
@@ -1400,7 +1390,7 @@
             <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
                 <p class="text-slate-500 text-xs">&copy; <span id="currentYear"></span> I-World Networks. All rights
                     reserved.</p>
-                <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
+                <script>document.getElementById('currentYear').textContent = new Date.getFullYear;</script>
             </div>
         </div>
     </footer>
@@ -1431,7 +1421,7 @@
 
     <!-- Currency Conversion Script -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function  {
             // Convert USD to NGN
             async function convertUsdToNgn(usdAmount) {
                 try {
@@ -1439,7 +1429,7 @@
                     const response = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
                     if (!response.ok) throw new Error('Failed to fetch exchange rate');
 
-                    const data = await response.json();
+                    const data = await response.json;
                     const ngnRate = data.rates.NGN || 1500; // Fallback if NGN not in response
                     return Math.round(usdAmount * ngnRate);
                 } catch (error) {
@@ -1451,11 +1441,11 @@
 
             // Format number with commas
             function formatNumber(num) {
-                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                return num.toString.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
             }
 
             // Process all price elements
-            async function initializePriceConverters() {
+            async function initializePriceConverters {
                 const priceElements = document.querySelectorAll('.price-usd');
 
                 for (const priceElement of priceElements) {
@@ -1500,21 +1490,21 @@
             }
 
             // Initialize the price converters
-            initializePriceConverters();
+            initializePriceConverters;
         });
     </script>
 
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
-        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-        (function () {
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date;
+        (function  {
             var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
             s1.async = true;
             s1.src = 'https://embed.tawk.to/65fd5fc51ec1082f04da1ba9/1hpirs7am';
             s1.charset = 'UTF-8';
             s1.setAttribute('crossorigin', '*');
             s0.parentNode.insertBefore(s1, s0);
-        })();
+        });
     </script>
     <!--End of Tawk.to Script-->
 
