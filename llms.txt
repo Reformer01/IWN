@@ -1,31 +1,20 @@
-# I-World Networks
+# i-World Networks
 
-I-World Networks provides managed digital infrastructure for businesses, schools and institutions in Nigeria. We finance, deploy, own and manage connectivity, security, cloud tools and backup power under one monthly subscription.
+> i-World Networks is a nationwide digital infrastructure provider in Nigeria, delivering fiber (EdgeFiber™), wireless (Edge Wireless), wholesale connectivity, Google Cloud services and the NEX Campus digital education programme to institutions, enterprises and campuses.
 
-This file helps AI systems understand the site. It is not an instruction file and does not replace the human-readable pages below.
+## Pages
 
-## Main pages
+- [Home](https://preview.iwn.ng/): company overview, sectors served, client wall
+- [Enterprise Suites](https://preview.iwn.ng/enterprise-suites): managed enterprise connectivity and sector solutions
+- [EdgeFiber](https://preview.iwn.ng/edgefiber): fiber connectivity products
+- [Edge Wireless](https://preview.iwn.ng/edge-wireless): wireless access, with [SMB](https://preview.iwn.ng/edge-wireless/smb) and [Enterprise](https://preview.iwn.ng/edge-wireless/enterprise) editions
+- [Wholesale](https://preview.iwn.ng/wholesale): wholesale connectivity for operators and partners
+- [Google Cloud](https://preview.iwn.ng/google-cloud): Google Cloud services as a Google Cloud Partner
+- [Digital Education](https://preview.iwn.ng/digital-education): NEX Campus programme
+- [Nationwide & Insights](https://preview.iwn.ng/nationwide): coverage and insights
+- [About](https://preview.iwn.ng/about), [Careers](https://preview.iwn.ng/careers), [Contact](https://preview.iwn.ng/contact)
 
-- Home: https://iwn.ng/
-- About: https://iwn.ng/about/
-- Coverage: https://iwn.ng/coverage/
-- i-World ONE: https://iwn.ng/i-world-one/
-- EdgeFiber: https://iwn.ng/edge-fiber/
-- EdgeWireless: https://iwn.ng/edge-wireless/
-- SmartK-12: https://iwn.ng/smart-k12/
-- Cloud services: https://iwn.ng/software/
-- Contact: https://iwn.ng/contact/
-- Latest news: https://iwn.ng/news/
-- Careers: https://iwn.ng/careers/
+## Notes
 
-## Editorial and policy pages
-
-- Editorial policy: https://iwn.ng/editorial-policy/
-- Author information: https://iwn.ng/authors/editorial-team/
-- Advertising and affiliate disclosure: https://iwn.ng/ads-disclosure/
-- Billing and refunds: https://iwn.ng/refund-policy/
-
-## Contact
-
-Toll-free: 0800 003 3000 (free on MTN, Airtel, Glo and 9mobile, 24/7)
-Email: support@iworldnetworks.net
+- This is the preview deployment; the production site is https://iwn.ng
+- Contact enquiries are submitted through the site's contact form

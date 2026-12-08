@@ -3,3 +3,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/iwnniwcx/public_html/
     - /bin/cp -r /home/iwnniwcx/IWN-repo/* $DEPLOYPATH
+    - /bin/cp /home/iwnniwcx/IWN-repo/.htaccess $DEPLOYPATH/.htaccess
