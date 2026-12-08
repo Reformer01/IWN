@@ -24,7 +24,7 @@ Designed & Implemented for: **Reformer Ejembi** (Digital & Web Team Lead)
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                          APPS SCRIPT LEAD ENGINE CORE                                  │
 │                                                                                        │
-│  1. Harvest & Aggregate: dailyLeadHarvest() pulls 20–40 unique accounts / day          │
+│  1. Harvest & Aggregate: dailyLeadHarvest pulls 20–40 unique accounts / day          │
 │  2. Normalize & SHA-256 Dedup: 90-day window against 05 Lead Registry                 │
 │  3. Light Enrichment: Auto-generate Google Maps & LinkedIn links + safe Custom Search │
 │  4. Territory Routing: Aligned with sales reps across Oyo, Ogun, Osun, Ondo & Lagos    │
@@ -98,7 +98,7 @@ apps_script/lead_engine/
    - **Execute as**: `Me (your email address)`
    - **Who has access**: `Anyone` (required for receiving form POSTs from your PHP web server).
 4. Click **Deploy** and copy the resulting **Web App URL** (ends in `/exec`).
-5. Open [Assets/forms/form-validation.php](file:///c:/Users/NGFEP/IWN/Assets/forms/form-validation.php) in your codebase:
+5. Open [Assets/forms/form-validation.php](file:///c:/Users//IWN/Assets/forms/form-validation.php) in your codebase:
    - Paste the Web App URL into line 505:
      ```php
      $webhookUrl = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
@@ -144,7 +144,7 @@ To activate Source 3 (**Google Alerts RSS**), create the following alerts once a
 
 ## 5. Sales Rep Territory Mapping & Roster
 
-Aligned with [Assets/forms/form-validation.php](file:///c:/Users/NGFEP/IWN/Assets/forms/form-validation.php) and `00 Config`:
+Aligned with [Assets/forms/form-validation.php](file:///c:/Users//IWN/Assets/forms/form-validation.php) and `00 Config`:
 
 | Sales Rep | Job Title | Official Email | WhatsApp / Phone | Primary Territories | Office Location |
 |---|---|---|---|---|---|

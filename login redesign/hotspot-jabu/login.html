@@ -6,7 +6,7 @@
 
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>JABU | Login | I-World Networks</title>
+    <title>JABU | Login</title>
     <link rel="shortcut icon" href="./assets/icons/favicon/favicon-32x32.png" type="image/x-icon">
     <!-- Inline fallback styles - no external dependencies -->
     <style>
@@ -15,7 +15,7 @@
     </style>
     <link href="./assets/fonts/material-icons.css" rel="stylesheet" />
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./assets/js/tailwind.js"></script>
     <!-- Theme Configuration -->
     <script id="tailwind-config">
         tailwind.config = {
@@ -27,7 +27,7 @@
                         "google-blue": "#4285F4",
                         "google-red": "#EA4335",
                         "google-yellow": "#FBBC05",
-                        "google-green": "#5CC640",
+                        "google-green": "#34A853",
                         "background-light": "#f8fafc",
                         "background-dark": "#101922",
                     },
@@ -74,7 +74,7 @@
             opacity: 0.1;
         }
     </style>
-<link rel="canonical" href="https://iwn.ng/login redesign/hotspot-jabu/login/"><meta name="robots" content="noindex, follow"><meta property="og:type" content="website"><meta property="og:site_name" content="I-World Networks"><meta property="og:title" content="JABU | Login | I-World Networks"><meta property="og:description" content="0800 003 3000, 100% free on MTN, Airtel, Glo &amp; 9mobile Book Free Audit Client Zone support@iworldnetworks.net +234 807 767 5597 +234 708 021 7885 +234 807"><meta property="og:url" content="https://iwn.ng/login redesign/hotspot-jabu/login.html"><meta property="og:image" content="https://iwn.ng/Assets/icons/logos/logo_1.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"I-World Networks","url":"https://iwn.ng","logo":"https://iwn.ng/Assets/icons/logos/logo_1.png","telephone":"+234800033000","email":"support@iworldnetworks.net"},{"@type":"WebSite","name":"I-World Networks","url":"https://iwn.ng","potentialAction":{"@type":"SearchAction","target":"https://iwn.ng/?s={search_term_string}","query-input":"required name=search_term_string"}}]}</script><meta name="description" content="I-World Networks delivers managed digital infrastructure, internet, security and 24/7 support for businesses and schoo Hotspot-Jabu services from I-World Networ"><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="JABU | Login | I-World Networks"><meta name="twitter:description" content="I-World Networks delivers managed digital infrastructure, internet, security and 24/7 support for businesses and schoo Hotspot-Jabu services from I-World Networ"><meta name="twitter:image" content="https://iwn.ng/Assets/icons/logos/logo_1.png"><link rel="stylesheet" href="../../Assets/loop/loop.css?v=20261223"><link rel="stylesheet" href="../../Assets/loop/motion.css?v=20261223"><link rel="stylesheet" href="../../Assets/loop/components.css?v=20261223"></head>
+</head>
 
 <body
     class="bg-background-light dark:bg-background-dark font-display text-[#0d141b] dark:text-white min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-200">
@@ -88,10 +88,10 @@
 
     <script type="text/javascript" src="./assets/js/md5.js"></script>
     <script type="text/javascript">
-        function doLogin() {
+        function doLogin {
             document.sendin.username.value = document.login.username.value;
             document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
-            document.sendin.submit();
+            document.sendin.submit;
             return false;
         }
     </script>
@@ -126,7 +126,7 @@
     <div class="flex items-center gap-4">
             <div class="flex items-center gap-2">
                 <div class="flex items-center gap-3">
-                    <img src="./assets/img/ngfep-no-bg.png" alt="NGFEP Logo" class="h-10 md:h-14 object-contain">
+                    <img src="./assets/img/logo-no-bg.png" alt=" Logo" class="h-10 md:h-14 object-contain">
                     <img src="./assets/img/JABU-Logo-n-Header.png" alt="School Logo"
                         class="h-10 md:h-14 object-contain">
                 </div>
@@ -208,7 +208,7 @@
                     </div>
                     <!-- Form -->
                     <form name="login" action="$(link-login-only)" class="space-y-6" method="POST" $(if chap-id)
-                        onSubmit="return doLogin()" $(endif)>
+                        onSubmit="return doLogin" $(endif)>
                         <input type="hidden" name="dst" value="$(link-orig)" />
                         <input type="hidden" name="popup" value="true" />
 
@@ -266,7 +266,7 @@
                         <div class="text-center pt-2">
                             <p class="text-sm text-slate-500">
                                 Free trial available,
-                                <a aria-label="Click Here about I-World Networks services" href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)"
+                                <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)"
                                     class="text-google-blue font-medium hover:underline">click here</a>.
                             </p>
                         </div>
@@ -295,15 +295,10 @@
         </div>
     </main>
     <!-- Footer -->
-    <footer><a href="/" class="iwn-footer-logo" aria-label="I-World Networks home"><img src="../../Assets/icons/logos/logo_1.png" alt="I-World Networks"></a><div class="wrapper"><div class="footer-top">
-  <h2>i-World Networks</h2>
-  <div class="footer-big-block"><h3 class="mini-title">The Ecosystem</h3><div class="menu-links"><ul><li>i-World Networks</li><li>i-World ONE™</li><li>EdgeFiber™</li><li>SmartK-12™</li><li>Adopt&amp;Upgrade™</li></ul><a href="/news.html">Latest News</a></div></div>
-  <div class="footer-mini-block"><h3 class="mini-title">Contact</h3><div class="menu-links"><ul><li><a href="tel:08000033000">0800 003 3000,  100% free on MTN, Airtel, Glo &amp; 9mobile</a></li><li><a href="/contact.html">Book Free Audit</a></li><li><a href="https://app.iwn.ng" target="_blank">Client Zone</a></li><li><a href="mailto:support@iworldnetworks.net">support@iworldnetworks.net</a></li><li><a href="tel:+2348077675597">+234 807 767 5597</a></li><li><a href="tel:+2347080217885">+234 708 021 7885</a></li><li><a href="tel:+2348077675560">+234 807 767 5560</a></li><li><a href="tel:+2348077675565">+234 807 767 5565</a></li><li><a href="tel:+2347066053380">+234 706 605 3380</a></li><li><a href="tel:+2348149945984">+234 814 994 5984</a></li><li><a href="mailto:support@iwn.ng">support@iwn.ng</a></li><li><a href="mailto:sales@iworldnetworks.net">sales@iworldnetworks.net</a></li></ul></div></div>
-  <div class="footer-mini-block"><h3 class="mini-title">Explore</h3><nav class="menu-links"><ul><li><a href="#doors">The 5 Doors</a></li><li><a href="#brands">Brands</a></li><li><a href="#compare">Zero-CAPEX</a></li><li><a href="/i-world-one/">Sectors</a></li><li><a href="#diagnostic">Diagnostic</a></li></ul></nav></div>
-  <div class="footer-mini-block"><h3 class="mini-title">Nationwide</h3><p style="font-size:13px">One accountable team supporting businesses across Nigeria,  24/7 monitored support and on-site response via 0800 003 3000.</p></div>
-  <loop-card class="footer-big-block twist-block" style="background-color:#0F172A;background-image:url('/Assets/img/aerial-view-city.jpg')"><a href="#audit" class="content"><div class="logo-container"><img src="../../Assets/icons/logos/logo_1.png" alt=""></div><p>Book Free Infrastructure &amp; Continuity Audit.</p><div class="arrow"><span>&#8599;</span></div></a></loop-card>
-</div>
-<div class="footer-bottom"><h2>i-World Networks</h2><div class="menu-links"><a href="/privacy.html">Privacy Policy</a><a href="/terms-and-conditions.html">Terms</a><a href="/editorial-policy/">Editorial policy</a><a href="/authors/editorial-team/">Authors</a><a href="/ads-disclosure/">Advertising disclosure</a><a href="/refund-policy/">Billing and refunds</a></div><p>&copy; 2026 i-World Networks Ltd. (https://iwn.ng) • Nigeria's Premier Digital Infrastructure Asset Management Company.</p></div></div></footer>
+    <footer class="relative z-10 py-6 px-6 text-center text-slate-500 text-sm">
+        <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8">
+        </div>
+    </footer>
 
     <!--
     <div id="adModalBackdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
@@ -345,7 +340,7 @@
     -->
 
     <script>
-        (function () {
+        (function  {
             var AD_METRICS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZlsONwBsmumE1bbbQ5xZoxj0RNNj2C5J9Qs2Ld1RJX_wle-ImujUp_trNvwsR6EhORQ/exec';
 
             var ADS = [
@@ -381,8 +376,8 @@
                 }
             ];
 
-            function nowHour() {
-                return new Date().getHours();
+            function nowHour {
+                return new Date.getHours;
             }
 
             function isInWindow(hour, startEnd) {
@@ -395,15 +390,15 @@
                 return hour >= start || hour < end;
             }
 
-            function selectActiveAd() {
-                var h = nowHour();
+            function selectActiveAd {
+                var h = nowHour;
                 for (var i = 0; i < ADS.length; i++) {
                     if (isInWindow(h, ADS[i].activeHours)) return ADS[i];
                 }
                 return ADS[0];
             }
 
-            function isMobile() {
+            function isMobile {
                 return window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
             }
 
@@ -411,7 +406,7 @@
                 try { return JSON.parse(s); } catch (e) { return fallback; }
             }
 
-            function getQueue() {
+            function getQueue {
                 return safeJsonParse(localStorage.getItem('iwn_ad_metrics_queue_jabu') || '[]', []);
             }
 
@@ -420,7 +415,7 @@
             }
 
             function enqueueMetric(evt) {
-                var q = getQueue();
+                var q = getQueue;
                 q.push(evt);
                 if (q.length > 50) q = q.slice(q.length - 50);
                 setQueue(q);
@@ -432,14 +427,14 @@
             function flushMetrics(force) {
                 if (!AD_METRICS_ENDPOINT) return;
                 if (metricsFlushInFlight) return;
-                var q = getQueue();
+                var q = getQueue;
                 if (!q.length) return;
                 metricsFlushInFlight = true;
 
                 var payload = {
                     source: 'hotspot-jabu',
                     userAgent: navigator.userAgent,
-                    ts: new Date().toISOString(),
+                    ts: new Date.toISOString,
                     events: q
                 };
 
@@ -464,10 +459,10 @@
                         mode: 'no-cors',
                         body: body,
                         keepalive: true
-                    }).then(function () {
+                    }).then(function  {
                         setQueue([]);
                         metricsFlushInFlight = false;
-                    }).catch(function () {
+                    }).catch(function  {
                         metricsFlushInFlight = false;
                     });
                 } catch (e) {
@@ -478,9 +473,9 @@
             function track(eventName, ad, extra) {
                 var eid = '';
                 try {
-                    eid = (crypto && crypto.randomUUID) ? crypto.randomUUID() : (String(Date.now()) + '_' + Math.random().toString(16).slice(2));
+                    eid = (crypto && crypto.randomUUID) ? crypto.randomUUID : (String(Date.now) + '_' + Math.random.toString(16).slice(2));
                 } catch (e) {
-                    eid = String(Date.now()) + '_' + Math.random().toString(16).slice(2);
+                    eid = String(Date.now) + '_' + Math.random.toString(16).slice(2);
                 }
 
                 enqueueMetric({
@@ -490,9 +485,9 @@
                     href: ad && ad.href ? ad.href : '',
                     page: location.pathname,
                     ref: document.referrer || '',
-                    mobile: isMobile(),
+                    mobile: isMobile,
                     extra: extra || {},
-                    at: new Date().toISOString()
+                    at: new Date.toISOString
                 });
             }
 
@@ -519,7 +514,7 @@
                     v.style.width = 'auto';
                     v.style.height = 'auto';
                     v.style.objectFit = 'contain';
-                    v.addEventListener('click', function () {
+                    v.addEventListener('click', function  {
                         track('click', ad, { placement: placement });
                         window.open(ad.href, '_blank', 'noopener');
                     });
@@ -536,7 +531,7 @@
                 img.style.width = 'auto';
                 img.style.height = 'auto';
                 img.style.objectFit = 'contain';
-                img.addEventListener('click', function () {
+                img.addEventListener('click', function  {
                     track('click', ad, { placement: placement });
                     window.open(ad.href, '_blank', 'noopener');
                 });
@@ -590,7 +585,7 @@
                     heroLink.href = ad.href;
                     heroLink.style.display = 'block';
                     heroLink.target = '_blank';
-                    heroLink.onclick = function () {
+                    heroLink.onclick = function  {
                         track('click', ad, { placement: 'hero' });
                     };
                 } else if (heroLink) {
@@ -629,7 +624,7 @@
                 media.innerHTML = '';
                 renderMedia(media, ad, 'modal');
 
-                cta.onclick = function () {
+                cta.onclick = function  {
                     track('click', ad, { placement: 'modal' });
                     window.open(ad.href, '_blank', 'noopener');
                 };
@@ -643,7 +638,7 @@
 
                 track('impression', ad, { placement: 'modal' });
 
-                var timer = setInterval(function () {
+                var timer = setInterval(function  {
                     remaining -= 1;
                     if (remaining > 0) {
                         closeIcon.textContent = String(remaining);
@@ -654,32 +649,32 @@
                     closeBtn.disabled = false;
                 }, 1000);
 
-                closeBtn.onclick = function () {
+                closeBtn.onclick = function  {
                     backdrop.classList.add('hidden');
                     backdrop.classList.remove('flex');
-                    setTimeout(function () { swapHeroToAd(ad); }, 0);
+                    setTimeout(function  { swapHeroToAd(ad); }, 0);
                 };
             }
 
-            function init() {
-                var ad = selectActiveAd();
+            function init {
+                var ad = selectActiveAd;
                 if (!ad) return;
 
                 // Show hero + inline ads on login page, but do not show the modal popup.
                 // applyHero(ad, true);
                 // renderInlineAd(document.getElementById('mobileTopAd'), ad, 'mobile_top');
 
-                window.addEventListener('beforeunload', function () { flushMetrics(true); });
-                setInterval(function () { flushMetrics(false); }, 8000);
+                window.addEventListener('beforeunload', function  { flushMetrics(true); });
+                setInterval(function  { flushMetrics(false); }, 8000);
             }
 
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', init);
             } else {
-                init();
+                init;
             }
-        })();
+        });
     </script>
-<script defer src="/Assets/js/vendor/gsap.min.js"></script><script defer src="/Assets/js/vendor/ScrollTrigger.min.js"></script><script defer src="/Assets/js/vendor/CustomEase.min.js"></script><script defer src="/Assets/loop/js/pubsub.js"></script><script defer src="/Assets/loop/js/main.js"></script><script defer src="/Assets/loop/js/texts.js"></script><script defer src="/Assets/loop/js/last.js"></script></body>
+</body>
 
 </html>

@@ -2,132 +2,323 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Job Application | I-World Networks</title>
-    <link rel="canonical" href="https://iwn.ng/job-application/">
-    ">
-    <meta name="robots" content="index, follow">
-    <link rel="shortcut icon" href="Assets/icons/favicon/favicon-32x32.png" type="image/png">
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17971358769"></script>
-    <script defer src="Assets/js/gtag.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17971358769"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag{dataLayer.push(arguments);}
+  gtag('js', new Date);
+
+  gtag('config', 'AW-17971358769');
+</script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Job Application | I-World Networks</title>
+    <link rel="shortcut icon" href="./Assets/icons/favicon/favicon-32x32.png" type="image/x-icon">
+    <meta name="description"
+        content="Apply for jobs at I-World Networks, a leading connectivity service provider in Nigeria.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet" />
+    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WSHR85KZCD"></script>
-    <script defer src="Assets/js/gtag.js"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag { dataLayer.push(arguments); }
+        gtag('js', new Date);
+        gtag('config', 'G-WSHR85KZCD');
+    </script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#F58C29",
+                        secondary: "#34A853",
+                        navy: "#0F172A",
+                        "background-light": "#F8FAFC",
+                    },
+                    fontFamily: {
+                        display: ["Lexend", "sans-serif"],
+                        body: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-    <link rel="stylesheet" href="Assets/css/iwn.css?v=197">
-    <link rel="stylesheet" href="Assets/css/pages.css?v=197">
-    <link rel="stylesheet" href="Assets/css/hero.css?v=197">
-    <link rel="stylesheet" href="Assets/css/components.css?v=197">
-<script>(function(){var t=Date.now();document.querySelectorAll('link[rel="stylesheet"][href^="Assets/"]').forEach(function(l){l.href=l.href.split("?")[0]+"?fresh="+t})})()</script>
-    <link rel="stylesheet" href="/Assets/css/loop-system.css">
-<link rel="stylesheet" href="Assets/loop/loop.css?v=20261223">
-<link rel="stylesheet" href="Assets/loop/motion.css?v=20261223">
-<link rel="stylesheet" href="Assets/loop/components.css?v=20261223">
-<meta property="og:type" content="website"><meta property="og:site_name" content="I-World Networks"><meta property="og:title" content="Job Application | I-World Networks"><meta property="og:description" content="Apply for jobs at I-World Networks, a leading connectivity service provider in Nigeria."><meta property="og:url" content="https://iwn.ng/job-application.html"><meta property="og:image" content="https://iwn.ng/Assets/icons/logos/logo_1.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"I-World Networks","url":"https://iwn.ng","logo":"https://iwn.ng/Assets/icons/logos/logo_1.png","telephone":"+234800033000","email":"support@iworldnetworks.net"},{"@type":"WebSite","name":"I-World Networks","url":"https://iwn.ng","potentialAction":{"@type":"SearchAction","target":"https://iwn.ng/?s={search_term_string}","query-input":"required name=search_term_string"}}]}</script><meta name="description" content="Apply for jobs at I-World Networks, a leading connectivity service provider in Nigeria."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Job Application | I-World Networks"><meta name="twitter:description" content="Apply for jobs at I-World Networks, a leading connectivity service provider in Nigeria."><meta name="twitter:image" content="https://iwn.ng/Assets/icons/logos/logo_1.png"></head>
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
 
-<body class="lp page-application">
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(245, 140, 41, 0.1) 0%, rgba(52, 168, 83, 0.1) 100%);
+        }
 
-    <div class="wrapper header-wrapper iwn-navbar"><header class="banner-header"><nav class="iwn-mainnav" aria-label="Main navigation"><div class="menu-container menu-links"><a href="/" id="main-logo" class="logo"><img class="image-contain" src="Assets/icons/logos/logo_1.png" alt="I-World Networks"></a><div class="desktop-menu"><div class="menu-main-container"><ul id="menu-main" class="menu"><li class="iwn-dropdown"><details><summary>i-World ONE&trade; <span class="iwn-caret" aria-hidden="true">&#9662;</span></summary><ul class="iwn-dropdown-menu">
-<li><a href="/i-world-one/">Overview</a></li>
-<li><a href="/i-world-one/finance/">Finance</a></li>
-<li><a href="/i-world-one/healthcare/">Health</a></li>
-<li><a href="/i-world-one/hospitality/">Hotel</a></li>
-<li><a href="/i-world-one/retail/">Retail</a></li>
-<li><a href="/i-world-one/manufacturing/">Industry</a></li>
-<li><a href="/i-world-one/government/">Gov</a></li>
-<li><a href="/i-world-one/events/">Event</a></li>
-</ul></details></li>
-<li class="iwn-dropdown"><details><summary>EdgeFiber&trade; <span class="iwn-caret" aria-hidden="true">&#9662;</span></summary><ul class="iwn-dropdown-menu">
-<li><a href="/edge-fiber/">Overview</a></li>
-<li><a href="/edge-fiber/#edge-tenant">Building</a></li>
-<li><a href="/edge-fiber/#edge-tenant">Estate</a></li>
-<li><a href="/edge-fiber/#edge-gatekeeper">Enterprise</a></li>
-</ul></details></li>
-<li class="iwn-dropdown"><details><summary>EdgeWireless&trade; <span class="iwn-caret" aria-hidden="true">&#9662;</span></summary><ul class="iwn-dropdown-menu">
-<li><a href="/edge-wireless/">Overview</a></li>
-<li><a href="/edge-wireless/#ew-home">Home</a></li>
-<li><a href="/edge-wireless/#ew-sme">SME</a></li>
-<li><a href="/edge-wireless/#ew-enterprise">Enterprise</a></li>
-</ul></details></li>
-<li><a href="/smart-k12/">SmartK-12&trade;</a></li>
-<li><a href="/software/">Cloud Services</a></li>
-<li><a href="/about.html">About</a></li>
-<li><a href="/careers.html">Careers</a></li>
-<li><a href="/contact.html">Contact</a></li></ul></div></div><a class="button mobile-button" role="button" tabindex="0" aria-label="Toggle navigation"><svg class="iwn-ico" width="1.4em" height="1.4em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div><a href="/contact.html" class="iwn-navbar-cta loop-button button" data-text="Book Free Audit"><span class="content">Book Free Audit</span><span class="icon"></span></a><a href="tel:08000033000" class="iwn-navbar-phone">0800 003 3000</a><div class="mobile-menu"><div class="menu-main-container"><ul class="menu"><li class="iwn-dropdown"><details><summary>i-World ONE&trade; <span class="iwn-caret" aria-hidden="true">&#9662;</span></summary><ul class="iwn-dropdown-menu">
-<li><a href="/i-world-one/">Overview</a></li>
-<li><a href="/i-world-one/finance/">Finance</a></li>
-<li><a href="/i-world-one/healthcare/">Health</a></li>
-<li><a href="/i-world-one/hospitality/">Hotel</a></li>
-<li><a href="/i-world-one/retail/">Retail</a></li>
-<li><a href="/i-world-one/manufacturing/">Industry</a></li>
-<li><a href="/i-world-one/government/">Gov</a></li>
-<li><a href="/i-world-one/events/">Event</a></li>
-</ul></details></li>
-<li class="iwn-dropdown"><details><summary>EdgeFiber&trade; <span class="iwn-caret" aria-hidden="true">&#9662;</span></summary><ul class="iwn-dropdown-menu">
-<li><a href="/edge-fiber/">Overview</a></li>
-<li><a href="/edge-fiber/#edge-tenant">Building</a></li>
-<li><a href="/edge-fiber/#edge-tenant">Estate</a></li>
-<li><a href="/edge-fiber/#edge-gatekeeper">Enterprise</a></li>
-</ul></details></li>
-<li class="iwn-dropdown"><details><summary>EdgeWireless&trade; <span class="iwn-caret" aria-hidden="true">&#9662;</span></summary><ul class="iwn-dropdown-menu">
-<li><a href="/edge-wireless/">Overview</a></li>
-<li><a href="/edge-wireless/#ew-home">Home</a></li>
-<li><a href="/edge-wireless/#ew-sme">SME</a></li>
-<li><a href="/edge-wireless/#ew-enterprise">Enterprise</a></li>
-</ul></details></li>
-<li><a href="/smart-k12/">SmartK-12&trade;</a></li>
-<li><a href="/software/">Cloud Services</a></li>
-<li><a href="/about.html">About</a></li>
-<li><a href="/careers.html">Careers</a></li>
-<li><a href="/contact.html">Contact</a></li></ul><a href="tel:08000033000" class="iwn-mobile-phone">Toll-Free: 0800 003 3000</a></div></div></nav></header></div>
+        .step {
+            display: none;
+        }
 
-    <section class="band" style="background:#0F172A;color:#fff;padding:40px 0">
-        <div class="wrap">
-            <p class="eyebrow" style="color:#000000">Apply</p>
-            <h1 style="font-family:var(--font-display);font-size:clamp(34px,4.2vw,54px);line-height:1.06;font-weight:500;letter-spacing:0;max-width:20ch;margin:14px 0 28px;color:#fff">Four short steps to join the team that owns the equipment and wires.</h1>
-            <ol style="display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0">
-              <li style="flex:1 1 150px;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px"><span style="font-family:var(--font-display);color:#000000;font-size:20px">1</span><p style="margin:4px 0 0;font-weight:600;font-size:14px">Discovery</p><p style="margin:0;color:#94A3B8;font-size:12px">Tell us about you</p></li>
-              <li style="flex:1 1 150px;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px"><span style="font-family:var(--font-display);color:#000000;font-size:20px">2</span><p style="margin:4px 0 0;font-weight:600;font-size:14px">The role</p><p style="margin:0;color:#94A3B8;font-size:12px">Scope in one paragraph</p></li>
-              <li style="flex:1 1 150px;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px"><span style="font-family:var(--font-display);color:#000000;font-size:20px">3</span><p style="margin:4px 0 0;font-weight:600;font-size:14px">Your details</p><p style="margin:0;color:#94A3B8;font-size:12px">Contact &middot; CV upload</p></li>
-              <li style="flex:1 1 150px;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px"><span style="font-family:var(--font-display);color:#000000;font-size:20px">4</span><p style="margin:4px 0 0;font-weight:600;font-size:14px">Submit</p><p style="margin:0;color:#94A3B8;font-size:12px">We read every application</p></li>
-            </ol>
+        .step.active {
+            display: block;
+        }
+
+        .step-indicator .circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .step-indicator .circle.active {
+            background: #F58C29;
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .step-indicator .circle.done {
+            background: #34A853;
+            color: #fff;
+        }
+
+        /* Loading Overlay Styles */
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            display: none;
+            /* Changed from flex to none */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: opacity 0.3s ease;
+        }
+
+        #loadingOverlay.show {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #F58C29;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Anti-Spam Honeypot */
+        .hp-field {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            opacity: 0;
+            height: 0;
+            width: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+
+</head>
+
+<body class="bg-background-light text-slate-900 font-body antialiased">
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+        <p class="font-bold text-lg">Submitting your application...</p>
+        <p class="text-white/70 text-sm mt-2">Please wait while we process your request.</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-slate-200" x-data="{ mobileMenuOpen: false }">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            <a href="./index.html">
+                <img src="./Assets/icons/logos/logo_1.png" alt="I-World Logo" class="h-12 object-contain">
+            </a>
+            <div class="hidden lg:flex items-center gap-4 text-sm font-semibold text-slate-700">
+                <a class="hover:text-primary transition-colors whitespace-nowrap" href="./index.html">Home</a>
+                <div class="relative group">
+                    <button class="flex items-center gap-1 hover:text-primary transition-colors whitespace-nowrap">
+                        Internet Service <span class="material-symbols-outlined text-[18px]">expand_more</span>
+                    </button>
+                    <div
+                        class="absolute top-full left-0 w-56 bg-white shadow-xl rounded-xl border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                        <a href="./internet_for_home.html"
+                            class="block px-4 py-2 hover:bg-slate-50 hover:text-primary">Home Internet</a>
+                        <a href="./internet-for-business.html"
+                            class="block px-4 py-2 hover:bg-slate-50 hover:text-primary">SMB Internet</a>
+                        <a href="./enterprise_internet.html"
+                            class="block px-4 py-2 hover:bg-slate-50 hover:text-primary">Enterprise Internet</a>
+                    </div>
+                </div>
+                <a class="hover:text-primary transition-colors whitespace-nowrap" href="./msp.html">Manage IT
+                    Services</a>
+                <a class="hover:text-primary transition-colors whitespace-nowrap" href="./SmartLife.html">I-World
+                    Smart
+                    Life</a>
+                <!--  -->
+                <a class="hover:text-primary transition-colors whitespace-nowrap" href="./Google_Workspace.html">Google
+                    Cloud Services</a>
+                <a class="hover:text-primary transition-colors whitespace-nowrap" href="./careers.html">Careers</a>
+                <a class="hover:text-primary transition-colors whitespace-nowrap" href="https://app.iwn.ng"
+                    target="_blank">Client Zone</a>
+            </div>
+
+            <div class="flex items-center gap-4 lg:ml-8">
+                <a href="./contact.html"
+                    class="hidden md:block bg-primary hover:bg-orange-600 text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-primary/20 transition-all text-sm whitespace-nowrap">Contact
+                    Us</a>
+
+                <!-- Hamburger Button -->
+                <button class="lg:hidden p-2 text-slate-700 hover:text-primary transition-colors"
+                    @click="mobileMenuOpen = !mobileMenuOpen">
+                    <span class="material-symbols-outlined text-3xl" x-show="!mobileMenuOpen">menu</span>
+                    <span class="material-symbols-outlined text-3xl" x-show="mobileMenuOpen" x-cloak>close</span>
+                </button>
+            </div>
         </div>
-    </section>
 
-    <section class="band band--surface" id="jobRoleDetails">
-        <div class="wrap">
-            <div class="jobrole">
-                <h2 class="h3" id="roleTitle">Position overview</h2>
-                <div id="roleContent" class="jobrole__content">
-                    <p>Loading position details…</p>
+        <!-- Mobile Menu Dropdown -->
+        <div x-show="mobileMenuOpen" x-collapse x-cloak
+            class="lg:hidden absolute top-full left-0 w-full bg-white shadow-2xl border-t border-slate-100 overflow-hidden">
+            <div class="p-6 flex flex-col gap-2 max-h-[80vh] overflow-y-auto">
+                <a href="./index.html"
+                    class="px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">home</span> Home
+                </a>
+
+                <div x-data="{ internetOpen: false }">
+                    <button @click="internetOpen = !internetOpen"
+                        class="w-full px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">cloud_done</span> Internet Services
+                        </div>
+                        <span class="material-symbols-outlined transition-transform duration-300"
+                            :class="{ 'rotate-180': internetOpen }">expand_more</span>
+                    </button>
+                    <div x-show="internetOpen" x-collapse x-cloak class="pl-12 flex flex-col gap-1 pb-2">
+                        <a href="./internet_for_home.html"
+                            class="block py-2 text-sm font-semibold text-slate-600 hover:text-primary">Home Internet</a>
+                        <a href="./internet-for-business.html"
+                            class="block py-2 text-sm font-semibold text-slate-600 hover:text-primary">SMB Internet</a>
+                        <a href="./enterprise_internet.html"
+                            class="block py-2 text-sm font-semibold text-slate-600 hover:text-primary">Enterprise
+                            Internet</a>
+                    </div>
+                </div>
+
+                <a href="./msp.html"
+                    class="px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">settings_suggest</span> Manage IT Services
+                </a>
+                <a href="./SmartLife.html"
+                    class="px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">home_iot_device</span> I-World Smart Life
+                </a>
+                <!--  -->
+                <a href="./Google_Workspace.html"
+                    class="px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">cloud</span> Google Cloud Services
+                </a>
+                <a href="./careers.html"
+                    class="px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">work</span> Careers
+                </a>
+                <a href="https://app.iwn.ng" target="_blank"
+                    class="px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">account_circle</span> Client Zone
+                </a>
+
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <a href="./contact.html"
+                        class="w-full inline-block bg-primary hover:bg-orange-600 text-white px-6 py-4 rounded-full font-extrabold text-center shadow-lg shadow-primary/20 transition-all text-lg">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative w-full min-h-[400px] flex items-center hero-gradient pt-20">
+
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17971358769"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag{dataLayer.push(arguments);}
+  gtag('js', new Date);
+
+  gtag('config', 'AW-17971358769');
+</script>
+        <div class="container mx-auto px-6 py-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6 max-w-4xl mx-auto">Apply for Your Next
+                <span class="text-primary">Career Opportunity</span>
+            </h1>
+            <p class="text-lg text-slate-900 max-w-2xl mx-auto">Join I-World Networks and help us connect Nigeria to the
+                world. We value innovation, teamwork, and growth.</p>
+        </div>
+    </header>
+
+    <!-- Job Role Details Section -->
+    <section class="py-16 bg-white" id="jobRoleDetails">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200 p-8 shadow-sm">
+                <h3 class="text-2xl font-bold text-primary mb-4" id="roleTitle">Position Overview</h3>
+                <div id="roleContent" class="space-y-4">
+                    <p class="text-slate-600">Loading position details...</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="band">
-        <div class="wrap">
-            <div class="appform">
-                <p class="eyebrow">Application</p>
-                <h2 class="h2">Tell us about yourself.</h2>
-                <p class="lead appform__intro">Four short steps. Your CV and cover letter go straight to our people team.</p>
+    <!-- Application Form Section -->
+    <section class="py-16 bg-background-light">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-lg p-8">
+                <h2 class="text-3xl font-extrabold text-center text-slate-900 mb-8">Job Application</h2>
 
-                <div class="step-indicator">
+                <!-- Step Indicator -->
+                <div class="step-indicator flex justify-between mb-8 max-w-md mx-auto">
                     <div class="circle step1">1</div>
                     <div class="circle step2">2</div>
                     <div class="circle step3">3</div>
                     <div class="circle step4">4</div>
                 </div>
 
-                <div class="jobform">
-<form id="jobAppForm" enctype="multipart/form-data" novalidate
+                <form id="jobAppForm" enctype="multipart/form-data" novalidate
                     action="./Assets/forms/form-validation.php" method="POST">
                     <!-- Anti-Spam Honeypots -->
                     <div class="hp-field">
@@ -154,15 +345,15 @@
                                 <h4 class="font-semibold text-blue-900 mb-3">Position Details</h4>
                                 <div class="space-y-2 text-sm text-slate-700">
                                     <div class="flex items-start gap-2">
-                                        <i class="ph ph-map-pin text-blue-600 text-base mt-0.5"></i>
+                                        <span class="material-symbols-outlined text-blue-600 text-base mt-0.5">location_on</span>
                                         <span id="jobLocation">Location not specified</span>
                                     </div>
                                     <div class="flex items-start gap-2">
-                                        <i class="ph ph-graduation-cap text-blue-600 text-base mt-0.5"></i>
+                                        <span class="material-symbols-outlined text-blue-600 text-base mt-0.5">school</span>
                                         <span id="jobEducation">Education requirement not specified</span>
                                     </div>
                                     <div class="flex items-start gap-2">
-                                        <i class="ph ph-briefcase text-blue-600 text-base mt-0.5"></i>
+                                        <span class="material-symbols-outlined text-blue-600 text-base mt-0.5">work</span>
                                         <span id="jobExperience">Experience requirement not specified</span>
                                     </div>
                                 </div>
@@ -195,7 +386,51 @@
                             </div>
                         </div>
                     </div>
-<!-- Step 2: Experience & Education -->
+
+                    <style>
+                        .step {
+                            display: none;
+                        }
+
+                        .step.active {
+                            display: block;
+                            animation: fadeIn 0.5s;
+                        }
+
+                        @keyframes fadeIn {
+                            from {
+                                opacity: 0;
+                            }
+
+                            to {
+                                opacity: 1;
+                            }
+                        }
+
+                        .step-indicator .circle {
+                            width: 30px;
+                            height: 30px;
+                            border-radius: 50%;
+                            background: #e2e8f0;
+                            color: #64748b;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: bold;
+                        }
+
+                        .step-indicator .circle.active {
+                            background: #F58C29;
+                            color: white;
+                        }
+
+                        .step-indicator .circle.completed {
+                            background: #34A853;
+                            color: white;
+                        }
+                    </style>
+
+                    <!-- Step 2: Experience & Education -->
                     <div class="step step-2">
                         <h3 class="text-xl font-bold text-slate-900 mb-4">Experience & Qualifications</h3>
                         <div class="space-y-4">
@@ -445,7 +680,51 @@
                             </div>
                         </div>
                     </div>
-<!-- Step 3: File Uploads -->
+
+                    <style>
+                        .step {
+                            display: none;
+                        }
+
+                        .step.active {
+                            display: block;
+                            animation: fadeIn 0.5s;
+                        }
+
+                        @keyframes fadeIn {
+                            from {
+                                opacity: 0;
+                            }
+
+                            to {
+                                opacity: 1;
+                            }
+                        }
+
+                        .step-indicator .circle {
+                            width: 30px;
+                            height: 30px;
+                            border-radius: 50%;
+                            background: #e2e8f0;
+                            color: #64748b;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: bold;
+                        }
+
+                        .step-indicator .circle.active {
+                            background: #F58C29;
+                            color: white;
+                        }
+
+                        .step-indicator .circle.completed {
+                            background: #34A853;
+                            color: white;
+                        }
+                    </style>
+
+                    <!-- Step 3: File Uploads -->
                     <div class="step step-3">
                         <h3 class="text-xl font-bold text-slate-900 mb-4">Upload Documents</h3>
                         <div class="space-y-4">
@@ -465,7 +744,51 @@
                             </div>
                         </div>
                     </div>
-<!-- Step 4: Review & Submit -->
+
+                    <style>
+                        .step {
+                            display: none;
+                        }
+
+                        .step.active {
+                            display: block;
+                            animation: fadeIn 0.5s;
+                        }
+
+                        @keyframes fadeIn {
+                            from {
+                                opacity: 0;
+                            }
+
+                            to {
+                                opacity: 1;
+                            }
+                        }
+
+                        .step-indicator .circle {
+                            width: 30px;
+                            height: 30px;
+                            border-radius: 50%;
+                            background: #e2e8f0;
+                            color: #64748b;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: bold;
+                        }
+
+                        .step-indicator .circle.active {
+                            background: #F58C29;
+                            color: white;
+                        }
+
+                        .step-indicator .circle.completed {
+                            background: #34A853;
+                            color: white;
+                        }
+                    </style>
+
+                    <!-- Step 4: Review & Submit -->
                     <div class="step step-4">
                         <h3 class="text-xl font-bold text-slate-900 mb-4">Review Your Application</h3>
                         <ul class="space-y-2 bg-background-light rounded-xl p-4" id="reviewList"></ul>
@@ -486,53 +809,100 @@
                             id="submitBtn" style="display:none">Submit Application</button>
                     </div>
                 </form>
-                </div>
 
-                <div id="formAlert" class="form-alert hidden"></div>
+                <div class="mt-4 p-4 rounded-xl hidden" id="formAlert"></div>
             </div>
         </div>
     </section>
 
-    <footer><a href="/" class="iwn-footer-logo" aria-label="I-World Networks home"><img src="Assets/icons/logos/logo_1.png" alt="I-World Networks"></a><div class="wrapper"><div class="footer-top">
-  <h2>i-World Networks</h2>
-  <div class="footer-big-block"><h3 class="mini-title">The Ecosystem</h3><div class="menu-links"><ul><li>i-World Networks</li><li>i-World ONE™</li><li>EdgeFiber™</li><li>SmartK-12™</li><li>Adopt&amp;Upgrade™</li></ul><a href="/news.html">Latest News</a></div></div>
-  <div class="footer-mini-block"><h3 class="mini-title">Contact</h3><div class="menu-links"><ul><li><a href="tel:08000033000">0800 003 3000,  100% free on MTN, Airtel, Glo &amp; 9mobile</a></li><li><a href="/contact.html">Book Free Audit</a></li><li><a href="https://app.iwn.ng" target="_blank">Client Zone</a></li><li><a href="mailto:support@iworldnetworks.net">support@iworldnetworks.net</a></li><li><a href="tel:+2348077675597">+234 807 767 5597</a></li><li><a href="tel:+2347080217885">+234 708 021 7885</a></li><li><a href="tel:+2348077675560">+234 807 767 5560</a></li><li><a href="tel:+2348077675565">+234 807 767 5565</a></li><li><a href="tel:+2347066053380">+234 706 605 3380</a></li><li><a href="tel:+2348149945984">+234 814 994 5984</a></li><li><a href="mailto:support@iwn.ng">support@iwn.ng</a></li><li><a href="mailto:sales@iworldnetworks.net">sales@iworldnetworks.net</a></li></ul></div></div>
-  <div class="footer-mini-block"><h3 class="mini-title">Explore</h3><nav class="menu-links"><ul><li><a href="#doors">The 5 Doors</a></li><li><a href="#brands">Brands</a></li><li><a href="#compare">Zero-CAPEX</a></li><li><a href="/i-world-one/">Sectors</a></li><li><a href="#diagnostic">Diagnostic</a></li></ul></nav></div>
-  <div class="footer-mini-block"><h3 class="mini-title">Nationwide</h3><p style="font-size:13px">One accountable team supporting businesses across Nigeria,  24/7 monitored support and on-site response via 0800 003 3000.</p></div>
-  <loop-card class="footer-big-block twist-block" style="background-color:#0F172A;background-image:url('/Assets/img/aerial-view-city.jpg')"><a href="#audit" class="content"><div class="logo-container"><img src="Assets/icons/logos/logo_1.png" alt=""></div><p>Book Free Infrastructure &amp; Continuity Audit.</p><div class="arrow"><span>&#8599;</span></div></a></loop-card>
-</div>
-<div class="footer-bottom"><h2>i-World Networks</h2><div class="menu-links"><a href="/privacy.html">Privacy Policy</a><a href="/terms-and-conditions.html">Terms</a><a href="/editorial-policy/">Editorial policy</a><a href="/authors/editorial-team/">Authors</a><a href="/ads-disclosure/">Advertising disclosure</a><a href="/refund-policy/">Billing and refunds</a></div><p>&copy; 2026 i-World Networks Ltd. (https://iwn.ng) • Nigeria's Premier Digital Infrastructure Asset Management Company.</p></div></div></footer>
+    <!-- Footer -->
+    <footer class="bg-navy text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Nigeria's leading connectivity and IT management provider.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-secondary">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="./index.html" class="text-slate-300 hover:text-white transition-colors">Home</a>
+                        </li>
+                        <li><a href="./about.html" class="text-slate-300 hover:text-white transition-colors">About
+                                Us</a></li>
+                        <li><a href="./contact.html" class="text-slate-300 hover:text-white transition-colors">Contact
+                                Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-secondary">Connectivity Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="./internet_for_home.html"
+                                class="text-slate-300 hover:text-white transition-colors">Internet for Home</a></li>
+                        <li><a href="./internet-for-business.html"
+                                class="text-slate-300 hover:text-white transition-colors">Internet for Business</a></li>
+                        <li><a href="./enterprise_internet.html"
+                                class="text-slate-300 hover:text-white transition-colors">Enterprise Internet</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-secondary">Cloud Services</h3>
+                    <ul class="space-y-2">
+                        <!-- <li></li> -->
+                        <li><a href="./Google_Workspace.html"
+                                class="text-slate-300 hover:text-white transition-colors">Google Cloud Services</a></li>
+                        <li><a href="./msp.html" class="text-slate-300 hover:text-white transition-colors">Managed
+                                Service Provider</a>
+                        </li>
+                        <li><a href="./SmartLife.html" class="text-slate-300 hover:text-white transition-colors">Smart
+                                Life</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-secondary">Contact</h3>
+                    <ul class="space-y-2 text-slate-300">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">call</span>
+                            <span>+234 807 767 5597</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">call</span>
+                            <span>+234 708 021 7885</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">mail</span>
+                            <span>support@iworldnetworks.net</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-700 pt-8 text-center text-slate-400">
+                <p>&copy; <span id="currentYear"></span> I-World Networks. All rights reserved.</p>
+                <script>document.getElementById('currentYear').textContent = new Date.getFullYear;</script>
+            </div>
+        </div>
+    </footer>
 
-    <a class="cz-widget" href="https://app.iwn.ng" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-        </svg>
-        <span>Client Zone</span>
-    </a>
-
-    <div id="loadingOverlay">
-        <div class="spinner"></div>
-        <p>Submitting your application…</p>
-        <p>Please wait while we process your request.</p>
-    </div>
-
+    <!-- Tawk.to Script -->
     <script type="text/javascript">
-        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-        (function () {
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date;
+        (function  {
             var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
             s1.async = true;
             s1.src = 'https://embed.tawk.to/65fd5fc51ec1082f04da1ba9/1hpirs7am';
             s1.charset = 'UTF-8';
             s1.setAttribute('crossorigin', '*');
             s0.parentNode.insertBefore(s1, s0);
-        })();
+        });
     </script>
 
     <!-- Multi-step Form JavaScript -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function  {
             // Job title from URL (Robust parser handling &, %26, and aliases)
-            function getJobTitleFromURL() {
+            function getJobTitleFromURL {
                 var search = window.location.search || '';
                 if (!search) return '';
                 
@@ -547,13 +917,13 @@
                 
                 var decoded = '';
                 try {
-                    decoded = decodeURIComponent(rawValue.replace(/\+/g, ' ')).trim();
+                    decoded = decodeURIComponent(rawValue.replace(/\+/g, ' ')).trim;
                 } catch (e) {
-                    decoded = rawValue.replace(/\+/g, ' ').trim();
+                    decoded = rawValue.replace(/\+/g, ' ').trim;
                 }
 
                 // Check lowercase for fuzzy matching / aliases
-                var lower = decoded.toLowerCase();
+                var lower = decoded.toLowerCase;
                 if (lower.includes('sales') && lower.includes('marketing')) {
                     return 'Sales & Marketing Executive';
                 }
@@ -572,12 +942,15 @@
                 if (lower.includes('office assistant')) {
                     return 'Office Assistant';
                 }
+                if (lower.includes('procurement') || lower.includes('asset officer')) {
+                    return 'Procurement & Asset Officer';
+                }
                 
                 return decoded;
             }
 
             var jobTitleInput = document.getElementById('jobTitle');
-            var resolvedJob = getJobTitleFromURL();
+            var resolvedJob = getJobTitleFromURL;
             if (jobTitleInput && resolvedJob) {
                 jobTitleInput.value = resolvedJob;
             }
@@ -590,24 +963,24 @@
                     experience: 'Prior teaching experience advantageous'
                 },
                 'Field Technician': {
-                    location: 'Nationwide',
+                    location: 'Abeokuta, Ibadan, Osogbo, Akure, Ota, Sagamu, Ijebu Ode',
                     education: 'B.Sc or HND in Computer Science, IT, Engineering',
                     experience: 'No Prior Experience required'
                 },
                 'Sales & Marketing Executive': {
-                    location: 'Nationwide',
+                    location: 'Akure, Ibadan, Ijebu Ode, Ota, Magboro, Abeokuta, Mowe/Ibafo axis, Kano',
                     education: 'Minimum of an OND in any relevant field',
                     experience: 'Fieldwork commitment | 1+ year Telecoms/ISP sales is an advantage'
                 },
                 'Sales & Marketing Officer': {
-                    location: 'Nationwide',
+                    location: 'Akure, Ibadan, Ijebu Ode, Ota, Magboro, Abeokuta, Mowe/Ibafo axis, Kano',
                     education: 'Minimum of an OND in any relevant field',
                     experience: 'Fieldwork commitment | 1+ year Telecoms/ISP sales is an advantage'
                 },
                 'Regional Sales Manager': {
-                    location: 'Nationwide',
+                    location: 'Regional Hub (Ogun / Oyo / Ondo / Osun / Kano - Assigned Territory)',
                     education: 'B.Sc or HND in Business Admin, Marketing, Telecoms (Master’s added advantage)',
-                    experience: '3-5 years proven sales management in Telecoms / ISP / Tech'
+                    experience: '3–5 years proven sales management in Telecoms / ISP / Tech'
                 },
                 'Corporate Driver': {
                     location: 'Interstate Travel Required',
@@ -615,9 +988,14 @@
                     experience: 'Manual & Automatic Transmission competence'
                 },
                 'Office Assistant': {
-                    location: 'Nationwide',
+                    location: 'Abeokuta',
                     education: 'SSCE Certificate Required',
                     experience: 'Ages 18-25 years, physically fit, able to send/receive emails'
+                },
+                'Procurement & Asset Officer': {
+                    location: 'Ibadan, Oyo State (On-site)',
+                    education: 'B.Sc / HND in Supply Chain, Logistics, Business Administration, or Accounting',
+                    experience: '2-4 years in procurement, inventory, and asset management'
                 }
             };
             
@@ -637,7 +1015,7 @@
                     title: 'Sales & Marketing Executive',
                     company: 'I-World Networks Limited',
                     summary: 'I-World Networks Limited is seeking highly motivated, results-driven Sales & Marketing Executives to aggressively promote our high-speed internet services, generate qualified leads, and expand our market presence. This role requires a strong commitment to fieldwork and a passion for exceeding sales targets.',
-                    locations: 'Nationwide',
+                    locations: 'Akure, Ibadan, Ijebu Ode, Ota, Magboro, Abeokuta, Mowe/Ibafo axis, Kano.',
                     responsibilities: [
                         'Strategic Lead Generation: Execute lead generation strategies through market research, networking, industry events, door-to-door canvassing, and B2B marketing.',
                         'Customer Acquisition: Proactively identify and close sales opportunities via B2B visits, direct sales, cold calling, and email outreach.',
@@ -662,24 +1040,24 @@
                     ],
                     howToApply: {
                         email: 'hr.iworldnetworks@gmail.com',
-                        subject: 'Sales and Marketing Officer August 2026 - [Key Location] (e.g., Sales and Marketing Officer Aug - Nigeria)',
+                        subject: 'Sales and Marketing Officer August 2026 - [Key Location] (e.g., Sales and Marketing Officer Aug - Ijebu Ode)',
                         deadline: 'August 31, 2026'
                     }
                 },
                 'Regional Sales Manager': {
                     title: 'Regional Sales Manager',
                     company: 'I-World Networks Limited',
-                    summary: 'We are seeking a high-performing, dynamic, and strategic Regional Sales Manager to take full running ownership of an assigned regional sales territory. In this pivotal leadership role, you will oversee total regional revenue generation, manage the regional P&L, drive Enterprise client acquisition, and directly lead the recruitment, onboarding, training, and performance management of Regional Sales Executives and Territory Growth Executives.',
-                    locations: 'Nationwide',
+                    summary: 'We are seeking a high-performing, dynamic, and strategic Regional Sales Manager to take full operational ownership of an assigned regional sales territory. In this pivotal leadership role, you will oversee total regional revenue generation, manage the regional P&L, drive Enterprise client acquisition, and directly lead the recruitment, onboarding, training, and performance management of Regional Sales Executives and Territory Growth Executives.',
+                    locations: 'Regional Hub (Ogun / Oyo / Ondo / Osun / Kano - Assigned Territory)',
                     responsibilities: [
                         'Regional Leadership & Territory Management: Take overall charge of general sales and marketing operations within the assigned region. Deliver cumulative regional monthly targets across active Base Transceiver Station (BTS) coverage zones. Analyze market trends, competitor strategies, and customer demand within the region to identify new growth opportunities. Manage the regional operations budget, enforce corporate policies, and ensure compliance with regional regulations.',
                         'Recruitment & Team Management (Sales Executives): Identify regional staffing needs and actively oversee the recruitment, selection, and onboarding of Sales Executives, Territory Growth Executives (TGEs), and Field Marketers. Cascade regional targets down to individual Sales Executives and establish clear daily/monthly performance quotas. Mentor, train, and coach sales personnel on direct selling, B2B negotiation, and account acquisition techniques. Conduct daily/weekly team meetings, pipeline evaluations, and performance reviews to maintain a high-converting sales pipeline.',
-                        'Business Development & Enterprise Client Acquisition: Lead strategic enterprise sales initiatives targeting high-value corporate clients, educational institutions, and government accounts. Promote and expand market adoption for the full suite of I-World Networks services (Home, SME, Enterprise, Google Cloud, NGFEP). Build and sustain strategic relationships with key people involved, dealers, and channel partners across the region.',
-                        'Reporting & running Oversight: Prepare and present comprehensive regional performance reports to Senior Management. Monitor sales CRM data, lead conversion rates, and account retention metrics. Collaborate with technical engineering teams to align sales growth with localized BTS network capacity.'
+                        'Business Development & Enterprise Client Acquisition: Lead strategic enterprise sales initiatives targeting high-value corporate clients, educational institutions, and government accounts. Promote and expand market adoption for the full suite of I-World Networks services (Home, SME, Enterprise, Google Cloud, ). Build and sustain strategic relationships with key stakeholders, dealers, and channel partners across the region.',
+                        'Reporting & Operational Oversight: Prepare and present comprehensive regional performance reports to Senior Management. Monitor sales CRM data, lead conversion rates, and account retention metrics. Collaborate with technical engineering teams to align sales growth with localized BTS network capacity.'
                     ],
                     requirements: [
                         'Education: B.Sc. or HND in Business Administration, Marketing, Telecommunications, or any related field (Master\'s degree is an added advantage).',
-                        'Experience: Minimum of 3-5 years proven sales management experience in the Telecommunications, ISP, or Technology sector.',
+                        'Experience: Minimum of 3–5 years proven sales management experience in the Telecommunications, ISP, or Technology sector.',
                         'People Leadership: Demonstrated track record of recruiting, managing, and building high-performing sales teams.',
                         'Commercial Drive: Strong track record of meeting and exceeding competitive revenue quotas and business expansion targets.',
                         'Technical Proficiency: Hands-on experience with Sales CRM platforms (e.g., HubSpot), data analytics, and Microsoft Office Suite.',
@@ -701,10 +1079,10 @@
                 'Google for Education Change Management Officer': {
                     title: 'Google for Education Change Management Officer',
                     company: 'I-World Networks Limited',
-                    summary: 'Lead digital change in educational institutions across Nigeria, empowering teachers and students through Google for Education tools.',
+                    summary: 'Lead digital transformation in educational institutions across Nigeria, empowering teachers and students through Google for Education tools.',
                     locations: 'Private Institutions within Nigeria',
                     responsibilities: [
-                        'Lead digital change initiatives in partner schools',
+                        'Lead digital transformation initiatives in partner schools',
                         'Train educators on Google for Education tools and best practices',
                         'Develop and implement change management strategies',
                         'Collaborate with school leadership to drive technology adoption',
@@ -725,15 +1103,42 @@
                         'Make a meaningful impact on Nigerian education'
                     ]
                 },
+                'Procurement & Asset Officer': {
+                    title: 'Procurement & Asset Officer',
+                    company: 'I-World Networks Limited',
+                    summary: 'Oversee company-wide procurement, inventory control, and fixed asset tracking across our operations, reporting to the Finance Manager.',
+                    locations: 'Ibadan, Oyo State (On-site)',
+                    responsibilities: [
+                        'Execute company-wide procurement and coordinate with vendors',
+                        'Manage inventory stock and conduct monthly reconciliations',
+                        'Track the full lifecycle of company fixed assets',
+                        'Generate audit and stock movement reports'
+                    ],
+                    requirements: [
+                        'B.Sc / HND in Supply Chain, Logistics, Business Administration, or Accounting',
+                        '2-4 years of experience in procurement, inventory, and asset management',
+                        'Experience with ERP or asset management software is an added advantage'
+                    ],
+                    benefits: [
+                        'On-site role with the Ibadan operations team',
+                        'Direct reporting line to the Finance Manager',
+                        'Opportunity to own procurement, inventory, and fixed asset processes company-wide'
+                    ],
+                    howToApply: {
+                        email: 'hr.iworldnetworks@gmail.com',
+                        subject: 'Procurement & Asset Officer - Ibadan',
+                        deadline: 'December 9, 2026'
+                    }
+                },
                 'Field Technician': {
                     title: 'Field Technician',
                     company: 'I-World Networks Limited',
-                    summary: 'put in place, configure, and maintain fiber and wireless network equipment and wires across customer premises and regional BTS nodes.',
-                    locations: 'Nationwide',
+                    summary: 'Deploy, configure, and maintain fiber and wireless network infrastructure across customer premises and regional BTS nodes.',
+                    locations: 'Abeokuta, Ibadan, Osogbo, Akure, Ota, Sagamu, Ijebu Ode',
                     responsibilities: [
-                        'Install and maintain network equipment and wires at client sites',
+                        'Install and maintain network infrastructure at client sites',
                         'Troubleshoot and resolve technical issues promptly',
-                        'Configure and put in place network equipment (routers, switches, access points)',
+                        'Configure and deploy network equipment (routers, switches, access points)',
                         'Provide on-site technical support and customer service',
                         'Document installation procedures and service reports'
                     ],
@@ -760,7 +1165,7 @@
                     locations: 'Interstate Travel Required',
                     responsibilities: [
                         'Safely transport staff and executives to various destinations',
-                        'Maintain vehicle cleanliness and ensure regular looking after it',
+                        'Maintain vehicle cleanliness and ensure regular maintenance',
                         'Plan routes efficiently to ensure timely arrivals',
                         'Assist with light administrative tasks during travel',
                         'Adhere to all traffic regulations and company safety policies'
@@ -771,21 +1176,21 @@
                         'Experience in interstate travel and long-distance driving',
                         'Flexible schedule with availability for weekend travel',
                         'Professional demeanor and excellent time management',
-                        'Knowledge of vehicle basic looking after it and troubleshooting'
+                        'Knowledge of vehicle basic maintenance and troubleshooting'
                     ],
                     benefits: [
                         'Competitive salary of 100,000 NGN monthly',
                         'Travel and meal allowances',
                         'Corporate environment with professional growth opportunities',
-                        'Vehicle looking after it support',
+                        'Vehicle maintenance support',
                         'Health insurance coverage'
                     ]
                 },
                 'Office Assistant': {
-                    title: 'Office Assistant, Nigeria',
+                    title: 'Office Assistant, Abeokuta',
                     company: 'I-World Networks Limited',
                     summary: 'Support daily office administrative duties, organization, visitor reception, and general facility upkeep.',
-                    locations: 'Nationwide',
+                    locations: 'Abeokuta, Ogun State',
                     responsibilities: [
                         'Clean and maintain the office and its surroundings in an attractive state, ensuring completion before 7:30 AM',
                         'Handle all official errands as assigned by management',
@@ -825,7 +1230,7 @@
                 if (role.summary) {
                     html += '<div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">';
                     html += '<h4 class="font-bold text-slate-900 mb-1.5 flex items-center gap-2 text-sm">';
-                    html += '<i class="ph ph-info text-primary text-base"></i>';
+                    html += '<span class="material-symbols-outlined text-primary text-base">info</span>';
                     html += 'Role Summary</h4>';
                     html += '<p class="text-slate-700 text-sm leading-relaxed">' + role.summary + '</p>';
                     html += '</div>';
@@ -834,7 +1239,7 @@
                 // Locations / Key Details
                 if (role.locations) {
                     html += '<div class="flex items-start gap-2.5 text-sm text-slate-800 bg-orange-50/70 border border-orange-200/80 p-3.5 rounded-xl">';
-                    html += '<i class="ph ph-map-pin text-primary text-base mt-0.5 shrink-0"></i>';
+                    html += '<span class="material-symbols-outlined text-primary text-base mt-0.5 shrink-0">location_on</span>';
                     html += '<div><strong class="text-slate-900">Available Locations / Assigned Territory:</strong> <span class="text-slate-700">' + role.locations + '</span></div>';
                     html += '</div>';
                 }
@@ -843,12 +1248,12 @@
                 if (role.responsibilities && role.responsibilities.length) {
                     html += '<div>';
                     html += '<h4 class="font-bold text-slate-900 mb-3 flex items-center gap-2 text-base">';
-                    html += '<i class="ph ph-clipboard-text text-primary text-lg"></i>';
+                    html += '<span class="material-symbols-outlined text-primary text-lg">task</span>';
                     html += 'Key Responsibilities</h4>';
                     html += '<ul class="space-y-2.5 ml-1 sm:ml-2">';
                     role.responsibilities.forEach(function(item) {
                         html += '<li class="text-slate-700 text-sm flex items-start gap-2.5">';
-                        html += '<i class="ph ph-check-circle text-secondary text-base mt-0.5 shrink-0"></i>';
+                        html += '<span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0">check_circle</span>';
                         html += '<span class="leading-relaxed">' + item + '</span></li>';
                     });
                     html += '</ul></div>';
@@ -858,12 +1263,12 @@
                 if (role.requirements && role.requirements.length) {
                     html += '<div>';
                     html += '<h4 class="font-bold text-slate-900 mb-3 flex items-center gap-2 text-base">';
-                    html += '<i class="ph ph-seal-check text-primary text-lg"></i>';
+                    html += '<span class="material-symbols-outlined text-primary text-lg">verified</span>';
                     html += 'Key Requirements & Qualifications</h4>';
                     html += '<ul class="space-y-2.5 ml-1 sm:ml-2">';
                     role.requirements.forEach(function(item) {
                         html += '<li class="text-slate-700 text-sm flex items-start gap-2.5">';
-                        html += '<i class="ph ph-check-circle text-secondary text-base mt-0.5 shrink-0"></i>';
+                        html += '<span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0">check_circle</span>';
                         html += '<span class="leading-relaxed">' + item + '</span></li>';
                     });
                     html += '</ul></div>';
@@ -873,12 +1278,12 @@
                 if (role.benefits && role.benefits.length) {
                     html += '<div class="bg-primary/5 rounded-xl p-4 border border-primary/15">';
                     html += '<h4 class="font-bold text-slate-900 mb-2.5 flex items-center gap-2 text-base">';
-                    html += '<i class="ph ph-star text-primary text-lg"></i>';
+                    html += '<span class="material-symbols-outlined text-primary text-lg">stars</span>';
                     html += 'What We Offer</h4>';
                     html += '<ul class="space-y-2 ml-1 sm:ml-2">';
                     role.benefits.forEach(function(item) {
                         html += '<li class="text-slate-700 text-sm flex items-start gap-2.5">';
-                        html += '<i class="ph ph-check-circle text-secondary text-base mt-0.5 shrink-0"></i>';
+                        html += '<span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0">check_circle</span>';
                         html += '<span class="leading-relaxed">' + item + '</span></li>';
                     });
                     html += '</ul></div>';
@@ -887,10 +1292,10 @@
                 // How to Apply / Email info
                 if (role.howToApply) {
                     html += '<div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs text-slate-700 space-y-2">';
-                    html += '<div class="font-bold text-slate-900 text-sm flex items-center gap-2"><i class="ph ph-envelope-simple text-primary text-base"></i> How to Apply</div>';
+                    html += '<div class="font-bold text-slate-900 text-sm flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">mail</span> How to Apply</div>';
                     html += '<p class="text-slate-700">Interested and qualified candidates can apply using the online form below or send their CV & Application Letter to: <a href="mailto:' + role.howToApply.email + '" class="text-primary font-bold hover:underline">' + role.howToApply.email + '</a></p>';
                     html += '<p><strong>Email Subject Line:</strong> <span class="bg-white px-2 py-0.5 rounded border border-slate-300 font-mono text-slate-900 inline-block mt-1">' + role.howToApply.subject + '</span></p>';
-                    html += '<p class="text-red-600 font-bold flex items-center gap-1"><i class="ph ph-calendar text-sm"></i> Application Deadline: ' + role.howToApply.deadline + '</p>';
+                    html += '<p class="text-red-600 font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm">event</span> Application Deadline: ' + role.howToApply.deadline + '</p>';
                     html += '</div>';
                 }
                 
@@ -899,13 +1304,13 @@
             } else if (roleTitleEl && roleContentEl) {
                 // Fallback for unknown job titles
                 roleTitleEl.textContent = 'Join Our Team';
-                roleContentEl.innerHTML = '<div class="space-y-4"><p class="text-slate-700">We are always looking for talented individuals to join our growing team. This position offers:</p><ul class="space-y-2 ml-6"><li class="text-slate-700 text-sm flex items-start gap-2"><i class="ph ph-check-circle text-secondary text-sm mt-0.5"></i><span>Competitive salary and benefits</span></li><li class="text-slate-700 text-sm flex items-start gap-2"><i class="ph ph-check-circle text-secondary text-sm mt-0.5"></i><span>Professional growth opportunities</span></li><li class="text-slate-700 text-sm flex items-start gap-2"><i class="ph ph-check-circle text-secondary text-sm mt-0.5"></i><span>Collaborative work environment</span></li><li class="text-slate-700 text-sm flex items-start gap-2"><i class="ph ph-check-circle text-secondary text-sm mt-0.5"></i><span>Make an impact in Nigerian connectivity</span></li></ul></div>';
+                roleContentEl.innerHTML = '<div class="space-y-4"><p class="text-slate-700">We are always looking for talented individuals to join our growing team. This position offers:</p><ul class="space-y-2 ml-6"><li class="text-slate-700 text-sm flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm mt-0.5">check_circle</span><span>Competitive salary and benefits</span></li><li class="text-slate-700 text-sm flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm mt-0.5">check_circle</span><span>Professional growth opportunities</span></li><li class="text-slate-700 text-sm flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm mt-0.5">check_circle</span><span>Collaborative work environment</span></li><li class="text-slate-700 text-sm flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm mt-0.5">check_circle</span><span>Make an impact in Nigerian connectivity</span></li></ul></div>';
             }
             
             // Show/hide job-specific requirements
             var corporateDriverRequirements = document.getElementById('corporate-driver-requirements');
             if (corporateDriverRequirements) {
-                if (getJobTitleFromURL() === 'Corporate Driver') {
+                if (getJobTitleFromURL === 'Corporate Driver') {
                     corporateDriverRequirements.style.display = 'block';
                 } else {
                     corporateDriverRequirements.style.display = 'none';
@@ -914,7 +1319,7 @@
 
             var officeAssistantRequirements = document.getElementById('office-assistant-requirements');
             if (officeAssistantRequirements) {
-                if (getJobTitleFromURL() === 'Office Assistant') {
+                if (getJobTitleFromURL === 'Office Assistant') {
                     officeAssistantRequirements.style.display = 'block';
                 } else {
                     officeAssistantRequirements.style.display = 'none';
@@ -944,13 +1349,13 @@
             }
             // Make step circles clickable
             stepCircles.forEach((circle, idx) => {
-                circle.addEventListener('click', function () {
+                circle.addEventListener('click', function  {
                     currentStep = idx + 1;
-                    if (currentStep === totalSteps) fillReview();
+                    if (currentStep === totalSteps) fillReview;
                     showStep(currentStep);
                 });
             });
-            function fillReview() {
+            function fillReview {
                 const form = document.getElementById('jobAppForm');
                 const reviewList = document.getElementById('reviewList');
                 // Experience
@@ -1014,7 +1419,7 @@
       <li class="p-3 bg-white rounded-lg"><strong>Cover Letter:</strong> ${form.cover_letter.files[0] ? form.cover_letter.files[0].name : 'Not uploaded'}</li>
     `;
             }
-            document.getElementById('nextBtn').addEventListener('click', function () {
+            document.getElementById('nextBtn').addEventListener('click', function  {
                 // Validate only visible fields in the current step
                 const activeStep = document.querySelector('.step.active');
                 const requiredFields = activeStep.querySelectorAll('[required]');
@@ -1037,11 +1442,11 @@
                 if (!valid) return;
                 if (currentStep < totalSteps) {
                     currentStep++;
-                    if (currentStep === totalSteps) fillReview();
+                    if (currentStep === totalSteps) fillReview;
                     showStep(currentStep);
                 }
             });
-            document.getElementById('prevBtn').addEventListener('click', function () {
+            document.getElementById('prevBtn').addEventListener('click', function  {
                 if (currentStep > 1) {
                     currentStep--;
                     showStep(currentStep);
@@ -1050,7 +1455,7 @@
             showStep(currentStep);
             // Form submit
             document.getElementById('jobAppForm').addEventListener('submit', function (e) {
-                e.preventDefault();
+                e.preventDefault;
                 const form = this;
                 const alertBox = document.getElementById('formAlert');
                 const loadingOverlay = document.getElementById('loadingOverlay');
@@ -1066,8 +1471,8 @@
 
                 function submitFormWithToken(formData) {
                     // Add 30-second timeout
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 30000);
+                    const controller = new AbortController;
+                    const timeoutId = setTimeout( => controller.abort, 30000);
 
                     fetch('./Assets/forms/form-validation.php', {
                         method: 'POST',
@@ -1076,7 +1481,7 @@
                     })
                     .then(res => {
                         clearTimeout(timeoutId);
-                        return res.json();
+                        return res.json;
                     })
                     .then(data => {
                         loadingOverlay.classList.remove('show');
@@ -1086,7 +1491,7 @@
                             alertBox.className = 'mt-4 p-4 rounded-xl bg-green-100 border border-green-300 text-green-800';
                             alertBox.textContent = 'Application submitted successfully!';
                             alertBox.classList.remove('hidden');
-                            document.getElementById('jobAppForm').reset();
+                            document.getElementById('jobAppForm').reset;
                             currentStep = 1;
                             showStep(currentStep);
                         } else {
@@ -1114,7 +1519,7 @@
 
             // --- Dynamic Job Experience ---
             const experienceList = document.getElementById('experience-list');
-            document.getElementById('add-experience').addEventListener('click', function () {
+            document.getElementById('add-experience').addEventListener('click', function  {
                 const idx = experienceList.children.length;
                 const div = document.createElement('div');
                 div.className = 'border border-slate-200 rounded-xl p-4 bg-background-light relative';
@@ -1133,12 +1538,12 @@
       </div>
     `;
                 experienceList.appendChild(div);
-                div.querySelector('.remove-experience').onclick = () => div.remove();
+                div.querySelector('.remove-experience').onclick =  => div.remove;
                 // Toggle end date field
                 const toggle = div.querySelector('.still-here-toggle');
                 const endDateField = div.querySelector('.end-date-field');
                 const endDateInput = endDateField.querySelector('input');
-                toggle.addEventListener('change', function () {
+                toggle.addEventListener('change', function  {
                     if (this.checked) {
                         endDateField.style.display = 'none';
                         endDateInput.required = false;
@@ -1155,7 +1560,7 @@
 
             // --- Dynamic Education ---
             const educationList = document.getElementById('education-list');
-            document.getElementById('add-education').addEventListener('click', function () {
+            document.getElementById('add-education').addEventListener('click', function  {
                 const idx = educationList.children.length;
                 const div = document.createElement('div');
                 div.className = 'border border-slate-200 rounded-xl p-4 bg-background-light relative';
@@ -1169,12 +1574,12 @@
       </div>
     `;
                 educationList.appendChild(div);
-                div.querySelector('.remove-education').onclick = () => div.remove();
+                div.querySelector('.remove-education').onclick =  => div.remove;
             });
 
             // --- Dynamic Certificates ---
             const certificateList = document.getElementById('certificate-list');
-            document.getElementById('add-certificate').addEventListener('click', function () {
+            document.getElementById('add-certificate').addEventListener('click', function  {
                 const idx = certificateList.children.length;
                 const div = document.createElement('div');
                 div.className = 'border border-slate-200 rounded-xl p-4 bg-background-light relative';
@@ -1197,28 +1602,22 @@
       </div>
     `;
                 certificateList.appendChild(div);
-                div.querySelector('.remove-certificate').onclick = () => div.remove();
+                div.querySelector('.remove-certificate').onclick =  => div.remove;
                 // Toggle expiry date field
                 const toggle = div.querySelector('.cert-expiry-toggle');
                 const expiryField = div.querySelector('.expiry-date-field');
-                toggle.addEventListener('change', function () {
+                toggle.addEventListener('change', function  {
                     expiryField.style.display = this.checked ? '' : 'none';
                     expiryField.querySelector('input').required = this.checked;
                 });
                 const tokenField = document.getElementById('form_token');
                 if (tokenField) {
-                    tokenField.value = Math.floor(Date.now() / 1000);
+                    tokenField.value = Math.floor(Date.now / 1000);
                 }
             });
         });
     </script>
 
-    <script defer src="Assets/js/site.js"></script>
-  <script defer src="/Assets/js/vendor/gsap.min.js"></script>
-<script defer src="/Assets/js/vendor/ScrollTrigger.min.js"></script>
-<script defer src="/Assets/js/vendor/CustomEase.min.js"></script>
-<script defer src="/Assets/js/loop-motion.js"></script>
-<script>(function(){var b=document.querySelector('.mobile-button'),m=document.querySelector('.menu-container'),n=document.querySelector('.mobile-menu');if(b&&m&&n)b.addEventListener('click',function(){m.classList.toggle('open');n.classList.toggle('visible');b.innerHTML=m.classList.contains('open')?'x':'<svg class="iwn-ico" width="1.4em" height="1.4em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';});})();</script>
-<script defer src="/Assets/js/vendor/gsap.min.js"></script><script defer src="/Assets/js/vendor/ScrollTrigger.min.js"></script><script defer src="/Assets/js/vendor/CustomEase.min.js"></script><script defer src="/Assets/loop/js/pubsub.js"></script><script defer src="/Assets/loop/js/main.js"></script><script defer src="/Assets/loop/js/texts.js"></script><script defer src="/Assets/loop/js/last.js"></script></body>
+</body>
 
 </html>
