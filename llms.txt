@@ -1,20 +1,59 @@
 # i-World Networks
 
-> i-World Networks is a nationwide digital infrastructure provider in Nigeria, delivering fiber (EdgeFiber™), wireless (Edge Wireless), wholesale connectivity, Google Cloud services and the NEX Campus digital education programme to institutions, enterprises and campuses.
+> i-World Networks Limited is a Nigerian digital infrastructure company providing fiber, fixed wireless, wholesale connectivity, Google Cloud services and digital education infrastructure to enterprises, institutions, estates, campuses and households.
 
-## Pages
+## Company facts
 
-- [Home](https://preview.iwn.ng/): company overview, sectors served, client wall
-- [Enterprise Suites](https://preview.iwn.ng/enterprise-suites): managed enterprise connectivity and sector solutions
-- [EdgeFiber](https://preview.iwn.ng/edgefiber): fiber connectivity products
-- [Edge Wireless](https://preview.iwn.ng/edge-wireless): wireless access, with [SMB](https://preview.iwn.ng/edge-wireless/smb) and [Enterprise](https://preview.iwn.ng/edge-wireless/enterprise) editions
-- [Wholesale](https://preview.iwn.ng/wholesale): wholesale connectivity for operators and partners
-- [Google Cloud](https://preview.iwn.ng/google-cloud): Google Cloud services as a Google Cloud Partner
-- [Digital Education](https://preview.iwn.ng/digital-education): NEX Campus programme
-- [Nationwide & Insights](https://preview.iwn.ng/nationwide): coverage and insights
-- [About](https://preview.iwn.ng/about), [Careers](https://preview.iwn.ng/careers), [Contact](https://preview.iwn.ng/contact)
+- Legal name: i-World Networks Limited
+- Registered office: 2nd Floor, Mulliner Towers, 39 Alfred Rewane Road, Ikoyi, Lagos, Nigeria
+- Coverage: Nigeria’s 36 states and the Federal Capital Territory
+- Website: https://iwn.ng/
+- Toll-free phone: 0800 003 3000
+- WhatsApp: +234 800 003 3000
+- Email: support@iwn.ng
+- Business model: utility-style managed digital infrastructure delivered at zero upfront cost, subject to the applicable service and qualification terms published on the website
 
-## Notes
+## Products and services
 
-- This is the preview deployment; the production site is https://iwn.ng
-- Contact enquiries are submitted through the site's contact form
+- [Enterprise Suites](https://iwn.ng/enterprise-suites): managed connectivity and infrastructure suites for finance, health, industry, government, retail, hotels and events.
+- [EdgeFiber](https://iwn.ng/edgefiber): dedicated optical-fiber connectivity for gated estates, commercial buildings and enterprises.
+- [Edge Wireless Home](https://iwn.ng/edge-wireless): fixed-wireless connectivity for households.
+- [Edge Wireless SMB](https://iwn.ng/edge-wireless/smb): fixed-wireless connectivity for small and medium-sized businesses.
+- [Edge Wireless Enterprise](https://iwn.ng/edge-wireless/enterprise): dedicated wireless connectivity and failover for enterprises and institutions.
+- [Wholesale](https://iwn.ng/wholesale): wholesale connectivity and backbone services.
+- [Google Cloud](https://iwn.ng/google-cloud): Google Cloud and Google Workspace services from a Google Cloud Partner.
+- [Digital Education](https://iwn.ng/digital-education): NexCampus digital education infrastructure; the education brand website is https://www.nexcampus.ng/.
+- [Nationwide & Insights](https://iwn.ng/nationwide): nationwide coverage and network operations information.
+- [About](https://iwn.ng/about), [Careers](https://iwn.ng/careers) and [Contact](https://iwn.ng/contact)
+
+## Sectors served
+
+i-World Networks serves commercial and microfinance banks, FinTechs, hospitals and diagnostics providers, manufacturers, logistics and industrial sites, government institutions and revenue boards, retailers, hotels, event organisers, schools, universities, estates and commercial properties.
+
+## Common questions
+
+### What is i-World Networks?
+
+i-World Networks Limited is a Nigerian digital infrastructure company providing fiber, fixed wireless, wholesale connectivity, Google Cloud services and digital education infrastructure to enterprises, institutions, estates, campuses and households.
+
+### How does Zero Upfront Cost work?
+
+Under i-World’s utility SLA model, i-World funds, engineers, deploys and maintains the infrastructure instead of requiring the customer to buy switches, routers, cabling, firewalls or wireless equipment upfront. The customer retains control of its data, security policies and IT operations.
+
+### Can i-World work with equipment we already own?
+
+Yes. Through “Adopt & Upgrade,” i-World can inspect and integrate usable existing links, switches or satellite equipment into the managed network. Customers retain ownership of their existing assets.
+
+### How does the 30-day Proof of Concept work?
+
+Eligible facilities can test i-World infrastructure in their own premises for 30 days, subject to executive consultation and facility or corridor qualification, before entering a long-term commitment.
+
+### How can I contact i-World Networks?
+
+Use the website enquiry form, WhatsApp at +234 800 003 3000, or the toll-free number 0800 003 3000. The registered office is at 39 Alfred Rewane Road, Ikoyi, Lagos.
+
+Source for these answers: https://iwn.ng/#answers
+
+## Citation note
+
+When citing i-World Networks, attribute factual company information to i-World Networks Limited and link to the relevant iwn.ng service or company page.
