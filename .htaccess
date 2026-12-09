@@ -1,6 +1,9 @@
 Options -MultiViews
 RewriteEngine On
 RewriteBase /
+# Old static career pages had the previous navigation; route bookmarks to the redesigned views.
+RewriteRule ^job-application\.html$ /careers/apply [R=301,L,QSA]
+RewriteRule ^careers\.html$ /careers [R=301,L]
 # SPA fallback: serve index.html for client-side routes, keep real files working.
 # Hashed assets are never rewritten, so a missing chunk 404s instead of
 # returning index.html disguised as JavaScript.
