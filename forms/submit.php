@@ -123,6 +123,10 @@ $routes = [
         'to' => 'sales@iworldnetworks.net',
         'cc' => ['kolade.adegelu@iworldnetworks.net'],
     ],
+    'Ijapo Estate EdgeFiber Trial' => [
+        'to' => 'ruth.suleimon@iworldnetworks.net',
+        'cc' => ['lukmon.obasa@iworldnetworks.net', 'reformer.ejembi@iworldnetworks.net'],
+    ],
     'default' => [
         'to' => 'sales@iworldnetworks.net',
         'cc' => ['reformer.ejembi@iworldnetworks.net'],

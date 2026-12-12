@@ -7,7 +7,7 @@ RewriteRule ^careers\.html$ /careers [R=301,L]
 ErrorDocument 404 /404.html
 # Known SPA routes are served by the app shell; everything else is a real 404.
 RewriteCond %{REQUEST_URI} ^/$ [OR]
-RewriteCond %{REQUEST_URI} ^/(enterprise-suites|edgefiber|edge-wireless|edge-wireless/smb|edge-wireless/enterprise|wholesale|google-cloud|digital-education|nationwide|about|careers|careers/apply|contact|privacy|terms)/?$
+RewriteCond %{REQUEST_URI} ^/(enterprise-suites|edgefiber|edgefiber-ijapo|edge-wireless|edge-wireless/smb|edge-wireless/enterprise|wholesale|google-cloud|digital-education|nationwide|about|careers|careers/apply|contact|privacy|terms)/?$
 RewriteRule ^ index.html [L]
 # Real files and directories keep working (forms, images, legacy pages).
 RewriteCond %{REQUEST_FILENAME} -f [OR]
